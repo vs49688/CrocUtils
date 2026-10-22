@@ -29,6 +29,7 @@ const char * const CrocMapFmtStrings[] = {
     [CROC_MAP_FMT_V12]               = "v12",
     [CROC_MAP_FMT_V12_OLD]           = "v12_old",
     [CROC_MAP_FMT_V12_OLD_NOAMBIENT] = "v12_old_noambient",
+    [CROC_MAP_FMT_EARLY]             = "early",
     [CROC_MAP_FMT_INVALID]           = "invalid",
 };
 

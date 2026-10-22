@@ -36,6 +36,10 @@ extern const CrocWad     CrocMapStyleToWad[];
 extern "C" {
 #endif
 
+/*
+ * A CrocMap must be initialised with croc_map_init() before it is read into
+ * or freed. The read functions release any previous contents first.
+ */
 void croc_map_init(CrocMap *map);
 void croc_map_free(CrocMap *map);
 int  croc_map_read(FILE *f, CrocMap *map);

@@ -24,7 +24,7 @@
 
 static int write_file_base(const char *base, uint32_t i, void *buf, size_t size)
 {
-    FILE *f;
+    FILE *f = NULL;
     char *name;
     int   err = 0, ret = -1;
 
@@ -69,11 +69,33 @@ done:
  *     uint32 checksum;
  * } wad;
  */
+/* A record is a map if it starts with either map header form. */
+static int is_map_record(const uint8_t *p, uint32_t size)
+{
+    uint16_t v;
+
+    if(size < 4)
+        return 0;
+
+    /* v12_old: the map body starts with the version. */
+    v = vsc_read_leu16(p + 4);
+    if(v == 12)
+        return 1;
+
+    /* size-prefixed: u32 size, then the version. */
+    if(size < 8)
+        return 0;
+
+    v = vsc_read_leu16(p + 8);
+    return v == 12 || v == 20 || v == 21;
+}
+
 static int extract_mapwad(FILE *f, const char *base)
 {
     uint32_t total_size, ck, fck;
-    uint8_t *p   = NULL, *_p;
-    int      ret = 1, err = 0;
+    uint8_t *p       = NULL, *_p;
+    uint64_t current = 0;
+    int      ret = -1, err = 0;
 
     total_size = vsc_fread_leu32(f);
 
@@ -82,8 +104,9 @@ static int extract_mapwad(FILE *f, const char *base)
         return -1;
     }
 
-    for(uint32_t i = 0, current = 0; current < total_size; ++i) {
+    for(uint32_t i = 0; current < total_size; ++i) {
         uint32_t size;
+        size_t   bufsize;
 
         size = vsc_fread_leu32(f);
         if(ferror(f) || feof(f)) {
@@ -91,8 +114,15 @@ static int extract_mapwad(FILE *f, const char *base)
             goto done;
         }
 
-        /* size + 8 == size + data + checksum. */
-        if((_p = vsc_realloc(p, size + 8)) == NULL) {
+        /* size + 8 == size + data + checksum, and must fit in the WAD. */
+        if((uint64_t)size + 8 > (uint64_t)total_size - current) {
+            err = EINVAL;
+            goto done;
+        }
+
+        bufsize = (size_t)size + 8;
+
+        if((_p = vsc_realloc(p, bufsize)) == NULL) {
             err = ENOMEM;
             goto done;
         }
@@ -100,24 +130,28 @@ static int extract_mapwad(FILE *f, const char *base)
         p = _p;
 
         /* Read the data + checksum */
-        if(fread(p + 4, size + 4, 1, f) != 1) {
+        if(fread(p + 4, (size_t)size + 4, 1, f) != 1) {
             err = EIO;
             goto done;
         }
 
         vsc_write_leu32(p, size);
 
-        ck  = vsc_read_leu32(p + 4 + size);
-        fck = croc_checksum(p, size + 4);
+        ck  = vsc_read_leu32(p + 4 + (size_t)size);
+        fck = croc_checksum(p, (size_t)size + 4);
 
         if(ck != fck) {
             fprintf(stderr, "Subfile %02u: Checksum mismatch (0x%x != 0x%x)\n", i, ck, fck);
         }
 
-        if(write_file_base(base, i, p, size + 8) < 0)
-            goto done;
+        if(is_map_record(p, size)) {
+            if(write_file_base(base, i, p, bufsize) < 0)
+                goto done;
+        } else {
+            fprintf(stderr, "Subfile %02u is not a map, skipping\n", i);
+        }
 
-        current += size + 8;
+        current += (uint64_t)size + 8;
     }
 
     ret = 0;
@@ -156,6 +190,7 @@ int map_unwad(int argc, char **argv)
 
     if(fseek(f, skip, SEEK_CUR) < 0) {
         fprintf(stderr, "Unable to seek: %s\n", strerror(errno));
+        fclose(f);
         return 1;
     }
 

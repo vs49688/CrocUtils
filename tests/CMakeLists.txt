@@ -11,6 +11,7 @@ add_executable(libcroc_tests
         colour.cpp
         directory.cpp
         map.cpp
+        map_early.cpp
         strun.cpp
         util.cpp
         wad.cpp

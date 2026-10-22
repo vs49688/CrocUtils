@@ -44,6 +44,7 @@ typedef enum CrocMapFormat {
      * Standard map format, found in the PC/PSX versions of the game.
      * - Has a leading size field and trailing checksum field.
      * - Valid versions are 12, 20, and 21.
+     * - Early versions (4-9) are CROC_MAP_FMT_EARLY.
      * - There is no difference between version 12 and 20.
      * - Version 21 has two reserved fields in the track definition.
      */
@@ -66,7 +67,13 @@ typedef enum CrocMapFormat {
     CROC_MAP_FMT_V12_OLD = 2,
     /* Same as CROC_MAP_FMT_V12_OLD, except without the ambient colour. */
     CROC_MAP_FMT_V12_OLD_NOAMBIENT = 3,
-    CROC_MAP_FMT_INVALID           = 4,
+    /*
+     * Early maps (versions 4-9): no leading size field, u16 version at +0,
+     * a 90-byte preamble before the tracks, no light sections, and a door
+     * record whose size depends on the version. The v12 strat shape is used.
+     */
+    CROC_MAP_FMT_EARLY   = 4,
+    CROC_MAP_FMT_INVALID = 5,
 } CrocMapFormat;
 
 /*
@@ -272,7 +279,11 @@ typedef struct CrocMap {
      * Further investigation is required.
      */
     uint32_t flags;
-    /* CD track. In the PC version, an index into the remap table. */
+    /*
+     * Music slot. 0 and 1 select no music; otherwise it indexes the
+     * platform's music table. The value is authored per map and is mostly
+     * the same across the PC and PSX releases.
+     */
     uint32_t cd_track;
     /* Skydome number. */
     uint32_t      background;
