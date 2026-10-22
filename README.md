@@ -157,6 +157,12 @@ Dump a texture page's rectangle table to JSON.
     }
     ```
 
+## Format references
+
+* [PSX-SPX: CDROM File Archive Croc 1 (DIR, WAD, etc.)](https://www.problemkaputt.de/psx-spx.htm#cdromfilearchivecroc1dirwadetc)
+  describes the PlayStation file formats, including `CROCFILE.DIR`, the
+  map/WAD containers, `.MOD`, texture pages and `.ANI`.
+
 ## License
 
 Copyright &copy; 2020 [Zane van Iperen](mailto:zane@zanevaniperen.com)
