@@ -4,8 +4,8 @@ let
     domain = "git.vs49688.net";
     owner  = "zane";
     repo   = "vsclib";
-    rev    = "510b1c50f8efc572bc11bd44679ed228b94a9b15";
-    hash   = "sha256-UCi4Uy1h1fE9OpR/4uXOtcO69/3TdG0PoCmwJ8n9S3c=";
+    rev    = "9746c7fc99814b080b0fd524c67497d1c51c7bcc";
+    hash   = "sha256-WnERuEbPuqoniptOBldQ6l1v3Vsq0HB40Q8k7NCWUBc=";
   };
 
   brender = fetchFromGitHub {
