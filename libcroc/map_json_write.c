@@ -29,7 +29,10 @@ static cJSON *add_float_array(cJSON *object, const char *name, float *v, int n)
     if((j = cJSON_CreateFloatArray(v, n)) == NULL)
         return NULL;
 
-    cJSON_AddItemToObject(object, name, j);
+    if(!cJSON_AddItemToObject(object, name, j)) {
+        cJSON_Delete(j);
+        return NULL;
+    }
 
     return j;
 }
@@ -69,8 +72,10 @@ static cJSON *add_track_to_array(cJSON *array, const CrocMapTrack *t)
     if((jt = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, jt))
+    if(!cJSON_AddItemToArray(array, jt)) {
+        cJSON_Delete(jt);
         return NULL;
+    }
 
     if(add_uint16_vec3(jt, "position", t->x, t->y, t->z) == NULL)
         return NULL;
@@ -93,8 +98,10 @@ static cJSON *add_waypoint_to_array(cJSON *array, const CrocMapWaypoint *wp)
     if((j = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, j))
+    if(!cJSON_AddItemToArray(array, j)) {
+        cJSON_Delete(j);
         return NULL;
+    }
 
     if(add_x1616_vec3(j, "position", wp->x, wp->y, wp->z) == NULL)
         return NULL;
@@ -114,8 +121,10 @@ static cJSON *add_strat_to_array(cJSON *array, const CrocMapStrat *s)
     if((j = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, j))
+    if(!cJSON_AddItemToArray(array, j)) {
+        cJSON_Delete(j);
         return NULL;
+    }
 
     if((jp = cJSON_AddArrayToObject(j, "params")) == NULL)
         return NULL;
@@ -125,8 +134,10 @@ static cJSON *add_strat_to_array(cJSON *array, const CrocMapStrat *s)
         if(jn == NULL)
             return NULL;
 
-        if(!cJSON_AddItemToArray(jp, jn))
+        if(!cJSON_AddItemToArray(jp, jn)) {
+            cJSON_Delete(jn);
             return NULL;
+        }
     }
 
     if(add_x1616_vec3(j, "position", s->x, s->y, s->z) == NULL)
@@ -190,8 +201,10 @@ static cJSON *add_door_to_array(cJSON *array, const CrocMapDoor *door)
     if((jd = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, jd))
+    if(!cJSON_AddItemToArray(array, jd)) {
+        cJSON_Delete(jd);
         return NULL;
+    }
 
     if(add_uint16_vec3(jd, "position", door->x, door->y, door->z) == NULL)
         return NULL;
@@ -220,8 +233,10 @@ static cJSON *add_point_light_to_array(cJSON *array, const CrocMapPointLight *l)
     if((jl = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, jl))
+    if(!cJSON_AddItemToArray(array, jl)) {
+        cJSON_Delete(jl);
         return NULL;
+    }
 
     if(add_x1616_vec3(jl, "position", l->x, l->y, l->z) == NULL)
         return NULL;
@@ -247,8 +262,10 @@ static cJSON *add_direct_light_to_array(cJSON *array, const CrocMapDirectLight *
     if((jl = cJSON_CreateObject()) == NULL)
         return NULL;
 
-    if(!cJSON_AddItemToArray(array, jl))
+    if(!cJSON_AddItemToArray(array, jl)) {
+        cJSON_Delete(jl);
         return NULL;
+    }
 
     if(add_x0412_vec3(jl, "position", l->vector.x, l->vector.y, l->vector.z) == NULL)
         return NULL;
@@ -318,7 +335,7 @@ cJSON *croc_map_write_json(const CrocMap *map)
         goto fail;
 
     if(map->style >= CROC_MAP_STYLE_MAX)
-        return NULL;
+        goto fail;
 
     if(CrocMapStyleStrings[map->style] == NULL)
         jtmp = cJSON_AddNumberToObject(jmap, "style", map->style);
@@ -326,7 +343,7 @@ cJSON *croc_map_write_json(const CrocMap *map)
         jtmp = cJSON_AddStringToObject(jmap, "style", CrocMapStyleStrings[map->style]);
 
     if(jtmp == NULL)
-        return NULL;
+        goto fail;
 
     if(cJSON_AddNumberToObject(jmap, "flags", map->flags) == NULL)
         goto fail;
@@ -338,7 +355,7 @@ cJSON *croc_map_write_json(const CrocMap *map)
         goto fail;
 
     if(map->effect >= CROC_MAP_EFFECT_MAX)
-        return NULL;
+        goto fail;
 
     if(CrocMapEffectStrings[map->effect] == NULL)
         jtmp = cJSON_AddNumberToObject(jmap, "effect", map->effect);
@@ -346,13 +363,13 @@ cJSON *croc_map_write_json(const CrocMap *map)
         jtmp = cJSON_AddStringToObject(jmap, "effect", CrocMapEffectStrings[map->effect]);
 
     if(jtmp == NULL)
-        return NULL;
+        goto fail;
 
     if(cJSON_AddNumberToObject(jmap, "wait", map->wait) == NULL)
         goto fail;
 
     if(map->ambience >= CROC_MAP_AMBI_MAX)
-        return NULL;
+        goto fail;
 
     if(CrocMapAmbienceStrings[map->ambience] == NULL)
         jtmp = cJSON_AddNumberToObject(jmap, "ambience", map->ambience);
@@ -360,7 +377,7 @@ cJSON *croc_map_write_json(const CrocMap *map)
         jtmp = cJSON_AddStringToObject(jmap, "ambience", CrocMapAmbienceStrings[map->ambience]);
 
     if(jtmp == NULL)
-        return NULL;
+        goto fail;
 
     if(cJSON_AddNumberToObject(jmap, "start_rotation", croc_x0412_to_float(map->start_rotation)) == NULL)
         goto fail;
@@ -414,6 +431,6 @@ cJSON *croc_map_write_json(const CrocMap *map)
     return jmap;
 
 fail:
-    cJSON_free(jmap);
+    cJSON_Delete(jmap);
     return NULL;
 }

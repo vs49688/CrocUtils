@@ -16,6 +16,8 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 #include <string.h>
+#include <math.h>
+#include <float.h>
 #include <cJSON.h>
 #include <vsclib.h>
 #include <libcroc/fixed.h>
@@ -37,11 +39,17 @@ static cJSON *get_type(const cJSON *j, const char *name, cJSON_bool (*proc)(cons
 static int read_string(const cJSON *j, const char *name, char *buf, size_t len)
 {
     cJSON *tmp;
+    size_t l;
 
     if((tmp = get_type(j, name, cJSON_IsString)) == NULL)
         return -1;
 
-    strncpy(buf, tmp->valuestring, len);
+    l = strlen(tmp->valuestring);
+    if(l > len)
+        return -1;
+
+    memcpy(buf, tmp->valuestring, l);
+    buf[l] = '\0';
     return 0;
 }
 
@@ -50,6 +58,9 @@ static int read_uint16(const cJSON *j, const char *name, uint16_t *val)
     cJSON *tmp;
 
     if((tmp = get_type(j, name, cJSON_IsNumber)) == NULL)
+        return -1;
+
+    if(tmp->valuedouble < 0.0 || tmp->valuedouble > (double)UINT16_MAX)
         return -1;
 
     *val = (uint16_t)tmp->valuedouble;
@@ -63,6 +74,9 @@ static int read_uint32(const cJSON *j, const char *name, uint32_t *val)
     if((tmp = get_type(j, name, cJSON_IsNumber)) == NULL)
         return -1;
 
+    if(tmp->valuedouble < 0.0 || tmp->valuedouble > (double)UINT32_MAX)
+        return -1;
+
     *val = (uint32_t)tmp->valuedouble;
     return 0;
 }
@@ -70,11 +84,16 @@ static int read_uint32(const cJSON *j, const char *name, uint32_t *val)
 static int read_float(const cJSON *j, const char *name, float *val)
 {
     cJSON *tmp;
+    double d;
 
     if((tmp = get_type(j, name, cJSON_IsNumber)) == NULL)
         return -1;
 
-    *val = (float)tmp->valuedouble;
+    d = tmp->valuedouble;
+    if(!isfinite(d) || d < -(double)FLT_MAX || d > (double)FLT_MAX)
+        return -1;
+
+    *val = (float)d;
     return 0;
 }
 
@@ -83,6 +102,9 @@ static int read_x0412(const cJSON *j, const char *name, croc_x0412_t *val)
     float f;
 
     if(read_float(j, name, &f) < 0)
+        return -1;
+
+    if(!isfinite(f) || f < (float)INT16_MIN / CROC_X0412_ONE || f > (float)INT16_MAX / CROC_X0412_ONE)
         return -1;
 
     *val = croc_float_to_x0412(f);
@@ -96,6 +118,10 @@ static int read_x1616(const cJSON *j, const char *name, croc_x1616_t *val)
     if(read_float(j, name, &f) < 0)
         return -1;
 
+    if(!isfinite(f) || (double)f < (double)INT32_MIN / (double)CROC_X1616_ONE ||
+       (double)f >= (double)INT32_MAX / (double)CROC_X1616_ONE)
+        return -1;
+
     *val = croc_float_to_x1616(f);
     return 0;
 }
@@ -106,11 +132,12 @@ static int read_style(const cJSON *j, const char *name, CrocMapStyle *style)
 
     /* Handle if this is a number. */
     if((tmp = get_type(j, name, cJSON_IsNumber)) != NULL) {
-        uint16_t val = (uint16_t)tmp->valuedouble;
-        if(val >= CROC_MAP_STYLE_MAX)
+        double val = tmp->valuedouble;
+
+        if(val < 0.0 || val >= (double)CROC_MAP_STYLE_MAX)
             return -1;
 
-        *style = (CrocMapStyle)val;
+        *style = (CrocMapStyle)(uint16_t)val;
         return 0;
     }
 
@@ -139,11 +166,12 @@ static int read_effect(const cJSON *j, const char *name, CrocMapEffect *effect)
 
     /* Handle if this is a number. */
     if((tmp = get_type(j, name, cJSON_IsNumber)) != NULL) {
-        uint16_t val = (uint16_t)tmp->valuedouble;
-        if(val >= CROC_MAP_EFFECT_MAX)
+        double val = tmp->valuedouble;
+
+        if(val < 0.0 || val >= (double)CROC_MAP_EFFECT_MAX)
             return -1;
 
-        *effect = (CrocMapEffect)val;
+        *effect = (CrocMapEffect)(uint16_t)val;
         return 0;
     }
 
@@ -172,11 +200,12 @@ static int read_format(const cJSON *j, const char *name, CrocMapFormat *format)
 
     /* Handle if this is a number. */
     if((tmp = get_type(j, name, cJSON_IsNumber)) != NULL) {
-        uint16_t val = (uint16_t)tmp->valuedouble;
-        if(val >= CROC_MAP_FMT_INVALID)
+        double val = tmp->valuedouble;
+
+        if(val < 0.0 || val >= (double)CROC_MAP_FMT_INVALID)
             return -1;
 
-        *format = (CrocMapFormat)val;
+        *format = (CrocMapFormat)(uint16_t)val;
         return 0;
     }
 
@@ -205,11 +234,12 @@ static int read_ambience(const cJSON *j, const char *name, CrocMapAmbience *ambi
 
     /* Handle if this is a number. */
     if((tmp = get_type(j, name, cJSON_IsNumber)) != NULL) {
-        uint16_t val = (uint16_t)tmp->valuedouble;
-        if(val >= CROC_MAP_AMBI_MAX)
+        double val = tmp->valuedouble;
+
+        if(val < 0.0 || val >= (double)CROC_MAP_AMBI_MAX)
             return -1;
 
-        *ambience = (CrocMapAmbience)val;
+        *ambience = (CrocMapAmbience)(uint16_t)val;
         return 0;
     }
 
@@ -240,7 +270,7 @@ static int read_float_array(const cJSON *object, const char *name, float *v, siz
     if((tmp = get_type(object, name, cJSON_IsArray)) == NULL)
         return -1;
 
-    if(cJSON_GetArraySize(tmp) != n)
+    if((size_t)cJSON_GetArraySize(tmp) != n)
         return -1;
 
     i = 0;
@@ -260,6 +290,11 @@ static int read_uint16_vec3(const cJSON *object, const char *name, uint16_t *x, 
     if(read_float_array(object, name, v, 3) < 0)
         return -1;
 
+    for(int i = 0; i < 3; ++i) {
+        if(!isfinite(v[i]) || v[i] < 0.0f || v[i] > (float)UINT16_MAX)
+            return -1;
+    }
+
     *x = (uint16_t)v[0];
     *y = (uint16_t)v[1];
     *z = (uint16_t)v[2];
@@ -272,10 +307,14 @@ static int read_x0412_vec3(const cJSON *object, const char *name, croc_x0412_t *
     if(read_float_array(object, name, v, 3) < 0)
         return -1;
 
+    for(int i = 0; i < 3; ++i) {
+        if(!isfinite(v[i]) || v[i] < (float)INT16_MIN / CROC_X0412_ONE || v[i] > (float)INT16_MAX / CROC_X0412_ONE)
+            return -1;
+    }
+
     *x = croc_float_to_x0412(v[0]);
     *y = croc_float_to_x0412(v[1]);
     *z = croc_float_to_x0412(v[2]);
-
     return 0;
 }
 
@@ -285,10 +324,15 @@ static int read_x1616_vec3(const cJSON *object, const char *name, croc_x1616_t *
     if(read_float_array(object, name, v, 3) < 0)
         return -1;
 
+    for(int i = 0; i < 3; ++i) {
+        if(!isfinite(v[i]) || (double)v[i] < (double)INT32_MIN / (double)CROC_X1616_ONE ||
+           (double)v[i] >= (double)INT32_MAX / (double)CROC_X1616_ONE)
+            return -1;
+    }
+
     *x = croc_float_to_x1616(v[0]);
     *y = croc_float_to_x1616(v[1]);
     *z = croc_float_to_x1616(v[2]);
-
     return 0;
 }
 
@@ -298,20 +342,40 @@ static int read_uint8_vec3(const cJSON *object, const char *name, uint8_t *r, ui
     if(read_float_array(object, name, v, 3) < 0)
         return -1;
 
+    for(int i = 0; i < 3; ++i) {
+        if(!isfinite(v[i]) || v[i] < 0.0f || v[i] > (float)UINT8_MAX)
+            return -1;
+    }
+
     *r = (uint8_t)v[0];
     *g = (uint8_t)v[1];
     *b = (uint8_t)v[2];
-    return -0;
+    return 0;
 }
 
 static int read_params_array(const cJSON *object, const char *name, uint32_t *v)
 {
-    float f[8];
-    if(read_float_array(object, name, f, 8) < 0)
+    cJSON *tmp, *val;
+    size_t i = 0;
+
+    if((tmp = get_type(object, name, cJSON_IsArray)) == NULL)
         return -1;
 
-    for(int i = 0; i < 8; ++i)
-        v[i] = (uint32_t)f[i];
+    if(cJSON_GetArraySize(tmp) != CROC_MAP_MAX_PARAMS)
+        return -1;
+
+    cJSON_ArrayForEach(val, tmp) {
+        double d;
+
+        if(!cJSON_IsNumber(val))
+            return -1;
+
+        d = val->valuedouble;
+        if(d < 0.0 || d > (double)UINT32_MAX)
+            return -1;
+
+        v[i++] = (uint32_t)d;
+    }
 
     return 0;
 }

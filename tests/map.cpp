@@ -3,6 +3,7 @@
 #include "catch.hpp"
 #include "utils.hpp"
 #include <iostream>
+#include <string>
 
 TEST_CASE("map read", "[map]")
 {
@@ -100,4 +101,99 @@ TEST_CASE("extract level info", "[map]")
 
     r = croc_extract_level_info("/path/to/MPAAA_00.MAP", &level, &sublevel);
     CHECK(r < 0);
+}
+TEST_CASE("map json rejects out-of-range values", "[map]")
+{
+    auto parses = [](const cJSON *j) {
+        CrocMap map;
+        croc_map_init(&map);
+        crocmap_ptr holder(&map);
+        return croc_map_read_json(j, &map) != nullptr;
+    };
+
+    SECTION("width beyond uint16")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *w = cJSON_GetObjectItemCaseSensitive(j.get(), "width");
+        REQUIRE(w != nullptr);
+        w->valuedouble = 70000.0;
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("strat param beyond uint32")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *s0 = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(j.get(), "strats"), 0);
+        REQUIRE(s0 != nullptr);
+        cJSON *p0 = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(s0, "params"), 0);
+        REQUIRE(p0 != nullptr);
+        p0->valuedouble = 4294967296.0;
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("position beyond x1616")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *s0 = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(j.get(), "strats"), 0);
+        REQUIRE(s0 != nullptr);
+        cJSON *x = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(s0, "position"), 0);
+        REQUIRE(x != nullptr);
+        x->valuedouble = 1e30;
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("x1616 upper bound")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *s0 = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(j.get(), "strats"), 0);
+        REQUIRE(s0 != nullptr);
+        cJSON *x = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(s0, "position"), 0);
+        REQUIRE(x != nullptr);
+        x->valuedouble = 32768.0;
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("x1616 lower bound is allowed")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *s0 = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(j.get(), "strats"), 0);
+        REQUIRE(s0 != nullptr);
+        cJSON *x = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(s0, "position"), 0);
+        REQUIRE(x != nullptr);
+        x->valuedouble = -32768.0;
+        CHECK(parses(j.get()));
+    }
+
+    SECTION("colour beyond uint8")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *c = cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(j.get(), "ambient_colour"), 0);
+        REQUIRE(c != nullptr);
+        c->valuedouble = 999.0;
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("wrong number of direct lights")
+    {
+        cjson_ptr j = read_json("testdata/MP010_00.json");
+        cJSON *l = cJSON_GetObjectItemCaseSensitive(j.get(), "direct_lights");
+        REQUIRE(l != nullptr);
+        cJSON_DeleteItemFromArray(l, 2);
+        CHECK_FALSE(parses(j.get()));
+    }
+
+    SECTION("mapstring too long")
+    {
+        auto file = read_file("testdata/MP010_00.json");
+        std::string text(file.first.get(), file.second);
+        const std::string old = "AND SO THE ADVENTURE BEGINS";
+        size_t pos = text.find(old);
+        REQUIRE(pos != std::string::npos);
+        text.replace(pos, old.size(), std::string(300, 'x'));
+
+        cJSON *raw = cJSON_ParseWithLength(text.data(), text.size());
+        REQUIRE(raw != nullptr);
+        cjson_ptr j(raw);
+        CHECK_FALSE(parses(j.get()));
+    }
 }

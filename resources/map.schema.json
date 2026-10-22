@@ -17,16 +17,16 @@
 	},
 	"vector3": {
 	  "type": "array",
-	  "minLength": 3,
-	  "maxLength": 3,
+	  "minItems": 3,
+	  "maxItems": 3,
 	  "items": {
 		"type": "number"
 	  }
 	},
 	"colour": {
 	  "type": "array",
-	  "minLength": 3,
-	  "maxLength": 3,
+	  "minItems": 3,
+	  "maxItems": 3,
 	  "items": {
 		"type": "integer",
 		"minimum": 0,
@@ -74,8 +74,8 @@
 	  "properties": {
 		"params": {
 		  "type": "array",
-		  "minLength": 8,
-		  "maxLength": 8,
+		  "minItems": 8,
+		  "maxItems": 8,
 		  "items": {
 			"$ref": "#/definitions/uint32"
 		  }
@@ -199,7 +199,8 @@
 			"normal",
 			"v12",
 			"v12_old",
-			"v12_old_noambient"
+			"v12_old_noambient",
+			"early"
 		  ]
 		},
 		"level": {
@@ -213,7 +214,9 @@
 		  "maximum": 99
 		},
 		"checksum": {
-		  "type": "integer"
+		  "type": "integer",
+		  "minimum": 0,
+		  "maximum": 4294967295
 		}
 	  },
 	  "additionalProperties": false,
