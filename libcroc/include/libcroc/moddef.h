@@ -85,8 +85,10 @@ typedef struct CrocModelFace {
     uint16_t indices[4];
 
     /*
-     * Not sure about this. This is unique for each
-     * material, so it seems to be an ID.
+     * Texture slot id for textured faces. Observed values reach 578 (retail)
+     * and 705 (techdemo), so it is not an index into one page's 64-entry
+     * rectangle table; page = id/64, rect = id%64 is a hypothesis, not
+     * established. Only meaningful with CROC_MODEL_FACE_TEXTURED.
      */
     uint16_t material_id;
     uint8_t  r, g, b;
