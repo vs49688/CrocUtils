@@ -11,8 +11,8 @@ let
   brender = fetchFromGitHub {
     owner  = "BlazingRenderer";
     repo   = "BRender";
-    rev    = "db5b7b81ec0536393f2d01e55c4d230afc62ab8f";
-    hash   = "sha256-wadNdyaW7kD9ooD0i8v1xtEpyBvSfOWOVef8RYZ2ee4=";
+    rev    = "9cfeb2451090445e045bcb33295d96cefc56f49e";
+    hash   = "sha256-SrTI/rp8xkjpkdHwKVE+0WrLyCpoOE2718IOf/1x3/U=";
   };
 in
 stdenv.mkDerivation {
