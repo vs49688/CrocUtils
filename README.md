@@ -11,28 +11,34 @@ For encoding/decoding of Argonaut ASF and BRP files, please see [FFmpeg](https:/
 
 ### Usage
 ```
-Usage: croctool map decompile <input-file.map> [output-file.json|-]
+Usage: croctool version|-v|--version
+       croctool map decompile <input-file.map> [output-file.json|-]
        croctool map compile <input-file.json|-> <output-file.map>
        croctool map convert [--rebase [-]<000-899>] <input-file.map> <output-file.map>
        croctool map unwad <input-file.wad> <base-name>
        croctool crocfile dump <CROCFILE.DIR> [output-file.json|-]
        croctool crocfile extract <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> [output-dir]
+       croctool crocfile build <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> <input-file1> [input-file2 [...]]
+       croctool strun dump <STRUN.BIN> [output-file.json]
        croctool mod burst2obj <input-file.mod> [output-dir]
        croctool wad extract <base-name> <file-name> [output-dir|-]
        croctool wad extract-all <base-name> [output-dir]
        croctool wad dump-index <index-name.idx> [output-file.json]
-       croctool tex convert [--key] <input-file.pix> [base-name]
+       croctool music dump <MUSIC.BIN> [output-file.json|-]
+       croctool tex convert <input-file.pix> [base-name]
+       croctool tex tpage <input-file.bin> [output-dir]
+       croctool tex tpage-info <input-file.bin> [output-file.json|-]
 ```
 
 #### map decompile
 
-Convert any version of a Croc .MAP file into a JSON file for human editing.
+Convert a Croc .MAP file into a JSON file for human editing.
 
 #### map compile
 Compile a JSON file into a version 21 Croc .MAP file.
 
 #### map convert
-Convert any version of a Croc .MAP file into version 21, readable by Croc DE.
+Convert a Croc .MAP file into version 21, readable by Croc DE.
 
 * `--rebase` will offset the door targets by the specified number.
 
@@ -48,7 +54,17 @@ Dump a CROCFILE.DIR to JSON for human reading.
 
 #### crocfile extract
 Extract a CROCFILE.DIR and CROCFILE.{DAT,1} pair into the given directory.
-The directory must exist beforehand.
+The directory must exist beforehand. A `manifest.json` describing the
+directory is written alongside the files.
+
+#### crocfile build
+Build a CROCFILE.DIR and CROCFILE.{DAT,1} pair from a list of files.
+File names are truncated to eight characters and upper-cased, matching the
+directory entry format.
+
+#### strun dump
+
+Dump a STRUN.BIN to JSON for human reading.
 
 #### mod burst2obj
 
@@ -75,14 +91,27 @@ Extract all files from a given WAD/IDX pair.
 
 Dump an IDX file to JSON.
 
+#### music dump
+
+Dump a `MUSIC.BIN` or `MAGMUS.BIN` music table to JSON.
+
 #### tex convert
 
 Convert a BRender PIX file (texture) to PNG.
 If multiple textures are contained within the same file, the three-digit index
 is appended to the file name.
 
-If `--key` is specified and the texture is a 16-bit format, all pure-black (0, 0, 0) pixels
-will be marked as completely transparent.
+#### tex tpage
+
+Convert a PSX texture page (`TPAGE*.BIN`) to one PNG per rectangle.
+The output directory must exist beforehand.
+A retail page stores each rectangle's 256-colour palette as the row named by
+its `clut_y` field, starting at x = 0; an early page has no palette and is
+written as greyscale indices.
+
+#### tex tpage-info
+
+Dump a texture page's rectangle table to JSON.
 
 ## Notes
 
