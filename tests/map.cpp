@@ -65,7 +65,14 @@ TEST_CASE("map write", "[map]")
     f.reset();
 
     REQUIRE(fsize == 2451);
-    REQUIRE(croc_checksum(buf, 2451) == 51998);
+
+    /* The trailing checksum covers every byte before it. */
+    uint32_t stored = (uint32_t)buf[fsize - 4]       |
+                      (uint32_t)buf[fsize - 3] << 8  |
+                      (uint32_t)buf[fsize - 2] << 16 |
+                      (uint32_t)buf[fsize - 1] << 24;
+    REQUIRE(stored == croc_checksum(buf, fsize - 4));
+    REQUIRE(croc_checksum(buf, fsize) == 51869);
 }
 
 TEST_CASE("extract level info", "[map]")

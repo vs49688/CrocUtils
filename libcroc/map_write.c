@@ -20,35 +20,82 @@
 #include <vsclib.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <libcroc/utildef.h>
 #include <libcroc/vec.h>
 #include <libcroc/col.h>
+#include <libcroc/checksum.h>
 #include <libcroc/map.h>
 
-static int write_mapstring(FILE *f, const char *s)
+/*
+ * Accumulates the checksum as the map is written.
+ * Everything after the leading size field is included; the size field's
+ * own contribution is added once its final value is known.
+ */
+typedef struct MapWriter {
+    FILE    *f;
+    uint32_t checksum;
+} MapWriter;
+
+static int mw_write(MapWriter *w, const void *p, size_t size)
 {
-    size_t len = s ? strlen(s) : 0;
-    if(len > 255)
-        len = 255;
+    const uint8_t *d = p;
 
-    if(vsc_fwrite_uint8(f, (uint8_t)len) != 1) {
-        errno = EIO;
-        return -1;
-    }
-
-    if(len == 0)
+    if(size == 0)
         return 0;
 
-    if(fwrite(s, len, 1, f) != 1) {
+    if(fwrite(d, size, 1, w->f) != 1) {
         errno = EIO;
         return -1;
     }
+
+    croc_checksum_append(&w->checksum, d, size);
 
     return 0;
 }
 
-static int write_tracks(FILE *f, const CrocMapTrack *tracks, uint16_t num)
+static int mw_write_le16(MapWriter *w, int16_t v)
+{
+    uint8_t buf[2];
+    vsc_write_le16(buf, v);
+    return mw_write(w, buf, sizeof(buf));
+}
+
+static int mw_write_leu16(MapWriter *w, uint16_t v)
+{
+    uint8_t buf[2];
+    vsc_write_leu16(buf, v);
+    return mw_write(w, buf, sizeof(buf));
+}
+
+static int mw_write_leu32(MapWriter *w, uint32_t v)
+{
+    uint8_t buf[4];
+    vsc_write_leu32(buf, v);
+    return mw_write(w, buf, sizeof(buf));
+}
+
+static int write_mapstring(MapWriter *w, const char *s)
+{
+    size_t  len = s ? strlen(s) : 0;
+    uint8_t l;
+
+    if(len > 255)
+        len = 255;
+
+    l = (uint8_t)len;
+
+    if(mw_write(w, &l, sizeof(l)) < 0)
+        return -1;
+
+    if(len == 0)
+        return 0;
+
+    return mw_write(w, s, len);
+}
+
+static int write_tracks(MapWriter *w, const CrocMapTrack *tracks, uint16_t num)
 {
     uint8_t buf[CROC_MAP_TRACK_SIZE];
 
@@ -63,16 +110,14 @@ static int write_tracks(FILE *f, const CrocMapTrack *tracks, uint16_t num)
         vsc_write_leu16(buf + 10, t->reserved0);
         vsc_write_leu16(buf + 12, t->reserved1);
 
-        if(fwrite(buf, CROC_MAP_TRACK_SIZE, 1, f) != 1) {
-            errno = EIO;
+        if(mw_write(w, buf, CROC_MAP_TRACK_SIZE) < 0)
             return -1;
-        }
     }
 
     return 0;
 }
 
-static int write_strats(FILE *f, const CrocMapStrat *strats, uint16_t num)
+static int write_strats(MapWriter *w, const CrocMapStrat *strats, uint16_t num)
 {
     uint8_t buf[CROC_MAX(CROC_MAP_BASE_STRAT_SIZE, CROC_MAP_WAYPOINT_SIZE)];
 
@@ -90,38 +135,32 @@ static int write_strats(FILE *f, const CrocMapStrat *strats, uint16_t num)
         vsc_write_le16(buf + 46, s->yr.v);
         vsc_write_le16(buf + 48, s->zr.v);
 
-        if(fwrite(buf, CROC_MAP_BASE_STRAT_SIZE, 1, f) != 1) {
-            errno = EIO;
-            return -1;
-        }
-
-        if(write_mapstring(f, s->name) < 0)
+        if(mw_write(w, buf, CROC_MAP_BASE_STRAT_SIZE) < 0)
             return -1;
 
-        if(vsc_fwrite_leu16(f, s->num_waypoints) != 1) {
-            errno = EIO;
+        if(write_mapstring(w, s->name) < 0)
             return -1;
-        }
 
-        for(int w = 0; w < s->num_waypoints; ++w) {
-            CrocMapWaypoint *wp = s->waypoint + w;
+        if(mw_write_leu16(w, s->num_waypoints) < 0)
+            return -1;
+
+        for(int wp_i = 0; wp_i < s->num_waypoints; ++wp_i) {
+            const CrocMapWaypoint *wp = s->waypoint + wp_i;
 
             vsc_write_le32(buf + 0, wp->x.v);
             vsc_write_le32(buf + 4, wp->y.v);
             vsc_write_le32(buf + 8, wp->z.v);
             vsc_write_leu32(buf + 12, wp->var);
 
-            if(fwrite(buf, CROC_MAP_WAYPOINT_SIZE, 1, f) != 1) {
-                errno = EIO;
+            if(mw_write(w, buf, CROC_MAP_WAYPOINT_SIZE) < 0)
                 return -1;
-            }
         }
     }
 
     return 0;
 }
 
-static int write_doors(FILE *f, const CrocMapDoor *doors, uint16_t num)
+static int write_doors(MapWriter *w, const CrocMapDoor *doors, uint16_t num)
 {
     uint8_t buf[CROC_MAP_DOOR_SIZE];
 
@@ -137,16 +176,14 @@ static int write_doors(FILE *f, const CrocMapDoor *doors, uint16_t num)
         vsc_write_leu16(buf + 10, d->flags);
         vsc_write_leu16(buf + 12, d->id);
 
-        if(fwrite(buf, CROC_MAP_DOOR_SIZE, 1, f) != 1) {
-            errno = EIO;
+        if(mw_write(w, buf, CROC_MAP_DOOR_SIZE) < 0)
             return -1;
-        }
     }
 
     return 0;
 }
 
-static int write_point(FILE *f, const CrocMapPointLight *point, uint16_t num)
+static int write_point(MapWriter *w, const CrocMapPointLight *point, uint16_t num)
 {
     uint8_t buf[CROC_MAP_POINT_LIGHT_SIZE];
 
@@ -162,37 +199,44 @@ static int write_point(FILE *f, const CrocMapPointLight *point, uint16_t num)
         vsc_write_le32(buf + 16, l->fade_from.v);
         vsc_write_le32(buf + 20, l->fade_to.v);
 
-        if(fwrite(buf, CROC_MAP_POINT_LIGHT_SIZE, 1, f) != 1) {
-            errno = EIO;
+        if(mw_write(w, buf, CROC_MAP_POINT_LIGHT_SIZE) < 0)
             return -1;
-        }
     }
+
     return 0;
 }
 
-static int write_direct(FILE *f, const CrocMap *map)
+static int write_direct(MapWriter *w, const CrocMap *map)
 {
-    uint8_t buf[CROC_MAP_DIRECT_LIGHT_SIZE * CROC_MAP_MAX_DIRECT_LIGHTS];
-
+    uint8_t  buf[CROC_MAP_DIRECT_LIGHT_SIZE * CROC_MAP_MAX_DIRECT_LIGHTS];
     uint8_t *tmp = buf;
+
     for(int i = 0; i < CROC_MAP_MAX_DIRECT_LIGHTS; ++i, tmp += CROC_MAP_DIRECT_LIGHT_SIZE) {
         const CrocMapDirectLight *l = map->direct_light + i;
         croc_vector_write(tmp + 0, &l->vector);
         croc_colour_write(tmp + 8, &l->colour);
     }
 
-    if(fwrite(buf, sizeof(buf), 1, f) != 1) {
-        errno = EIO;
-        return -1;
-    }
+    return mw_write(w, buf, sizeof(buf));
+}
 
-    return 0;
+/* Add the bytes of a value as they would appear in the file. */
+static uint32_t checksum_leu32(uint32_t v)
+{
+    return (v & 0xFF) + ((v >> 8) & 0xFF) + ((v >> 16) & 0xFF) + ((v >> 24) & 0xFF);
 }
 
 int croc_map_write(FILE *f, const CrocMap *map)
 {
     unsigned int wpc;
     long         startoffset, endoffset;
+    MapWriter    w;
+    uint32_t     checksum, size;
+
+    if(f == NULL || map == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
 
     /* Get the total waypoint count. */
     wpc = 0;
@@ -212,108 +256,125 @@ int croc_map_write(FILE *f, const CrocMap *map)
     if(vsc_fwrite_leu32(f, 0) != 1)
         goto iofail;
 
+    /* The size field is accounted for separately, once it's known. */
+    w.f        = f;
+    w.checksum = 0;
+
     /* Version */
-    if(vsc_fwrite_leu16(f, 21) != 1)
+    if(mw_write_leu16(&w, 21) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, 0) != 1)
+    if(mw_write_leu16(&w, 0) < 0)
         goto iofail;
 
-    if(write_mapstring(f, map->path) < 0)
-        return -1;
-
-    if(vsc_fwrite_leu16(f, (uint16_t)wpc) != 1)
+    if(write_mapstring(&w, map->path) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, map->width) != 1)
+    if(mw_write_leu16(&w, (uint16_t)wpc) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, map->height) != 1)
+    if(mw_write_leu16(&w, map->width) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, map->depth) != 1)
+    if(mw_write_leu16(&w, map->height) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, map->style) != 1)
+    if(mw_write_leu16(&w, map->depth) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->flags) != 1)
+    if(mw_write_leu16(&w, (uint16_t)map->style) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->cd_track) != 1)
+    if(mw_write_leu32(&w, map->flags) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->background) != 1)
+    if(mw_write_leu32(&w, map->cd_track) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->effect) != 1)
+    if(mw_write_leu32(&w, map->background) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->wait) != 1)
+    if(mw_write_leu32(&w, map->effect) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu32(f, map->ambience) != 1)
+    if(mw_write_leu32(&w, map->wait) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, 0) != 1) /* pad */
+    if(mw_write_leu32(&w, map->ambience) < 0)
         goto iofail;
 
-    if(vsc_fwrite_leu16(f, map->num_tracks) != 1)
+    if(mw_write_leu16(&w, 0) < 0) /* pad */
         goto iofail;
 
-    if(write_mapstring(f, map->name) < 0)
-        return -1;
-
-    if(vsc_fwrite_le16(f, map->start_rotation.v) != 1)
+    if(mw_write_leu16(&w, map->num_tracks) < 0)
         goto iofail;
 
-    if(write_tracks(f, map->track, map->num_tracks) < 0)
-        return -1;
-
-    if(vsc_fwrite_leu16(f, map->num_strats) < 0)
+    if(write_mapstring(&w, map->name) < 0)
         goto iofail;
 
-    if(write_strats(f, map->strat, map->num_strats) < 0)
-        return -1;
-
-    if(vsc_fwrite_leu16(f, map->num_doors) != 1)
+    if(mw_write_le16(&w, map->start_rotation.v) < 0)
         goto iofail;
 
-    if(write_doors(f, map->door, map->num_doors) < 0)
-        return -1;
-
-    if(vsc_fwrite_leu16(f, map->num_point_lights) != 1)
+    if(write_tracks(&w, map->track, map->num_tracks) < 0)
         goto iofail;
 
-    if(write_point(f, map->point_light, map->num_point_lights) < 0)
-        return -1;
-
-    if(write_direct(f, map) < 0)
-        return -1;
-
-    if(croc_colour_fwrite(f, &map->ambient_colour) < 0)
+    if(mw_write_leu16(&w, map->num_strats) < 0)
         goto iofail;
+
+    if(write_strats(&w, map->strat, map->num_strats) < 0)
+        goto iofail;
+
+    if(mw_write_leu16(&w, map->num_doors) < 0)
+        goto iofail;
+
+    if(write_doors(&w, map->door, map->num_doors) < 0)
+        goto iofail;
+
+    if(mw_write_leu16(&w, map->num_point_lights) < 0)
+        goto iofail;
+
+    if(write_point(&w, map->point_light, map->num_point_lights) < 0)
+        goto iofail;
+
+    if(write_direct(&w, map) < 0)
+        goto iofail;
+
+    {
+        uint8_t buf[CROC_COLOUR_SIZE];
+        croc_colour_write(buf, &map->ambient_colour);
+
+        if(mw_write(&w, buf, sizeof(buf)) < 0)
+            goto iofail;
+    }
 
     /* Write the size field. */
 
     if((endoffset = ftell(f)) < 0) /* Sets errno */
         return -1;
 
+    if(endoffset - startoffset - 4 > UINT32_MAX) {
+        errno = ERANGE;
+        return -1;
+    }
+
+    size = (uint32_t)((endoffset - startoffset) - 4);
+
     if(fseek(f, startoffset, SEEK_SET) < 0)
         return -1;
 
-    if(vsc_fwrite_leu32(f, (uint32_t)((endoffset - startoffset) - 4)) != 1)
+    if(vsc_fwrite_leu32(f, size) != 1)
         goto iofail;
 
     /*
-     * FIXME: Actually calculate the checksum. The game doesn't check it anyway.
-     *  Will need to rip this all out once vsclib has its IO abstraction. Then
-     *  the checksum can be calculated on-the-fly.
+     * The checksum covers every byte before it, including the size field.
+     * The size field is the only part written before its value was known.
      */
+    checksum = w.checksum + checksum_leu32(size);
+
     if(fseek(f, 0, SEEK_END) < 0)
         return -1;
 
-    if(vsc_fwrite_leu32(f, map->_checksum) != 1)
+    if(vsc_fwrite_leu32(f, checksum) != 1)
         goto iofail;
 
     return 0;
