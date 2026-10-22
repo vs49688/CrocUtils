@@ -31,6 +31,15 @@ TEST_CASE("directory read/write", "[directory]")
     size_t fsize = (size_t)vsc_ftello(f.get());
     f.reset();
 
+    /* The writer appends the byte sum of everything before it. */
+    REQUIRE(fsize == 4 + directory.size() * CROC_DIRENTRY_SIZE + 4);
+
+    uint32_t stored = (uint32_t)buf[fsize - 4]       |
+                      (uint32_t)buf[fsize - 3] << 8  |
+                      (uint32_t)buf[fsize - 2] << 16 |
+                      (uint32_t)buf[fsize - 1] << 24;
+    CHECK(stored == croc_checksum(buf, fsize - 4));
+
     f.reset(fmemopen(buf, fsize, "rb"));
     REQUIRE(f != nullptr);
 

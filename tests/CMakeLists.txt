@@ -11,6 +11,10 @@ add_executable(libcroc_tests
         colour.cpp
         directory.cpp
         map.cpp
+        strun.cpp
+        util.cpp
+        wad.cpp
+        wadfs.cpp
 )
 
 target_link_libraries(libcroc_tests libcroc vsclib vscpplib)

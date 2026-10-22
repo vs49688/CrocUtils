@@ -9,3 +9,4 @@
 **/result-*
 **/.DS_Store
 
+/tests/testdata/wadfs_test.*
