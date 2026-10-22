@@ -87,17 +87,16 @@ will be marked as completely transparent.
 ## Notes
 
 * Odd padding in PSX maps
-  - There was a batch of PSX maps I didn't extract properly.
-    Either I `fopen()`'d the file without `b` and Windows
-    added padding, or the iso extraction too messed up.
-  - There were sets of `0x0D 0x0A` (or CRLF) randomly in there.
+  - Some PSX map dumps carry stray `0x0D 0x0A` pairs; they are an artefact of
+    the dump, not part of the format.
 * Extract the ISOs with https://github.com/cebix/psximager/
 * All 0.12 beta maps convert fine and are either `v12_old` or `v12_old_noambient`.
-* The .MAP files SLUS-00593, SLPS-01055, and SLES-00593 are identical. They are either `normal`, or `v12`
+* The .MAP files on SLUS-00530, SLPS-01055 and SLES-00593 are identical
+  (`normal` format).
 
 * There are differences between the PSX and PC maps. Don't be alarmed if things look slightly different.
     ```
-    $ maptool decompile resources/maps/map/slus00530/MP010_03.MAP  | jq .point_lights[0]
+    $ jq .point_lights[0] resources/maps/json/slus00530/MP010_03.json
     {
       "position": [
         0.1999969482421875,
@@ -112,7 +111,7 @@ will be marked as completely transparent.
       "fade_from": 1,
       "fade_to": 1.5
     }
-    $ maptool decompile resources/maps/map/pc/MP010_03.MAP  | jq .point_lights[0]
+    $ jq .point_lights[0] resources/maps/json/pc/MP010_03.json
     {
       "position": [
         0,
