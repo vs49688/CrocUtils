@@ -47,8 +47,7 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
     const T      *out_end = out + (uncompressed_size / sizeof(T));
 
     if(uncompressed_size % sizeof(T)) {
-        errno = EINVAL;
-        return -1;
+        return VSC_ERROR(EINVAL);
     }
 
     while(in < in_end) {
@@ -59,33 +58,45 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
          */
         int8_t c = *in++;
         if(c < 0) {
-            // fprintf(stderr, "C <  0: run of %d bytes\n", -c);
-            if(out + -c > out_end) {
-                errno = ERANGE;
-                return -1;
+            size_t count = (size_t)(-(int)c);
+
+            if(count > (size_t)(out_end - out)) {
+                return VSC_ERROR(ERANGE);
             }
 
-            memcpy(out, in, -c * sizeof(T));
+            if(count * sizeof(T) > (size_t)(in_end - in)) {
+                return VSC_ERROR(EIO);
+            }
 
-            out += -c;
-            in += -c * sizeof(T);
+            memcpy(out, in, count * sizeof(T));
+
+            out += count;
+            in += count * sizeof(T);
         } else {
-            // fprintf(stderr, "C >= 0: %d + %zu of %d\n", c, c + base_len, *in);
-            if(out + c + base_len > out_end) {
-                errno = ERANGE;
-                return -1;
+            size_t count = (size_t)c + base_len;
+            T      value;
+
+            if(count > (size_t)(out_end - out)) {
+                return VSC_ERROR(ERANGE);
             }
 
-            for(int i = 0; i < c + base_len; ++i) {
-                /* NB: endianness is a thing -.= */
-                // out[i] = *reinterpret_cast<const T*>(in);
-                out[i] = read_le<T>(in);
+            if((size_t)(in_end - in) < sizeof(T)) {
+                return VSC_ERROR(EIO);
             }
+
+            value = read_le<T>(in);
+
+            for(size_t i = 0; i < count; ++i)
+                out[i] = value;
 
             in += sizeof(T);
-            out += c + base_len;
+            out += count;
         }
     }
+
+    /* The stream must produce exactly the declared output. */
+    if(out != out_end)
+        return VSC_ERROR(EIO);
 
     return 0;
 }

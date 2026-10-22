@@ -40,17 +40,17 @@ static inline croc_x0412_t croc_float_to_x0412(float val)
 
 static inline float croc_x1616_to_float(croc_x1616_t val)
 {
-    return val.v / CROC_X1616_ONE;
+    return (float)val.v / CROC_X1616_ONE;
 }
 
 static inline float croc_x2012_to_float(croc_x2012_t val)
 {
-    return val.v / CROC_X2012_ONE;
+    return (float)val.v / CROC_X2012_ONE;
 }
 
 static inline float croc_x0412_to_float(croc_x0412_t val)
 {
-    return val.v / CROC_X0412_ONE;
+    return (float)val.v / CROC_X0412_ONE;
 }
 
-#endif /* LIBCROC_FIXED_H */
+#endif /* _LIBCROC_FIXED_H */

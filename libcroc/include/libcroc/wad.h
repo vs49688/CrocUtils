@@ -20,9 +20,10 @@
 
 #include <stddef.h>
 #include <stdio.h>
-#include <cJSON.h>
 #include "waddef.h"
-#include "mapdef.h"
+
+struct cJSON;
+typedef struct cJSON cJSON;
 
 #ifdef __cplusplus
 extern "C" {

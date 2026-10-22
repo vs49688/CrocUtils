@@ -180,7 +180,7 @@ int croc_map_rebase(CrocMap *map, int base)
 
     /* Do it. */
     for(int i = 0; i < map->num_doors; ++i)
-        map->door[i].level += base;
+        map->door[i].level = (uint16_t)(map->door[i].level + base);
 
     return 0;
 }

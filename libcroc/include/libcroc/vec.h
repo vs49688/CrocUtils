@@ -25,7 +25,7 @@
 extern "C" {
 #endif
 
-CrocVector *croc_vector_read(void *p, CrocVector *v);
+CrocVector *croc_vector_read(const void *p, CrocVector *v);
 void        croc_vector_write(void *p, const CrocVector *v);
 
 CrocVector *croc_vector_fread(FILE *f, CrocVector *v);

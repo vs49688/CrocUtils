@@ -24,11 +24,12 @@
 #include <cJSON.h>
 #include <vsclib.h>
 #include <libcroc/wad.h>
+#include <libcroc/util.h>
 
 int wad_extract(int argc, char **argv)
 {
     const char         *basename, *filename;
-    int                 ret   = -1, r;
+    int                 ret   = 1, r;
     FILE               *fp    = NULL;
     const CrocWadEntry *index = NULL;
     CrocWadFs          *wadfs = NULL;
@@ -42,7 +43,7 @@ int wad_extract(int argc, char **argv)
 
     if((r = croc_wadfs_open(&wadfs, basename)) < 0) {
         vsc_fperror(stderr, r, "Failed to open WAD");
-        return -1;
+        return 1;
     }
 
     r = croc_wadfs_load(wadfs, filename, &data, &index);
@@ -56,6 +57,7 @@ int wad_extract(int argc, char **argv)
 
     if(argc == 4 && !strcmp("-", argv[3])) {
         fp = stdout;
+        croc_util_set_binary(fp);
     } else {
         if(argc == 4) {
             if((r = vsc_chdir(argv[3])) < 0) {
@@ -64,13 +66,18 @@ int wad_extract(int argc, char **argv)
             }
         }
 
+        if(!croc_util_is_safe_filename(index->filename)) {
+            fprintf(stderr, "Refusing to write unsafe filename '%s'.\n", index->filename);
+            goto done;
+        }
+
         if((r = vsc_fopen(index->filename, "wb", &fp)) < 0) {
             vsc_fperror(stderr, r, "Unable to open output file '%s'", index->filename);
             goto done;
         }
     }
 
-    if(fwrite(data, index->uncompressed_size, 1, fp) != 1) {
+    if(index->uncompressed_size > 0 && fwrite(data, index->uncompressed_size, 1, fp) != 1) {
         vsc_fperror(stderr, VSC_ERROR(EIO), "Unable to write output file");
         goto done;
     }

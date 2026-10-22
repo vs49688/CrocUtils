@@ -25,7 +25,7 @@
 extern "C" {
 #endif
 
-CrocColour *croc_colour_read(void *p, CrocColour *c);
+CrocColour *croc_colour_read(const void *p, CrocColour *c);
 void        croc_colour_write(void *p, const CrocColour *c);
 
 CrocColour *croc_colour_fread(FILE *f, CrocColour *c);
@@ -42,4 +42,4 @@ uint32_t   croc_colour_pack_rgba8888(CrocColour c);
 }
 #endif
 
-#endif /* _COLCROC_VEC_H */
+#endif /* _LIBCROC_COL_H */

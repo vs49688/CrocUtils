@@ -17,6 +17,7 @@
  */
 #include <vsclib.h>
 #include <errno.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <libcroc/util.h>
 #include <libcroc/dir.h>
@@ -68,7 +69,18 @@ static int write_file(const char *path, CrocDirEntry *entry, FILE *outfp, vsc_of
 
     printf("\r[%12s] %zu bytes\n", namebuf, size);
 
-    if(fwrite(data, size, 1, outfp) != 1) {
+    /*
+     * An entry stores a 32-bit offset, so both the start of this file and the
+     * end of its data have to lie inside the 4 GiB those offsets can address.
+     */
+    if(pos < 0 || (uint64_t)pos > UINT32_MAX || (uint64_t)pos + size > (uint64_t)UINT32_MAX + 1) {
+        fclose(fp);
+        vsc_free(data);
+        printf("\r[%12s] data file is too large, skipping...\n", namebuf);
+        return -1;
+    }
+
+    if(size > 0 && fwrite(data, size, 1, outfp) != 1) {
         fclose(fp);
         vsc_free(data);
         printf("\r[%12s] %zu bytes, fwrite() error, skipping...\n", namebuf, size);
@@ -81,7 +93,7 @@ static int write_file(const char *path, CrocDirEntry *entry, FILE *outfp, vsc_of
     memcpy(entry->name, namebuf, sizeof(entry->name));
     entry->size    = (uint32_t)size;
     entry->restart = 0;
-    entry->offset  = pos;
+    entry->offset  = (uint32_t)pos;
     entry->usage   = 0;
     return 0;
 }
@@ -122,6 +134,7 @@ int crocfile_build(int argc, char **argv)
     }
 
     (void)fclose(fp);
+    fp = NULL;
 
     if((r = vsc_fopen(dir_name, "wb", &fp)) < 0) {
         vsc_fperror(stderr, r, "Unable to open file '%s'", dir_name);

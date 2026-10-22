@@ -19,6 +19,7 @@
 #define _LIBCROC_UTIL_H
 
 #include <stdint.h>
+#include <stdio.h>
 #include "utildef.h"
 
 #ifdef __cplusplus
@@ -27,6 +28,30 @@ extern "C" {
 
 /* Get a pointer to the filename of a path. */
 const char *croc_util_get_filename(const char *path);
+
+/*
+ * Is this a plain filename that can safely be written into a directory?
+ * Rejects empty names, path separators, drive letters and control characters.
+ */
+int croc_util_is_safe_filename(const char *name);
+
+/*
+ * Put a stream into binary mode. No-op on platforms without text mode.
+ *
+ * Use this for any stream carrying a binary payload: a text-mode stream would
+ * translate its bytes.  Unlike a named file, stdout cannot be reopened, so the
+ * mode has to be set on the descriptor.
+ */
+void croc_util_set_binary(FILE *f);
+
+/*
+ * Put a JSON writer's stream into binary mode unless it is a terminal.
+ *
+ * A JSON document piped or redirected must come out byte-for-byte as it would
+ * anywhere else; on a terminal the platform's line endings are worth more than
+ * that.  No-op on platforms without text mode.
+ */
+void croc_util_set_json_output(FILE *f);
 
 /*
  * Rip the level+sublevel from the filename (if possible)

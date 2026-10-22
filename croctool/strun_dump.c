@@ -20,6 +20,7 @@
 #include <vsclib.h>
 #include <cJSON.h>
 #include <libcroc/strun.h>
+#include <libcroc/util.h>
 
 int strun_dump(int argc, char **argv)
 {
@@ -57,9 +58,10 @@ int strun_dump(int argc, char **argv)
     }
 
     if(argc == 3 && strcmp("-", argv[2]) != 0) {
-        fp = fopen(argv[2], "w");
+        fp = fopen(argv[2], "wb");
     } else {
         fp = stdout;
+        croc_util_set_json_output(fp);
     }
 
     if(fp == NULL) {

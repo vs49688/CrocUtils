@@ -24,12 +24,13 @@
 #include <cJSON.h>
 #include <vsclib.h>
 #include <libcroc/wad.h>
+#include <libcroc/util.h>
 
 int wad_extract_all(int argc, char **argv)
 {
     const char *basename;
-    int         ret   = -1, r;
-    FILE       *fp2   = NULL;
+    int         ret = 1, failed = 0, r;
+    FILE       *fp    = NULL;
     CrocWadFs  *wadfs = NULL;
     void       *data  = NULL;
 
@@ -40,7 +41,7 @@ int wad_extract_all(int argc, char **argv)
 
     if((r = croc_wadfs_open(&wadfs, basename)) < 0) {
         vsc_fperror(stderr, r, "Failed to open WAD");
-        return -1;
+        return 1;
     }
 
     if(argc == 3 && (r = vsc_chdir(argv[2])) < 0) {
@@ -51,18 +52,27 @@ int wad_extract_all(int argc, char **argv)
     for(size_t i = 0; i < wadfs->num_entries; ++i) {
         const CrocWadEntry *e = wadfs->entries + i;
 
-        if((r = vsc_fopen(e->filename, "wb", &fp2)) < 0) {
-            vsc_fperror(stderr, r, "Unable to open output file '%s'", e->filename);
-            goto next;
+        if(!croc_util_is_safe_filename(e->filename)) {
+            fprintf(stderr, "Refusing to write unsafe filename '%s'.\n", e->filename);
+            failed = 1;
+            continue;
         }
 
         if((r = croc_wad_load_entry(wadfs->wad, e, &data)) < 0) {
             vsc_fperror(stderr, r, "Extraction of '%s' failed", e->filename);
+            failed = 1;
             goto next;
         }
 
-        if(fwrite(data, e->uncompressed_size, 1, fp2) != 1) {
+        if((r = vsc_fopen(e->filename, "wb", &fp)) < 0) {
+            vsc_fperror(stderr, r, "Unable to open output file '%s'", e->filename);
+            failed = 1;
+            goto next;
+        }
+
+        if(e->uncompressed_size > 0 && fwrite(data, e->uncompressed_size, 1, fp) != 1) {
             vsc_fperror(stderr, VSC_ERROR(EIO), "Unable to write output file '%s'", e->filename);
+            failed = 1;
             goto next;
         }
 
@@ -71,11 +81,14 @@ next:
             vsc_free(data);
         data = NULL;
 
-        if(fp2 != NULL)
-            fclose(fp2);
+        if(fp != NULL) {
+            (void)fclose(fp);
+            fp = NULL;
+        }
     }
 
-    ret = 0;
+    ret = failed ? 1 : 0;
+
 done:
 
     if(wadfs != NULL)

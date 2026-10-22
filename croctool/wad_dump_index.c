@@ -23,6 +23,7 @@
 #include <cJSON.h>
 #include <vsclib.h>
 #include <libcroc/wad.h>
+#include <libcroc/util.h>
 
 int wad_dump_index(int argc, char **argv)
 {
@@ -60,9 +61,10 @@ int wad_dump_index(int argc, char **argv)
     }
 
     if(argc == 3 && strcmp("-", argv[2]) != 0) {
-        fp = fopen(argv[2], "w");
+        fp = fopen(argv[2], "wb");
     } else {
         fp = stdout;
+        croc_util_set_json_output(fp);
     }
 
     if(fp == NULL) {
@@ -85,7 +87,7 @@ done:
         cJSON_Delete(j);
 
     if(entries != NULL)
-        vsc_free(entries);
+        croc_wad_free_index(entries, ecount);
 
     if(fp != NULL && fp != stdout)
         (void)fclose(fp);

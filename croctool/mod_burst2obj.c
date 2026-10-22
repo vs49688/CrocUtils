@@ -68,7 +68,7 @@ int mod_burst2obj(int argc, char **argv)
     fp = NULL;
 
     filename = croc_util_get_filename(argv[1]);
-    if((ext = strchr(filename, '.')) == NULL)
+    if((ext = strrchr(filename, '.')) == NULL)
         ext = filename + strlen(filename);
 
     for(size_t i = 0; i < num; ++i) {
@@ -86,7 +86,7 @@ int mod_burst2obj(int argc, char **argv)
     for(size_t i = 0; i < num; ++i) {
         croc_mod_sort_faces(models + i);
 
-        if((outname = vsc_asprintf("%s/%.*s.%02zu.obj", outdir, (int)(ext - filename), filename, i)) == NULL) {
+        if((outname = vsc_asprintf("%s/%.*s.%02llu.obj", outdir, (int)(ext - filename), filename, (unsigned long long)i)) == NULL) {
             fprintf(stderr, "Failed to allocate memory: %s\n", strerror(errno));
             goto done;
         }

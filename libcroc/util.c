@@ -19,6 +19,12 @@
 #include <stdint.h>
 #include <string.h>
 #include <errno.h>
+#include <stdio.h>
+
+#if defined(_WIN32)
+#include <io.h>
+#include <fcntl.h>
+#endif
 
 #include <libcroc/util.h>
 #include <libcroc/mapdef.h>
@@ -33,6 +39,56 @@ const char *croc_util_get_filename(const char *path)
         return path;
     else
         return start + 1;
+}
+
+int croc_util_is_safe_filename(const char *name)
+{
+    if(name == NULL || *name == '\0')
+        return 0;
+
+    if(!strcmp(name, ".") || !strcmp(name, ".."))
+        return 0;
+
+    for(const char *p = name; *p != '\0'; ++p) {
+        unsigned char c = (unsigned char)*p;
+
+        if(c < 0x20 || c == 0x7F)
+            return 0;
+
+        if(c == '/' || c == '\\' || c == ':')
+            return 0;
+    }
+
+    return 1;
+}
+
+void croc_util_set_binary(FILE *f)
+{
+#if defined(_WIN32)
+    (void)_setmode(_fileno(f), _O_BINARY);
+#else
+    (void)f;
+#endif
+}
+
+void croc_util_set_json_output(FILE *f)
+{
+#if defined(_WIN32)
+    int fd;
+
+    if(f == NULL)
+        return;
+
+    fd = _fileno(f);
+
+    /* A terminal gets the platform's line endings; anything else is a pipe or
+     * a redirected file and must match what the same command writes elsewhere.
+     * A failed _isatty() reads as "not a terminal", which is the safe side. */
+    if(fd < 0 || !_isatty(fd))
+        (void)_setmode(fd, _O_BINARY);
+#else
+    (void)f;
+#endif
 }
 
 int croc_extract_level_info(const char *path, uint16_t *level, uint16_t *sublevel)

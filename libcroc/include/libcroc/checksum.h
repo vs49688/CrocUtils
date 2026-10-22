@@ -31,8 +31,8 @@ extern "C" {
  *   is usually included too.
  * - Initial checksum value is 0.
  */
-void     croc_checksum_append(uint32_t *ck, void *p, size_t size);
-uint32_t croc_checksum(void *p, size_t size);
+void     croc_checksum_append(uint32_t *ck, const void *p, size_t size);
+uint32_t croc_checksum(const void *p, size_t size);
 
 #ifdef __cplusplus
 }

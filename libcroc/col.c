@@ -19,13 +19,13 @@
 #include <vsclib.h>
 #include <libcroc/col.h>
 
-CrocColour *croc_colour_read(void *p, CrocColour *c)
+CrocColour *croc_colour_read(const void *p, CrocColour *c)
 {
-    uint8_t *d = p;
-    c->r       = vsc_read_uint8(d + 0);
-    c->g       = vsc_read_uint8(d + 1);
-    c->b       = vsc_read_uint8(d + 2);
-    c->pad     = vsc_read_uint8(d + 3);
+    const uint8_t *d = p;
+    c->r             = vsc_read_uint8(d + 0);
+    c->g             = vsc_read_uint8(d + 1);
+    c->b             = vsc_read_uint8(d + 2);
+    c->pad           = vsc_read_uint8(d + 3);
     return c;
 }
 
@@ -112,5 +112,5 @@ uint16_t croc_colour_pack_rgb565(CrocColour c)
 
 uint32_t croc_colour_pack_rgba8888(CrocColour c)
 {
-    return (c.r << 24u) | (c.g << 16u) | (c.b << 8u) | (c.pad << 0u);
+    return ((uint32_t)c.r << 24u) | ((uint32_t)c.g << 16u) | ((uint32_t)c.b << 8u) | ((uint32_t)c.pad << 0u);
 }

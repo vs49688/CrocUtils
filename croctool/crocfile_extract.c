@@ -39,12 +39,11 @@ static int write_manifest(const char *path, const CrocDirEntry *entries, size_t 
         goto done;
     }
 
-    if((f = fopen(path, "wb")) == NULL) {
+    if((f = fopen(path, "wb")) == NULL)
         goto done;
-    }
 
     if(fwrite(s, strlen(s), 1, f) != 1) {
-        errno = ENOMEM;
+        errno = EIO;
         goto done;
     }
 
@@ -66,14 +65,59 @@ done:
     return ret;
 }
 
+static int write_entry(const char *out, const CrocDirEntry *d, const uint8_t *data, size_t datasize)
+{
+    FILE *f    = NULL;
+    char *path = NULL;
+    int   ret  = -1;
+
+    if(!croc_util_is_safe_filename(d->name)) {
+        fprintf(stderr, "Refusing to write unsafe filename '%s'.\n", d->name);
+        return -1;
+    }
+
+    if(d->offset > datasize || d->size > datasize - d->offset) {
+        fprintf(stderr, "Extents for file %s out of range, skipping...\n", d->name);
+        return -1;
+    }
+
+    if((path = vsc_asprintf("%s/%s", out, d->name)) == NULL) {
+        fprintf(stderr, "%s\n", strerror(ENOMEM));
+        return -1;
+    }
+
+    if((f = fopen(path, "wb")) == NULL) {
+        fprintf(stderr, "Unable to open output file %s: %s\n", path, strerror(errno));
+        goto done;
+    }
+
+    if(d->size > 0 && fwrite(data + d->offset, d->size, 1, f) != 1) {
+        errno = EIO;
+        fprintf(stderr, "Unable to write output file %s: %s\n", path, strerror(errno));
+        goto done;
+    }
+
+    ret = 0;
+
+done:
+    if(f != NULL)
+        fclose(f);
+
+    if(path != NULL)
+        vsc_free(path);
+
+    return ret;
+}
+
 int crocfile_extract(int argc, char **argv)
 {
-    int           oldstyle, ret    = 1, r;
+    int           ret = 1, r;
     size_t        dcount, datasize = 0;
-    CrocDirEntry *entries = NULL;
-    FILE         *f       = NULL;
-    void         *data    = NULL;
-    char         *outpath = NULL, *filename;
+    CrocDirEntry *entries  = NULL;
+    FILE         *f        = NULL;
+    void         *data     = NULL;
+    char         *manifest = NULL;
+    int           failed   = 0;
 
     const char *dirpath  = argv[1];
     const char *datapath = argv[2];
@@ -89,7 +133,7 @@ int crocfile_extract(int argc, char **argv)
         goto done;
     }
 
-    if((r = croc_dir_read(f, &entries, &dcount, &oldstyle)) < 0) {
+    if((r = croc_dir_read(f, &entries, &dcount, NULL)) < 0) {
         vsc_fperror(stderr, r, "Unable to read directory");
         goto done;
     }
@@ -109,49 +153,27 @@ int crocfile_extract(int argc, char **argv)
     (void)fclose(f);
     f = NULL;
 
-    if((outpath = vsc_asprintf("%s/manifest.json", out)) == NULL) {
+    if((manifest = vsc_asprintf("%s/manifest.json", out)) == NULL) {
         fprintf(stderr, "%s\n", strerror(ENOMEM));
         goto done;
     }
 
-    if(write_manifest(outpath, entries, dcount) < 0) {
+    if(write_manifest(manifest, entries, dcount) < 0) {
         fprintf(stderr, "Unable to write manifest: %s\n", strerror(errno));
         goto done;
     }
 
-    filename = (char *)croc_util_get_filename(outpath);
-
     for(size_t i = 0; i < dcount; ++i) {
-        CrocDirEntry *d = entries + i;
-
-        if(d->offset >= datasize || (d->offset + d->size) > datasize) {
-            fprintf(stderr, "Extents for file %s out of range, skipping...\n", d->name);
-            continue;
-        }
-
-        strncpy(filename, d->name, CROC_DIRENTRY_NAME_SIZE + 1);
-
-        if((f = fopen(outpath, "wb")) == NULL) {
-            fprintf(stderr, "Unable to open output file %s: %s\n", outpath, strerror(errno));
-            goto done;
-        }
-
-        if(d->size > 0 && fwrite((uint8_t *)data + d->offset, d->size, 1, f) != 1) {
-            errno = EIO;
-            fprintf(stderr, "Unable to write output file %s: %s\n", outpath, strerror(errno));
-            goto done;
-        }
-
-        (void)fclose(f);
-        f = NULL;
+        if(write_entry(out, entries + i, data, datasize) < 0)
+            failed = 1;
     }
 
-    ret = 0;
+    ret = failed ? 1 : 0;
 
 done:
 
-    if(outpath != NULL)
-        vsc_free(outpath);
+    if(manifest != NULL)
+        vsc_free(manifest);
 
     if(data != NULL)
         vsc_free(data);
@@ -161,5 +183,6 @@ done:
 
     if(f != NULL)
         fclose(f);
+
     return ret;
 }

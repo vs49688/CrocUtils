@@ -3,7 +3,10 @@
 
 int version(int argc, char **argv)
 {
-    fputs("CrocUtils " CROCTOOL_VERSION_STRING " - Copyright (C) 2019-2025 Zane van Iperen\n"
+    (void)argc;
+    (void)argv;
+
+    fputs("CrocUtils " CROCTOOL_VERSION_STRING " - Copyright (C) 2019-2026 Zane van Iperen\n"
           "  Contact: zane@zanevaniperen.com\n"
           "\n"
           "Built from commit: " CROCTOOL_COMMIT_HASH "\n"

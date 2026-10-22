@@ -63,6 +63,7 @@ int map_decompile(int argc, char **argv)
         fp = fopen(argv[2], "wb");
     } else {
         fp = stdout;
+        croc_util_set_json_output(fp);
     }
 
     if(fp == NULL) {

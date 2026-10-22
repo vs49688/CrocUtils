@@ -100,7 +100,7 @@ static int read_face(FILE *f, CrocModelFace *face, CrocModelType type)
         /* Handy heuristic that seems to work. Only do this if autodetecting. */
         size_t nlen = strnlen(face->material, CROC_MODEL_FACE_NAME_LENGTH);
         for(size_t i = 0; i < nlen; ++i) {
-            if(!isprint(face->material[i])) {
+            if(!isprint((unsigned char)face->material[i])) {
                 errno = ERANGE;
                 return -1;
             }

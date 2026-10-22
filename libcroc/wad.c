@@ -18,12 +18,11 @@
 #include <string.h>
 #include <stdio.h>
 #include <errno.h>
-#include <assert.h>
 #include <vsclib.h>
+#include <cJSON.h>
 #include <libcroc/wad.h>
 #include <libcroc/util.h>
 
-// clang-format off
 const char *const CrocWadPaths[] = {
     [CROC_WAD_NONE]              = "",
     [CROC_WAD_ANIMS]             = "anims",
@@ -61,7 +60,6 @@ const char *const CrocWadPaths[] = {
     [CROC_WAD_PALETTES]          = "palettes",
     [CROC_WAD_STRATS]            = "strats",
 };
-// clang-format on
 
 /* Is the file a Saturn MPLOAD%02u.WAD? */
 int croc_wad_is_mpload(const char *path, unsigned int *level)
@@ -111,52 +109,77 @@ int croc_wad_is_mapxx(const char *path, unsigned int *level)
     return 1;
 }
 
+#define CROC_WAD_IDX_FIELDS 5
+
 typedef struct IdxParseState {
     size_t        entry_index;
     size_t        item_index;
+    size_t        num_entries;
     CrocWadEntry *entries;
 } IdxParseState;
+
+/* Parse a bounded, unsigned decimal field. */
+static int croc_wad_parse_u32(const char *s, const char *e, uint32_t *out)
+{
+    uint32_t v = 0;
+
+    if(s == e)
+        return -1;
+
+    for(const char *p = s; p != e; ++p) {
+        uint32_t d;
+
+        if(*p < '0' || *p > '9')
+            return -1;
+
+        d = (uint32_t)(*p - '0');
+        if(v > (UINT32_MAX - d) / 10)
+            return -1;
+
+        v = v * 10 + d;
+    }
+
+    *out = v;
+    return 0;
+}
 
 static int croc_wad_parse_item(const char *s, const char *e, void *user)
 {
     IdxParseState *idx = user;
-    CrocWadEntry  *ent = idx->entries + idx->entry_index;
-    char          *end = (char *)s;
-    int            r;
+    CrocWadEntry  *ent;
+
+    if(idx->entry_index >= idx->num_entries || idx->item_index >= CROC_WAD_IDX_FIELDS)
+        return VSC_ERROR(EINVAL);
+
+    ent = idx->entries + idx->entry_index;
 
     switch(idx->item_index) {
         case 0: /* Filename */
-            if(!(ent->filename = vsc_malloc(e - s + 1)))
-                return VSC_ERROR(ENOMEM);
+            if(s == e)
+                return VSC_ERROR(EINVAL);
 
-            memcpy(ent->filename, s, e - s);
-            ent->filename[e - s] = '\0';
+            if(!(ent->filename = vsc_strdupr(s, e)))
+                return VSC_ERROR(ENOMEM);
             break;
 
         case 1: /* File offset. */
-            errno       = 0;
-            ent->offset = (uint32_t)strtoul(s, &end, 10);
-            if(errno || end != e)
-                goto fail;
+            if(croc_wad_parse_u32(s, e, &ent->offset) < 0)
+                return VSC_ERROR(EINVAL);
             break;
 
         case 2: /* Compressed size. */
-            errno                = 0;
-            ent->compressed_size = (uint32_t)strtoul(s, &end, 10);
-            if(errno || end != e)
-                goto fail;
+            if(croc_wad_parse_u32(s, e, &ent->compressed_size) < 0)
+                return VSC_ERROR(EINVAL);
             break;
 
         case 3: /* Uncompressed size. */
-            errno                  = 0;
-            ent->uncompressed_size = (uint32_t)strtoul(s, &end, 10);
-            if(errno || end != e)
-                goto fail;
+            if(croc_wad_parse_u32(s, e, &ent->uncompressed_size) < 0)
+                return VSC_ERROR(EINVAL);
             break;
 
         case 4: /* Compression type. */
             if(e != s + 1)
-                goto fail;
+                return VSC_ERROR(EINVAL);
 
             switch(*s) {
                 case 'b':
@@ -169,19 +192,13 @@ static int croc_wad_parse_item(const char *s, const char *e, void *user)
                     ent->rle_type = CROC_WAD_RLE_NONE;
                     break;
                 default:
-                    goto fail;
+                    return VSC_ERROR(EINVAL);
             }
             break;
-
-        default:
-            goto fail;
     }
 
-    idx->item_index = (idx->item_index + 1) % 5;
+    ++idx->item_index;
     return 0;
-
-fail:
-    return VSC_ERROR(EINVAL);
 }
 
 static int croc_wad_parse_line(const char *s, const char *e, void *user)
@@ -197,8 +214,17 @@ static int croc_wad_parse_line(const char *s, const char *e, void *user)
     if(s == e)
         return 0;
 
+    if(idx->entry_index >= idx->num_entries)
+        return VSC_ERROR(EINVAL);
+
+    idx->item_index = 0;
+
     if((r = vsc_for_each_delim(s, e, ',', croc_wad_parse_item, idx)) < 0)
         return r;
+
+    /* Reject short lines as well as those with trailing garbage. */
+    if(idx->item_index != CROC_WAD_IDX_FIELDS)
+        return VSC_ERROR(EINVAL);
 
     ++idx->entry_index;
     return 0;
@@ -207,30 +233,50 @@ static int croc_wad_parse_line(const char *s, const char *e, void *user)
 int croc_wad_read_index(FILE *f, CrocWadEntry **_entries, size_t *num)
 {
     void         *data = NULL;
-    size_t        size = 0, num_ = 0;
+    size_t        size = 0, max_entries = 0;
     const char   *start;
     CrocWadEntry *entries = NULL;
     IdxParseState idx;
     int           r;
 
+    if(_entries == NULL || num == NULL || f == NULL)
+        return VSC_ERROR(EINVAL);
+
+    *_entries = NULL;
+    *num      = 0;
+
     /* We need to do two passes, so just load the whole thing. */
     if((r = vsc_freadall(&data, &size, f)) < 0)
         return r;
 
-    /* Count the rough number of entries. */
+    /*
+     * Count the maximum number of entries. A final line without a trailing
+     * newline is still an entry, so account for it as well.
+     */
     start = data;
     for(size_t i = 0; i < size; ++i) {
         if(start[i] == '\n')
-            ++num_;
+            ++max_entries;
     }
 
-    if((entries = vsc_calloc(num_, sizeof(CrocWadEntry))) == NULL) {
+    if(size > 0 && start[size - 1] != '\n')
+        ++max_entries;
+
+    if(max_entries == 0) {
+        vsc_free(data);
+        *_entries = NULL;
+        *num      = 0;
+        return 0;
+    }
+
+    if((entries = vsc_calloc(max_entries, sizeof(CrocWadEntry))) == NULL) {
         r = VSC_ERROR(ENOMEM);
         goto fail;
     }
 
     idx.item_index  = 0;
     idx.entry_index = 0;
+    idx.num_entries = max_entries;
     idx.entries     = entries;
     if((r = vsc_for_each_delim(start, start + size, '\n', croc_wad_parse_line, &idx)) < 0)
         goto fail;
@@ -241,8 +287,15 @@ int croc_wad_read_index(FILE *f, CrocWadEntry **_entries, size_t *num)
     return 0;
 
 fail:
-    if(entries)
-        croc_wad_free_index(entries, idx.entry_index);
+    if(entries) {
+        size_t nfree = idx.entry_index;
+
+        /* Include the entry that was being parsed when the error hit. */
+        if(nfree < idx.num_entries)
+            ++nfree;
+
+        croc_wad_free_index(entries, nfree);
+    }
 
     if(data)
         vsc_free(data);
@@ -266,7 +319,7 @@ void croc_wad_free_index(CrocWadEntry *entries, size_t num)
 cJSON *croc_wad_index_write_json(const CrocWadEntry *entries, size_t count)
 {
     cJSON      *jarr, *jent;
-    const char *rle;
+    const char *rle = NULL;
 
     if((jarr = cJSON_CreateArray()) == NULL)
         return NULL;
@@ -303,7 +356,7 @@ cJSON *croc_wad_index_write_json(const CrocWadEntry *entries, size_t count)
                 rle = "none";
                 break;
             default:
-                assert(0);
+                goto fail;
         }
         if(cJSON_AddStringToObject(jent, "rle_type", rle) == NULL)
             goto fail;
@@ -325,15 +378,20 @@ int croc_wad_load_entry(FILE *wad, const CrocWadEntry *entry, void **buf)
     if(wad == NULL || entry == NULL || buf == NULL)
         return VSC_ERROR(EINVAL);
 
+    /* An uncompressed entry must be read and written with the same size. */
+    if(entry->rle_type == CROC_WAD_RLE_NONE && entry->compressed_size != entry->uncompressed_size)
+        return VSC_ERROR(EINVAL);
+
     if((cbuf = vsc_malloc(entry->compressed_size)) == NULL)
         return VSC_ERROR(ENOMEM);
 
     /*
-     * The output buffer size should always be a multiple of the RLE size.
-     * Round up if need-be. There's only two sizes, so this is fine.
+     * A word-sized run only ever produces whole words, so an odd declared
+     * size means the stream carries a padding byte. Byte-sized runs are
+     * taken as-is.
      */
     bufsize = entry->uncompressed_size;
-    if(bufsize & 1)
+    if(entry->rle_type == CROC_WAD_RLE_WORD && (bufsize & 1))
         ++bufsize;
 
     if(entry->rle_type != CROC_WAD_RLE_NONE && !(ubuf = vsc_malloc(bufsize))) {
@@ -344,7 +402,7 @@ int croc_wad_load_entry(FILE *wad, const CrocWadEntry *entry, void **buf)
     if((r = vsc_fseeko(wad, entry->offset, SEEK_SET)) < 0)
         goto fail;
 
-    if(fread(cbuf, entry->compressed_size, 1, wad) != 1) {
+    if(entry->compressed_size > 0 && fread(cbuf, entry->compressed_size, 1, wad) != 1) {
         r = VSC_ERROR(EIO);
         goto fail;
     }
@@ -363,7 +421,7 @@ int croc_wad_load_entry(FILE *wad, const CrocWadEntry *entry, void **buf)
     }
 
     if(r < 0)
-        return r;
+        goto fail;
 
     if(cbuf)
         vsc_free(cbuf);
@@ -406,6 +464,9 @@ int croc_wadfs_open(CrocWadFs **fs, const char *base)
     FILE      *fp    = NULL;
     int        r     = VSC_ERROR(EINVAL);
 
+    if(fs == NULL || base == NULL)
+        return VSC_ERROR(EINVAL);
+
     if((wadfs = vsc_calloc(1, sizeof(CrocWadFs))) == NULL)
         return VSC_ERROR(ENOMEM);
 
@@ -426,9 +487,11 @@ int croc_wadfs_open(CrocWadFs **fs, const char *base)
         goto fail;
 
     /* Sort them for quick bsearch()'ing. */
-    qsort(wadfs->entries, wadfs->num_entries, sizeof(CrocWadEntry), index_sort);
+    if(wadfs->num_entries > 0)
+        qsort(wadfs->entries, wadfs->num_entries, sizeof(CrocWadEntry), index_sort);
 
     fclose(fp);
+    fp = NULL;
 
     if((r = vsc_fopen(wadfs->wad_path, "rb", &wadfs->wad)) < 0)
         goto fail;
@@ -449,8 +512,11 @@ int croc_wadfs_load(CrocWadFs *fs, const char *name, void **data, const CrocWadE
     CrocWadEntry *entry;
     int           r;
 
-    if(name == NULL || data == NULL)
+    if(fs == NULL || name == NULL || data == NULL)
         return VSC_ERROR(EINVAL);
+
+    if(fs->num_entries == 0)
+        return VSC_ERROR(ENOENT);
 
     if((entry = bsearch(name, fs->entries, fs->num_entries, sizeof(CrocWadEntry), index_compare)) == NULL) {
         return VSC_ERROR(ENOENT);
@@ -473,8 +539,7 @@ void croc_wadfs_close(CrocWadFs *fs)
     if(fs->wad != NULL)
         fclose(fs->wad);
 
-    if(fs->entries != NULL)
-        vsc_free(fs->entries);
+    croc_wad_free_index(fs->entries, fs->num_entries);
 
     if(fs->wad_path != NULL)
         vsc_free(fs->wad_path);

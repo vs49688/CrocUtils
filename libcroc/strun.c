@@ -47,7 +47,7 @@ CrocStRunEntry *croc_strun_read(FILE *f, size_t *count)
     uint32_t        size;
     int             err;
 
-    if(f == NULL) {
+    if(f == NULL || count == NULL) {
         errno = EINVAL;
         return NULL;
     }
@@ -57,6 +57,27 @@ CrocStRunEntry *croc_strun_read(FILE *f, size_t *count)
     if(feof(f) || ferror(f)) {
         errno = EIO;
         goto done;
+    }
+
+    if(size % CROC_STRUN_ENTRY_SIZE != 0) {
+        errno = EINVAL;
+        goto done;
+    }
+
+    /* Reject a size the file cannot possibly contain before allocating. */
+    {
+        vsc_off_t pos = vsc_ftello(f);
+
+        if(pos >= 0 && vsc_fseeko(f, 0, SEEK_END) == 0) {
+            vsc_off_t end = vsc_ftello(f);
+
+            (void)vsc_fseeko(f, pos, SEEK_SET);
+
+            if(end < 0 || (vsc_off_t)size > end - pos) {
+                errno = EIO;
+                goto done;
+            }
+        }
     }
 
     size /= CROC_STRUN_ENTRY_SIZE;

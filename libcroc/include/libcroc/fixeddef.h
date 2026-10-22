@@ -20,9 +20,9 @@
 
 #include <stdint.h>
 
-const static float CROC_X1616_ONE = 65536.0f; /* 1 << 16 */
-const static float CROC_X2012_ONE = 4096.0f;  /* 1 << 12 */
-const static float CROC_X0412_ONE = 4096.0f;  /* 1 << 12 */
+static const float CROC_X1616_ONE = 65536.0f; /* 1 << 16 */
+static const float CROC_X2012_ONE = 4096.0f;  /* 1 << 12 */
+static const float CROC_X0412_ONE = 4096.0f;  /* 1 << 12 */
 
 /* Fixed-point types. Are structs to prevent simple assignment. */
 typedef struct {
