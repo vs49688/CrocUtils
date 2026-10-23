@@ -123,6 +123,10 @@ typedef enum CrocMapEffect {
     CROC_MAP_EFFECT_FOG = 3,
     /* 4 */
     /* 5 */
+    /*
+     * 6: the cave/chasm set. All 23 maps that carry it have background = 0;
+     * on the Saturn build these are the maps with the hovering clouds.
+     */
     /* 6 */
     CROC_MAP_EFFECT_TORCH               = 7,
     CROC_MAP_EFFECT_TORCH_LIGHTNING     = 8,
