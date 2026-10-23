@@ -1,0 +1,7866 @@
+{
+ "summary": {
+  "files_glob": 410,
+  "files_parsed": 405,
+  "files_rejected": [
+   [
+    "BIGMONKI.MOD",
+    "bad face count"
+   ],
+   [
+    "CROCTEST.MOD",
+    "bad face count"
+   ],
+   [
+    "FUNKIWRM.MOD",
+    "bad face count"
+   ],
+   [
+    "FUNKY.MOD",
+    "bad face count"
+   ],
+   [
+    "MORPH.MOD",
+    "unpack_from requires a buffer of at least 1041944 bytes for unpacking 4 bytes at offset 1041940 (actual buffer size is 8784)"
+   ]
+  ],
+  "types": {
+   "PSX": 405
+  },
+  "faces_textured": 27692,
+  "faces_untextured": 27344,
+  "distinct_tex_no": 659,
+  "min": 0,
+  "max": 705,
+  "faces_lt64": 10051,
+  "faces_ge64": 17641,
+  "ids_lt64": 64,
+  "ids_ge64": 595,
+  "coverage": "659/706 = 93.3%",
+  "hist": [
+   [
+    "0-15",
+    2617
+   ],
+   [
+    "16-31",
+    330
+   ],
+   [
+    "32-47",
+    1291
+   ],
+   [
+    "48-63",
+    5813
+   ],
+   [
+    "64-95",
+    5931
+   ],
+   [
+    "96-127",
+    4460
+   ],
+   [
+    "128-191",
+    3166
+   ],
+   [
+    "192-255",
+    1674
+   ],
+   [
+    "256-383",
+    671
+   ],
+   [
+    "384-511",
+    785
+   ],
+   [
+    "512-639",
+    691
+   ],
+   [
+    "640-767",
+    263
+   ]
+  ],
+  "top20": [
+   [
+    0,
+    2410
+   ],
+   [
+    53,
+    2215
+   ],
+   [
+    52,
+    1217
+   ],
+   [
+    92,
+    739
+   ],
+   [
+    70,
+    607
+   ],
+   [
+    38,
+    476
+   ],
+   [
+    255,
+    468
+   ],
+   [
+    117,
+    406
+   ],
+   [
+    65,
+    395
+   ],
+   [
+    68,
+    322
+   ],
+   [
+    72,
+    321
+   ],
+   [
+    69,
+    303
+   ],
+   [
+    75,
+    292
+   ],
+   [
+    57,
+    290
+   ],
+   [
+    54,
+    247
+   ],
+   [
+    61,
+    246
+   ],
+   [
+    98,
+    246
+   ],
+   [
+    124,
+    246
+   ],
+   [
+    101,
+    237
+   ],
+   [
+    76,
+    224
+   ]
+  ],
+  "blocks64": [
+   64,
+   64,
+   64,
+   64,
+   57,
+   64,
+   64,
+   63,
+   49,
+   59,
+   46,
+   1
+  ]
+ },
+ "per_file": {
+  "02_FIND.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 34,
+   "max": 87,
+   "ids": [
+    34,
+    86,
+    87
+   ],
+   "submodels": 30,
+   "type": "PSX",
+   "bytes": 20372,
+   "parsed": 20368
+  },
+  "03_CRIB.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 34,
+   "max": 34,
+   "ids": [
+    34
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 10588,
+   "parsed": 10584
+  },
+  "05_WALK.MOD": {
+   "nfaces": 46,
+   "distinct": 13,
+   "min": 65,
+   "max": 116,
+   "ids": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    115,
+    116
+   ],
+   "submodels": 30,
+   "type": "PSX",
+   "bytes": 17488,
+   "parsed": 17484
+  },
+  "06_FIGHT.MOD": {
+   "nfaces": 46,
+   "distinct": 13,
+   "min": 65,
+   "max": 116,
+   "ids": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    115,
+    116
+   ],
+   "submodels": 30,
+   "type": "PSX",
+   "bytes": 17488,
+   "parsed": 17484
+  },
+  "06_RUN.MOD": {
+   "nfaces": 46,
+   "distinct": 13,
+   "min": 34,
+   "max": 87,
+   "ids": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    86,
+    87
+   ],
+   "submodels": 29,
+   "type": "PSX",
+   "bytes": 16532,
+   "parsed": 16528
+  },
+  "06_SWIM.MOD": {
+   "nfaces": 46,
+   "distinct": 13,
+   "min": 65,
+   "max": 116,
+   "ids": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    115,
+    116
+   ],
+   "submodels": 29,
+   "type": "PSX",
+   "bytes": 16532,
+   "parsed": 16528
+  },
+  "07_GROW.MOD": {
+   "nfaces": 46,
+   "distinct": 4,
+   "min": 34,
+   "max": 88,
+   "ids": [
+    34,
+    38,
+    51,
+    88
+   ],
+   "submodels": 28,
+   "type": "PSX",
+   "bytes": 15964,
+   "parsed": 15960
+  },
+  "09_DENV.MOD": {
+   "nfaces": 183,
+   "distinct": 29,
+   "min": 6,
+   "max": 88,
+   "ids": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    51,
+    88
+   ],
+   "submodels": 51,
+   "type": "PSX",
+   "bytes": 34168,
+   "parsed": 34164
+  },
+  "0X_FLIB.MOD": {
+   "nfaces": 185,
+   "distinct": 31,
+   "min": 6,
+   "max": 52,
+   "ids": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    38,
+    39,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "submodels": 84,
+   "type": "PSX",
+   "bytes": 52688,
+   "parsed": 52684
+  },
+  "2WAYPLAT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 353,
+   "max": 531,
+   "ids": [
+    353,
+    354,
+    355,
+    356,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    528,
+    529,
+    530,
+    531
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "4SIDE.MOD": {
+   "nfaces": 64,
+   "distinct": 1,
+   "min": 498,
+   "max": 498,
+   "ids": [
+    498
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 4992,
+   "parsed": 4988
+  },
+  "ALIEN.MOD": {
+   "nfaces": 339,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 13848,
+   "parsed": 13844
+  },
+  "ARCHDOOR.MOD": {
+   "nfaces": 3,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 572,
+   "parsed": 568
+  },
+  "ARCHDORL.MOD": {
+   "nfaces": 3,
+   "distinct": 3,
+   "min": 283,
+   "max": 609,
+   "ids": [
+    283,
+    284,
+    609
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 748,
+   "parsed": 744
+  },
+  "ARCHDORR.MOD": {
+   "nfaces": 3,
+   "distinct": 3,
+   "min": 283,
+   "max": 609,
+   "ids": [
+    283,
+    284,
+    609
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 748,
+   "parsed": 744
+  },
+  "ARGOLOGO.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 20908,
+   "parsed": 20904
+  },
+  "BALL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1148,
+   "parsed": 1144
+  },
+  "BALLOON.MOD": {
+   "nfaces": 572,
+   "distinct": 2,
+   "min": 0,
+   "max": 72,
+   "ids": [
+    0,
+    72
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 23300,
+   "parsed": 23296
+  },
+  "BARS.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3672,
+   "parsed": 3668
+  },
+  "BCKGRD01.MOD": {
+   "nfaces": 64,
+   "distinct": 64,
+   "min": 0,
+   "max": 63,
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3980,
+   "parsed": 3976
+  },
+  "BCKGRD20.MOD": {
+   "nfaces": 64,
+   "distinct": 64,
+   "min": 0,
+   "max": 63,
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3980,
+   "parsed": 3976
+  },
+  "BEE.MOD": {
+   "nfaces": 22,
+   "distinct": 4,
+   "min": 131,
+   "max": 221,
+   "ids": [
+    131,
+    132,
+    133,
+    221
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 3456,
+   "parsed": 3452
+  },
+  "BFLY.MOD": {
+   "nfaces": 15,
+   "distinct": 5,
+   "min": 39,
+   "max": 691,
+   "ids": [
+    39,
+    688,
+    689,
+    690,
+    691
+   ],
+   "submodels": 7,
+   "type": "PSX",
+   "bytes": 4080,
+   "parsed": 4076
+  },
+  "BIGMUNKI.MOD": {
+   "nfaces": 40,
+   "distinct": 11,
+   "min": 77,
+   "max": 87,
+   "ids": [
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 10492,
+   "parsed": 10488
+  },
+  "BIGRAT.MOD": {
+   "nfaces": 14,
+   "distinct": 2,
+   "min": 38,
+   "max": 73,
+   "ids": [
+    38,
+    73
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 4932,
+   "parsed": 4928
+  },
+  "BIGWORM.MOD": {
+   "nfaces": 36,
+   "distinct": 5,
+   "min": 38,
+   "max": 77,
+   "ids": [
+    38,
+    74,
+    75,
+    76,
+    77
+   ],
+   "submodels": 10,
+   "type": "PSX",
+   "bytes": 6464,
+   "parsed": 6460
+  },
+  "BIRD.MOD": {
+   "nfaces": 7,
+   "distinct": 4,
+   "min": 2,
+   "max": 17,
+   "ids": [
+    2,
+    15,
+    16,
+    17
+   ],
+   "submodels": 9,
+   "type": "PSX",
+   "bytes": 3804,
+   "parsed": 3800
+  },
+  "BJMP.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 39,
+   "max": 39,
+   "ids": [
+    39
+   ],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 3328,
+   "parsed": 3324
+  },
+  "BKNT.MOD": {
+   "nfaces": 94,
+   "distinct": 9,
+   "min": 72,
+   "max": 692,
+   "ids": [
+    72,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 9716,
+   "parsed": 9712
+  },
+  "BLFL.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 38,
+   "max": 596,
+   "ids": [
+    38,
+    595,
+    596
+   ],
+   "submodels": 20,
+   "type": "PSX",
+   "bytes": 8200,
+   "parsed": 8196
+  },
+  "BLSTCFLM.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 69,
+   "max": 69,
+   "ids": [
+    69
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BMEG.MOD": {
+   "nfaces": 7,
+   "distinct": 5,
+   "min": 51,
+   "max": 72,
+   "ids": [
+    51,
+    52,
+    70,
+    71,
+    72
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9040,
+   "parsed": 9036
+  },
+  "BMEGBLUR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 20,
+   "max": 35,
+   "ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 844,
+   "parsed": 840
+  },
+  "BMEGTAIL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 366,
+   "max": 366,
+   "ids": [
+    366
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BOBO.MOD": {
+   "nfaces": 54,
+   "distinct": 7,
+   "min": 93,
+   "max": 99,
+   "ids": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+   ],
+   "submodels": 17,
+   "type": "PSX",
+   "bytes": 8604,
+   "parsed": 8600
+  },
+  "BOLDRLRG.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 552,
+   "parsed": 548
+  },
+  "BOLDRMED.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 552,
+   "parsed": 548
+  },
+  "BOLDRSML.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 552,
+   "parsed": 548
+  },
+  "BRANCH.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 756,
+   "parsed": 752
+  },
+  "BRAT.MOD": {
+   "nfaces": 14,
+   "distinct": 2,
+   "min": 72,
+   "max": 88,
+   "ids": [
+    72,
+    88
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 4932,
+   "parsed": 4928
+  },
+  "BUBBAIR.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 603,
+   "max": 603,
+   "ids": [
+    603
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BUBBLE.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 413,
+   "max": 413,
+   "ids": [
+    413
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BUSH01.MOD": {
+   "nfaces": 12,
+   "distinct": 2,
+   "min": 620,
+   "max": 621,
+   "ids": [
+    620,
+    621
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 844,
+   "parsed": 840
+  },
+  "BUSH1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BUSH2.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "BUTTRFLY.MOD": {
+   "nfaces": 15,
+   "distinct": 5,
+   "min": 39,
+   "max": 642,
+   "ids": [
+    39,
+    639,
+    640,
+    641,
+    642
+   ],
+   "submodels": 7,
+   "type": "PSX",
+   "bytes": 4080,
+   "parsed": 4076
+  },
+  "BWRM.MOD": {
+   "nfaces": 36,
+   "distinct": 5,
+   "min": 72,
+   "max": 92,
+   "ids": [
+    72,
+    89,
+    90,
+    91,
+    92
+   ],
+   "submodels": 10,
+   "type": "PSX",
+   "bytes": 6464,
+   "parsed": 6460
+  },
+  "CACTBOSS.MOD": {
+   "nfaces": 464,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 23320,
+   "parsed": 23316
+  },
+  "CACTUS1.MOD": {
+   "nfaces": 64,
+   "distinct": 1,
+   "min": 615,
+   "max": 615,
+   "ids": [
+    615
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2348,
+   "parsed": 2344
+  },
+  "CAGE.MOD": {
+   "nfaces": 24,
+   "distinct": 12,
+   "min": 285,
+   "max": 296,
+   "ids": [
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "CATERP.MOD": {
+   "nfaces": 8,
+   "distinct": 3,
+   "min": 38,
+   "max": 91,
+   "ids": [
+    38,
+    90,
+    91
+   ],
+   "submodels": 10,
+   "type": "PSX",
+   "bytes": 9440,
+   "parsed": 9436
+  },
+  "CATP.MOD": {
+   "nfaces": 8,
+   "distinct": 3,
+   "min": 72,
+   "max": 101,
+   "ids": [
+    72,
+    100,
+    101
+   ],
+   "submodels": 10,
+   "type": "PSX",
+   "bytes": 9440,
+   "parsed": 9436
+  },
+  "CHMLSPRK.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 99,
+   "max": 99,
+   "ids": [
+    99
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CHUMLY.MOD": {
+   "nfaces": 11,
+   "distinct": 5,
+   "min": 38,
+   "max": 95,
+   "ids": [
+    38,
+    92,
+    93,
+    94,
+    95
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9360,
+   "parsed": 9356
+  },
+  "CLOUD.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 618,
+   "max": 618,
+   "ids": [
+    618
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "COG01.MOD": {
+   "nfaces": 112,
+   "distinct": 23,
+   "min": 297,
+   "max": 525,
+   "ids": [
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    525
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 7680,
+   "parsed": 7676
+  },
+  "COG02.MOD": {
+   "nfaces": 32,
+   "distinct": 10,
+   "min": 302,
+   "max": 318,
+   "ids": [
+    302,
+    303,
+    306,
+    307,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1984,
+   "parsed": 1980
+  },
+  "COIN.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 638,
+   "max": 638,
+   "ids": [
+    638
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "COLMNPLT.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1040,
+   "parsed": 1036
+  },
+  "CONVEYOR.MOD": {
+   "nfaces": 34,
+   "distinct": 4,
+   "min": 532,
+   "max": 535,
+   "ids": [
+    532,
+    533,
+    534,
+    535
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1968,
+   "parsed": 1964
+  },
+  "CRKM.MOD": {
+   "nfaces": 21,
+   "distinct": 7,
+   "min": 72,
+   "max": 107,
+   "ids": [
+    72,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9736,
+   "parsed": 9732
+  },
+  "CROC.MOD": {
+   "nfaces": 44,
+   "distinct": 13,
+   "min": 2,
+   "max": 14,
+   "ids": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "submodels": 11,
+   "type": "PSX",
+   "bytes": 9980,
+   "parsed": 9976
+  },
+  "CRYSTAL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 316,
+   "max": 316,
+   "ids": [
+    316
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 18,
+   "max": 18,
+   "ids": [
+    18
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL2.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 19,
+   "max": 19,
+   "ids": [
+    19
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL3.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 20,
+   "max": 20,
+   "ids": [
+    20
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL4.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 21,
+   "max": 21,
+   "ids": [
+    21
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL5.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 22,
+   "max": 22,
+   "ids": [
+    22
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL6.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 23,
+   "max": 23,
+   "ids": [
+    23
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL7.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 24,
+   "max": 24,
+   "ids": [
+    24
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "CRYSTAL8.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 25,
+   "max": 25,
+   "ids": [
+    25
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "DANTE.MOD": {
+   "nfaces": 146,
+   "distinct": 27,
+   "min": 100,
+   "max": 127,
+   "ids": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 25020,
+   "parsed": 25016
+  },
+  "DETHPOLE.MOD": {
+   "nfaces": 12,
+   "distinct": 2,
+   "min": 574,
+   "max": 575,
+   "ids": [
+    574,
+    575
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1720,
+   "parsed": 1716
+  },
+  "DETHPOLS.MOD": {
+   "nfaces": 12,
+   "distinct": 2,
+   "min": 576,
+   "max": 577,
+   "ids": [
+    576,
+    577
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1720,
+   "parsed": 1716
+  },
+  "DETHSLDE.MOD": {
+   "nfaces": 16,
+   "distinct": 8,
+   "min": 578,
+   "max": 585,
+   "ids": [
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1408,
+   "parsed": 1404
+  },
+  "DEVL.MOD": {
+   "nfaces": 10,
+   "distinct": 4,
+   "min": 219,
+   "max": 222,
+   "ids": [
+    219,
+    220,
+    221,
+    222
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8632,
+   "parsed": 8628
+  },
+  "DOME.MOD": {
+   "nfaces": 96,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 5292,
+   "parsed": 5288
+  },
+  "DOMEA.MOD": {
+   "nfaces": 96,
+   "distinct": 73,
+   "min": 0,
+   "max": 72,
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 5292,
+   "parsed": 5288
+  },
+  "DOMEB.MOD": {
+   "nfaces": 96,
+   "distinct": 73,
+   "min": 0,
+   "max": 72,
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 5292,
+   "parsed": 5288
+  },
+  "DOMEC.MOD": {
+   "nfaces": 64,
+   "distinct": 64,
+   "min": 0,
+   "max": 63,
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3980,
+   "parsed": 3976
+  },
+  "DRCTPLAT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 337,
+   "max": 352,
+   "ids": [
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "EXITBASE.MOD": {
+   "nfaces": 11,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 568,
+   "parsed": 564
+  },
+  "EXTRALFE.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 381,
+   "max": 381,
+   "ids": [
+    381
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FALLOGLG.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 752,
+   "parsed": 748
+  },
+  "FALLOGSM.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 752,
+   "parsed": 748
+  },
+  "FALLROCK.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1132,
+   "parsed": 1128
+  },
+  "FALLSPLT.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 572,
+   "parsed": 568
+  },
+  "FATFROG.MOD": {
+   "nfaces": 11,
+   "distinct": 7,
+   "min": 38,
+   "max": 593,
+   "ids": [
+    38,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593
+   ],
+   "submodels": 13,
+   "type": "PSX",
+   "bytes": 10188,
+   "parsed": 10184
+  },
+  "FBAL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 382,
+   "max": 382,
+   "ids": [
+    382
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FFRG.MOD": {
+   "nfaces": 11,
+   "distinct": 7,
+   "min": 39,
+   "max": 648,
+   "ids": [
+    39,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648
+   ],
+   "submodels": 13,
+   "type": "PSX",
+   "bytes": 10188,
+   "parsed": 10184
+  },
+  "FHED.MOD": {
+   "nfaces": 55,
+   "distinct": 4,
+   "min": 125,
+   "max": 128,
+   "ids": [
+    125,
+    126,
+    127,
+    128
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2592,
+   "parsed": 2588
+  },
+  "FINLDOOR.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 620,
+   "max": 621,
+   "ids": [
+    620,
+    621
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "FINLDORL.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 612,
+   "max": 613,
+   "ids": [
+    612,
+    613
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "FINLDORR.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 612,
+   "max": 613,
+   "ids": [
+    612,
+    613
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "FIREBALL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 365,
+   "max": 365,
+   "ids": [
+    365
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FIREJUMP.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 38,
+   "max": 127,
+   "ids": [
+    38,
+    127
+   ],
+   "submodels": 5,
+   "type": "PSX",
+   "bytes": 4196,
+   "parsed": 4192
+  },
+  "FIRETAIL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 366,
+   "max": 366,
+   "ids": [
+    366
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FJMP.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 72,
+   "max": 112,
+   "ids": [
+    72,
+    112
+   ],
+   "submodels": 5,
+   "type": "PSX",
+   "bytes": 4196,
+   "parsed": 4192
+  },
+  "FJMPBALL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 407,
+   "max": 407,
+   "ids": [
+    407
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FJMPTAIL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 408,
+   "max": 408,
+   "ids": [
+    408
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FKMK.MOD": {
+   "nfaces": 48,
+   "distinct": 12,
+   "min": 72,
+   "max": 139,
+   "ids": [
+    72,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 8860,
+   "parsed": 8856
+  },
+  "FLAKE1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 622,
+   "max": 622,
+   "ids": [
+    622
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FLAKE2.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 623,
+   "max": 623,
+   "ids": [
+    623
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FLAKE3.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 624,
+   "max": 624,
+   "ids": [
+    624
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FLFRSTPL.MOD": {
+   "nfaces": 19,
+   "distinct": 9,
+   "min": 421,
+   "max": 457,
+   "ids": [
+    421,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1584,
+   "parsed": 1580
+  },
+  "FLIBBY.MOD": {
+   "nfaces": 124,
+   "distinct": 31,
+   "min": 104,
+   "max": 134,
+   "ids": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134
+   ],
+   "submodels": 25,
+   "type": "PSX",
+   "bytes": 22440,
+   "parsed": 22436
+  },
+  "FLIBCOL1.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1096,
+   "parsed": 1092
+  },
+  "FLIBCOL2.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1248,
+   "parsed": 1244
+  },
+  "FLIBCOL3.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 812,
+   "parsed": 808
+  },
+  "FLIBL.MOD": {
+   "nfaces": 5,
+   "distinct": 3,
+   "min": 113,
+   "max": 115,
+   "ids": [
+    113,
+    114,
+    115
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1084,
+   "parsed": 1080
+  },
+  "FLIBR.MOD": {
+   "nfaces": 5,
+   "distinct": 3,
+   "min": 113,
+   "max": 115,
+   "ids": [
+    113,
+    114,
+    115
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1084,
+   "parsed": 1080
+  },
+  "FLOWER01.MOD": {
+   "nfaces": 10,
+   "distinct": 9,
+   "min": 650,
+   "max": 658,
+   "ids": [
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 780,
+   "parsed": 776
+  },
+  "FLOWER02.MOD": {
+   "nfaces": 10,
+   "distinct": 9,
+   "min": 659,
+   "max": 667,
+   "ids": [
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 780,
+   "parsed": 776
+  },
+  "FLOWER03.MOD": {
+   "nfaces": 11,
+   "distinct": 2,
+   "min": 0,
+   "max": 658,
+   "ids": [
+    0,
+    658
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 864,
+   "parsed": 860
+  },
+  "FLPILLAR.MOD": {
+   "nfaces": 15,
+   "distinct": 1,
+   "min": 615,
+   "max": 615,
+   "ids": [
+    615
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 712,
+   "parsed": 708
+  },
+  "FLROCKPL.MOD": {
+   "nfaces": 6,
+   "distinct": 1,
+   "min": 432,
+   "max": 432,
+   "ids": [
+    432
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 608,
+   "parsed": 604
+  },
+  "FNJM.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 38,
+   "max": 127,
+   "ids": [
+    38,
+    127
+   ],
+   "submodels": 5,
+   "type": "PSX",
+   "bytes": 4196,
+   "parsed": 4192
+  },
+  "FNMNK.MOD": {
+   "nfaces": 48,
+   "distinct": 12,
+   "min": 38,
+   "max": 166,
+   "ids": [
+    38,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 8860,
+   "parsed": 8856
+  },
+  "FORESTBO.MOD": {
+   "nfaces": 6,
+   "distinct": 6,
+   "min": 365,
+   "max": 370,
+   "ids": [
+    365,
+    366,
+    367,
+    368,
+    369,
+    370
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "FPLK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 473,
+   "max": 474,
+   "ids": [
+    473,
+    474
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "FREDBEAR.MOD": {
+   "nfaces": 52,
+   "distinct": 13,
+   "min": 72,
+   "max": 124,
+   "ids": [
+    72,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8832,
+   "parsed": 8828
+  },
+  "FRST.MOD": {
+   "nfaces": 108,
+   "distinct": 4,
+   "min": 152,
+   "max": 155,
+   "ids": [
+    152,
+    153,
+    154,
+    155
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 4892,
+   "parsed": 4888
+  },
+  "FRSTGRS1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 344,
+   "max": 344,
+   "ids": [
+    344
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FRSTGRS2.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 345,
+   "max": 345,
+   "ids": [
+    345
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FRSTRDS1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 341,
+   "max": 341,
+   "ids": [
+    341
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FRSTTREE.MOD": {
+   "nfaces": 14,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 3108,
+   "parsed": 3104
+  },
+  "FSBLBOX1.MOD": {
+   "nfaces": 6,
+   "distinct": 6,
+   "min": 436,
+   "max": 441,
+   "ids": [
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "FTAL.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 383,
+   "max": 383,
+   "ids": [
+    383
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FUNKYWRM.MOD": {
+   "nfaces": 13,
+   "distinct": 5,
+   "min": 38,
+   "max": 163,
+   "ids": [
+    38,
+    157,
+    159,
+    162,
+    163
+   ],
+   "submodels": 9,
+   "type": "PSX",
+   "bytes": 8924,
+   "parsed": 8920
+  },
+  "FUR.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 174,
+   "max": 174,
+   "ids": [
+    174
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "FWRM.MOD": {
+   "nfaces": 13,
+   "distinct": 5,
+   "min": 72,
+   "max": 136,
+   "ids": [
+    72,
+    130,
+    132,
+    135,
+    136
+   ],
+   "submodels": 9,
+   "type": "PSX",
+   "bytes": 8924,
+   "parsed": 8920
+  },
+  "GEROARO.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 140,
+   "max": 140,
+   "ids": [
+    140
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 260,
+   "parsed": 256
+  },
+  "GERONIMO.MOD": {
+   "nfaces": 12,
+   "distinct": 5,
+   "min": 72,
+   "max": 144,
+   "ids": [
+    72,
+    141,
+    142,
+    143,
+    144
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8944,
+   "parsed": 8940
+  },
+  "GHOST.MOD": {
+   "nfaces": 110,
+   "distinct": 3,
+   "min": 38,
+   "max": 173,
+   "ids": [
+    38,
+    172,
+    173
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 5432,
+   "parsed": 5428
+  },
+  "GHST.MOD": {
+   "nfaces": 110,
+   "distinct": 3,
+   "min": 72,
+   "max": 146,
+   "ids": [
+    72,
+    145,
+    146
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 5432,
+   "parsed": 5428
+  },
+  "GOAT.MOD": {
+   "nfaces": 14,
+   "distinct": 5,
+   "min": 72,
+   "max": 277,
+   "ids": [
+    72,
+    274,
+    275,
+    276,
+    277
+   ],
+   "submodels": 17,
+   "type": "PSX",
+   "bytes": 8188,
+   "parsed": 8184
+  },
+  "GOBBCAGE.MOD": {
+   "nfaces": 24,
+   "distinct": 12,
+   "min": 310,
+   "max": 321,
+   "ids": [
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1696,
+   "parsed": 1692
+  },
+  "GOBBO.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 72,
+   "max": 147,
+   "ids": [
+    72,
+    147
+   ],
+   "submodels": 12,
+   "type": "PSX",
+   "bytes": 5368,
+   "parsed": 5364
+  },
+  "GRIMMY.MOD": {
+   "nfaces": 11,
+   "distinct": 6,
+   "min": 72,
+   "max": 152,
+   "ids": [
+    72,
+    148,
+    149,
+    150,
+    151,
+    152
+   ],
+   "submodels": 11,
+   "type": "PSX",
+   "bytes": 7036,
+   "parsed": 7032
+  },
+  "GRND.MOD": {
+   "nfaces": 132,
+   "distinct": 5,
+   "min": 597,
+   "max": 601,
+   "ids": [
+    597,
+    598,
+    599,
+    600,
+    601
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 5840,
+   "parsed": 5836
+  },
+  "HAMMY.MOD": {
+   "nfaces": 26,
+   "distinct": 4,
+   "min": 72,
+   "max": 155,
+   "ids": [
+    72,
+    153,
+    154,
+    155
+   ],
+   "submodels": 7,
+   "type": "PSX",
+   "bytes": 4268,
+   "parsed": 4264
+  },
+  "HDOO.MOD": {
+   "nfaces": 7,
+   "distinct": 3,
+   "min": 72,
+   "max": 157,
+   "ids": [
+    72,
+    156,
+    157
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 9504,
+   "parsed": 9500
+  },
+  "HDOOR.MOD": {
+   "nfaces": 23,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 936,
+   "parsed": 932
+  },
+  "HUSKY.MOD": {
+   "nfaces": 7,
+   "distinct": 3,
+   "min": 38,
+   "max": 185,
+   "ids": [
+    38,
+    184,
+    185
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 9504,
+   "parsed": 9500
+  },
+  "ICEBOSS.MOD": {
+   "nfaces": 311,
+   "distinct": 2,
+   "min": 0,
+   "max": 72,
+   "ids": [
+    0,
+    72
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 12208,
+   "parsed": 12204
+  },
+  "ICECUBE.MOD": {
+   "nfaces": 6,
+   "distinct": 1,
+   "min": 414,
+   "max": 414,
+   "ids": [
+    414
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "ICEIMP.MOD": {
+   "nfaces": 9,
+   "distinct": 5,
+   "min": 195,
+   "max": 199,
+   "ids": [
+    195,
+    196,
+    197,
+    198,
+    199
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 9808,
+   "parsed": 9804
+  },
+  "ICICLE.MOD": {
+   "nfaces": 12,
+   "distinct": 3,
+   "min": 700,
+   "max": 705,
+   "ids": [
+    700,
+    702,
+    705
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 508,
+   "parsed": 504
+  },
+  "IIMP.MOD": {
+   "nfaces": 9,
+   "distinct": 5,
+   "min": 158,
+   "max": 162,
+   "ids": [
+    158,
+    159,
+    160,
+    161,
+    162
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 9808,
+   "parsed": 9804
+  },
+  "IIMPBAL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1148,
+   "parsed": 1144
+  },
+  "IMPSBALL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1148,
+   "parsed": 1144
+  },
+  "INDIAN.MOD": {
+   "nfaces": 12,
+   "distinct": 5,
+   "min": 38,
+   "max": 171,
+   "ids": [
+    38,
+    168,
+    169,
+    170,
+    171
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8944,
+   "parsed": 8940
+  },
+  "INT_TREE.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 51,
+   "max": 51,
+   "ids": [
+    51
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "ISLE1.MOD": {
+   "nfaces": 942,
+   "distinct": 50,
+   "min": 92,
+   "max": 143,
+   "ids": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ],
+   "submodels": 23,
+   "type": "PSX",
+   "bytes": 37268,
+   "parsed": 37264
+  },
+  "JBGD.MOD": {
+   "nfaces": 22,
+   "distinct": 4,
+   "min": 72,
+   "max": 165,
+   "ids": [
+    72,
+    163,
+    164,
+    165
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 3456,
+   "parsed": 3452
+  },
+  "JFISH01.MOD": {
+   "nfaces": 19,
+   "distinct": 8,
+   "min": 72,
+   "max": 699,
+   "ids": [
+    72,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2112,
+   "parsed": 2108
+  },
+  "JMPY.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 38,
+   "max": 38,
+   "ids": [
+    38
+   ],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 3328,
+   "parsed": 3324
+  },
+  "JONBGOOD.MOD": {
+   "nfaces": 22,
+   "distinct": 4,
+   "min": 38,
+   "max": 202,
+   "ids": [
+    38,
+    200,
+    201,
+    202
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 3456,
+   "parsed": 3452
+  },
+  "JUMPY.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 38,
+   "max": 38,
+   "ids": [
+    38
+   ],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 3328,
+   "parsed": 3324
+  },
+  "LAVASMOK.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 50,
+   "max": 50,
+   "ids": [
+    50
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "LCRYSTAL.MOD": {
+   "nfaces": 8,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 348,
+   "parsed": 344
+  },
+  "LETTERS.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 36,
+   "type": "PSX",
+   "bytes": 47600,
+   "parsed": 47596
+  },
+  "LOGO.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 20908,
+   "parsed": 20904
+  },
+  "LOGOBLUE.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 8436,
+   "parsed": 8432
+  },
+  "LOGOGREN.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 4356,
+   "parsed": 4352
+  },
+  "LOGORED.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3988,
+   "parsed": 3984
+  },
+  "LOGOYELW.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 4152,
+   "parsed": 4148
+  },
+  "MBRFCRNR.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 602,
+   "max": 602,
+   "ids": [
+    602
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 224,
+   "parsed": 220
+  },
+  "MBRFCRRD.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 604,
+   "max": 604,
+   "ids": [
+    604
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 224,
+   "parsed": 220
+  },
+  "MBRFEND.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 527,
+   "max": 527,
+   "ids": [
+    527
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 224,
+   "parsed": 220
+  },
+  "MBRFSTGT.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 607,
+   "max": 607,
+   "ids": [
+    607
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 320,
+   "parsed": 316
+  },
+  "MBRFTJNC.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 608,
+   "max": 608,
+   "ids": [
+    608
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 224,
+   "parsed": 220
+  },
+  "MEG.MOD": {
+   "nfaces": 7,
+   "distinct": 5,
+   "min": 51,
+   "max": 72,
+   "ids": [
+    51,
+    52,
+    70,
+    71,
+    72
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9040,
+   "parsed": 9036
+  },
+  "MEGBLUR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 19,
+   "max": 34,
+   "ids": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 844,
+   "parsed": 840
+  },
+  "MFSH.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 72,
+   "max": 72,
+   "ids": [
+    72
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 3356,
+   "parsed": 3352
+  },
+  "MITSUI.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 39304,
+   "parsed": 39300
+  },
+  "MONKFISH.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 38,
+   "max": 38,
+   "ids": [
+    38
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 3356,
+   "parsed": 3352
+  },
+  "MRFRBALL.MOD": {
+   "nfaces": 10,
+   "distinct": 3,
+   "min": 39,
+   "max": 177,
+   "ids": [
+    39,
+    175,
+    177
+   ],
+   "submodels": 3,
+   "type": "PSX",
+   "bytes": 2308,
+   "parsed": 2304
+  },
+  "MUMMY.MOD": {
+   "nfaces": 92,
+   "distinct": 20,
+   "min": 38,
+   "max": 225,
+   "ids": [
+    38,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 8496,
+   "parsed": 8492
+  },
+  "MUMY.MOD": {
+   "nfaces": 92,
+   "distinct": 20,
+   "min": 72,
+   "max": 188,
+   "ids": [
+    72,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 8496,
+   "parsed": 8492
+  },
+  "MUSHRMLG.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1284,
+   "parsed": 1280
+  },
+  "MVCSTCL1.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    320,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVCSTCL2.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    321,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVCSTCL3.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    322,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVCSTCL4.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    323,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVCSTCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 6,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVCSTPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 6,
+   "min": 319,
+   "max": 336,
+   "ids": [
+    319,
+    324,
+    333,
+    334,
+    335,
+    336
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVCSTQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    320,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVCSTQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    321,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVCSTQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    322,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVCSTQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 319,
+   "max": 324,
+   "ids": [
+    319,
+    323,
+    324
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVCSTTAR.MOD": {
+   "nfaces": 16,
+   "distinct": 13,
+   "min": 319,
+   "max": 516,
+   "ids": [
+    319,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    513,
+    514,
+    515,
+    516
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVDSPLNK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 443,
+   "max": 444,
+   "ids": [
+    443,
+    444
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVDSRCL1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 354,
+   "max": 367,
+   "ids": [
+    354,
+    357,
+    366,
+    367
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVDSRCL2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 353,
+   "max": 365,
+   "ids": [
+    353,
+    358,
+    364,
+    365
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVDSRCL3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 356,
+   "max": 368,
+   "ids": [
+    356,
+    359,
+    361,
+    368
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVDSRCL4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 355,
+   "max": 363,
+   "ids": [
+    355,
+    360,
+    362,
+    363
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVDSRCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 353,
+   "max": 368,
+   "ids": [
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVDSRPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 353,
+   "max": 380,
+   "ids": [
+    353,
+    354,
+    355,
+    356,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    377,
+    378,
+    379,
+    380
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVDSRQRT.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 374,
+   "max": 382,
+   "ids": [
+    374,
+    379,
+    381,
+    382
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "MVDSRQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 408,
+   "max": 421,
+   "ids": [
+    408,
+    411,
+    420,
+    421
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVDSRQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 407,
+   "max": 419,
+   "ids": [
+    407,
+    412,
+    418,
+    419
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVDSRQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 410,
+   "max": 422,
+   "ids": [
+    410,
+    413,
+    415,
+    422
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVDSRQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 409,
+   "max": 417,
+   "ids": [
+    409,
+    414,
+    416,
+    417
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVDSRTAR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 353,
+   "max": 516,
+   "ids": [
+    353,
+    354,
+    355,
+    356,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    513,
+    514,
+    515,
+    516
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVDSSTNE.MOD": {
+   "nfaces": 12,
+   "distinct": 6,
+   "min": 549,
+   "max": 554,
+   "ids": [
+    549,
+    550,
+    551,
+    552,
+    553,
+    554
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1136,
+   "parsed": 1132
+  },
+  "MVFRPLNK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 445,
+   "max": 446,
+   "ids": [
+    445,
+    446
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVFRSCL1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 385,
+   "max": 398,
+   "ids": [
+    385,
+    388,
+    397,
+    398
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVFRSCL2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 384,
+   "max": 396,
+   "ids": [
+    384,
+    389,
+    395,
+    396
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVFRSCL3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 387,
+   "max": 399,
+   "ids": [
+    387,
+    390,
+    392,
+    399
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVFRSCL4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 386,
+   "max": 394,
+   "ids": [
+    386,
+    391,
+    393,
+    394
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVFRSCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 384,
+   "max": 399,
+   "ids": [
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVFRSPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 384,
+   "max": 411,
+   "ids": [
+    384,
+    385,
+    386,
+    387,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    408,
+    409,
+    410,
+    411
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVFRSQRT.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 402,
+   "max": 415,
+   "ids": [
+    402,
+    405,
+    414,
+    415
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "MVFRSQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 385,
+   "max": 398,
+   "ids": [
+    385,
+    388,
+    397,
+    398
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVFRSQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 384,
+   "max": 396,
+   "ids": [
+    384,
+    389,
+    395,
+    396
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVFRSQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 387,
+   "max": 399,
+   "ids": [
+    387,
+    390,
+    392,
+    399
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVFRSQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 386,
+   "max": 394,
+   "ids": [
+    386,
+    391,
+    393,
+    394
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVFRSTAR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 384,
+   "max": 516,
+   "ids": [
+    384,
+    385,
+    386,
+    387,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    513,
+    514,
+    515,
+    516
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVFRSTNE.MOD": {
+   "nfaces": 12,
+   "distinct": 6,
+   "min": 555,
+   "max": 560,
+   "ids": [
+    555,
+    556,
+    557,
+    558,
+    559,
+    560
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1136,
+   "parsed": 1132
+  },
+  "MVLAPLNK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 447,
+   "max": 448,
+   "ids": [
+    447,
+    448
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVLASTNE.MOD": {
+   "nfaces": 12,
+   "distinct": 6,
+   "min": 561,
+   "max": 566,
+   "ids": [
+    561,
+    562,
+    563,
+    564,
+    565,
+    566
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1136,
+   "parsed": 1132
+  },
+  "MVLAVCL1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 416,
+   "max": 429,
+   "ids": [
+    416,
+    419,
+    428,
+    429
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVLAVCL2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 415,
+   "max": 427,
+   "ids": [
+    415,
+    420,
+    426,
+    427
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVLAVCL3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 418,
+   "max": 430,
+   "ids": [
+    418,
+    421,
+    423,
+    430
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVLAVCL4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 417,
+   "max": 425,
+   "ids": [
+    417,
+    422,
+    424,
+    425
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVLAVCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 415,
+   "max": 430,
+   "ids": [
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVLAVPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 415,
+   "max": 442,
+   "ids": [
+    415,
+    416,
+    417,
+    418,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    439,
+    440,
+    441,
+    442
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVLAVQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 416,
+   "max": 429,
+   "ids": [
+    416,
+    419,
+    428,
+    429
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVLAVQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 415,
+   "max": 427,
+   "ids": [
+    415,
+    420,
+    426,
+    427
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVLAVQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 418,
+   "max": 430,
+   "ids": [
+    418,
+    421,
+    423,
+    430
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVLAVQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 417,
+   "max": 425,
+   "ids": [
+    417,
+    422,
+    424,
+    425
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVLAVTAR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 415,
+   "max": 516,
+   "ids": [
+    415,
+    416,
+    417,
+    418,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    513,
+    514,
+    515,
+    516
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVSNPLNK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 449,
+   "max": 450,
+   "ids": [
+    449,
+    450
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVSNSTNE.MOD": {
+   "nfaces": 12,
+   "distinct": 6,
+   "min": 567,
+   "max": 572,
+   "ids": [
+    567,
+    568,
+    569,
+    570,
+    571,
+    572
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1136,
+   "parsed": 1132
+  },
+  "MVSNWCL1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 479,
+   "max": 492,
+   "ids": [
+    479,
+    482,
+    491,
+    492
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVSNWCL2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 478,
+   "max": 490,
+   "ids": [
+    478,
+    483,
+    489,
+    490
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVSNWCL3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 481,
+   "max": 493,
+   "ids": [
+    481,
+    484,
+    486,
+    493
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVSNWCL4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 480,
+   "max": 488,
+   "ids": [
+    480,
+    485,
+    487,
+    488
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "MVSNWCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 478,
+   "max": 493,
+   "ids": [
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVSNWPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 478,
+   "max": 505,
+   "ids": [
+    478,
+    479,
+    480,
+    481,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    502,
+    503,
+    504,
+    505
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVSNWQRT.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 473,
+   "max": 481,
+   "ids": [
+    473,
+    478,
+    480,
+    481
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "MVSNWQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 479,
+   "max": 492,
+   "ids": [
+    479,
+    482,
+    491,
+    492
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVSNWQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 478,
+   "max": 490,
+   "ids": [
+    478,
+    483,
+    489,
+    490
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVSNWQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 481,
+   "max": 493,
+   "ids": [
+    481,
+    484,
+    486,
+    493
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVSNWQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 480,
+   "max": 488,
+   "ids": [
+    480,
+    485,
+    487,
+    488
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "MVSNWTAR.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 478,
+   "max": 516,
+   "ids": [
+    478,
+    479,
+    480,
+    481,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    513,
+    514,
+    515,
+    516
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "MVTARCRK.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 424,
+   "max": 439,
+   "ids": [
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1144,
+   "parsed": 1140
+  },
+  "MVTARPLT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 424,
+   "max": 443,
+   "ids": [
+    424,
+    425,
+    426,
+    427,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1144,
+   "parsed": 1140
+  },
+  "MVTARQRT.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 425,
+   "max": 438,
+   "ids": [
+    425,
+    428,
+    437,
+    438
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "MVTARQT1.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 425,
+   "max": 438,
+   "ids": [
+    425,
+    428,
+    437,
+    438
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "MVTARQT2.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 424,
+   "max": 436,
+   "ids": [
+    424,
+    429,
+    435,
+    436
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "MVTARQT3.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 427,
+   "max": 439,
+   "ids": [
+    427,
+    430,
+    432,
+    439
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "MVTARQT4.MOD": {
+   "nfaces": 6,
+   "distinct": 4,
+   "min": 426,
+   "max": 434,
+   "ids": [
+    426,
+    431,
+    433,
+    434
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 476,
+   "parsed": 472
+  },
+  "NGOB.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 39,
+   "max": 114,
+   "ids": [
+    39,
+    114
+   ],
+   "submodels": 12,
+   "type": "PSX",
+   "bytes": 5368,
+   "parsed": 5364
+  },
+  "NULL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 816,
+   "parsed": 812
+  },
+  "OBJECT01.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT02.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT03.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT04.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT05.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT06.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT07.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT08.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT09.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT10.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT11.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT12.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT13.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT14.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT15.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 649,
+   "max": 649,
+   "ids": [
+    649
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "OBJECT16.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 216,
+   "parsed": 212
+  },
+  "PALMTREE.MOD": {
+   "nfaces": 36,
+   "distinct": 3,
+   "min": 618,
+   "max": 620,
+   "ids": [
+    618,
+    619,
+    620
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1724,
+   "parsed": 1720
+  },
+  "PALMTREL.MOD": {
+   "nfaces": 36,
+   "distinct": 3,
+   "min": 505,
+   "max": 507,
+   "ids": [
+    505,
+    506,
+    507
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1724,
+   "parsed": 1720
+  },
+  "PANEL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 37,
+   "type": "PSX",
+   "bytes": 52624,
+   "parsed": 52620
+  },
+  "PELI-CON.MOD": {
+   "nfaces": 11,
+   "distinct": 5,
+   "min": 72,
+   "max": 192,
+   "ids": [
+    72,
+    189,
+    190,
+    191,
+    192
+   ],
+   "submodels": 10,
+   "type": "PSX",
+   "bytes": 3852,
+   "parsed": 3848
+  },
+  "PGOBBO.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 86,
+   "max": 86,
+   "ids": [
+    86
+   ],
+   "submodels": 18,
+   "type": "PSX",
+   "bytes": 6624,
+   "parsed": 6620
+  },
+  "PLANK.MOD": {
+   "nfaces": 6,
+   "distinct": 2,
+   "min": 506,
+   "max": 507,
+   "ids": [
+    506,
+    507
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 432,
+   "parsed": 428
+  },
+  "PRESSLFT.MOD": {
+   "nfaces": 12,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "PSHDBLOK.MOD": {
+   "nfaces": 24,
+   "distinct": 4,
+   "min": 451,
+   "max": 454,
+   "ids": [
+    451,
+    452,
+    453,
+    454
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "PSHHBLOK.MOD": {
+   "nfaces": 24,
+   "distinct": 4,
+   "min": 455,
+   "max": 458,
+   "ids": [
+    455,
+    456,
+    457,
+    458
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "PUFFY.MOD": {
+   "nfaces": 16,
+   "distinct": 7,
+   "min": 38,
+   "max": 243,
+   "ids": [
+    38,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243
+   ],
+   "submodels": 5,
+   "type": "PSX",
+   "bytes": 3540,
+   "parsed": 3536
+  },
+  "PUFY.MOD": {
+   "nfaces": 16,
+   "distinct": 7,
+   "min": 72,
+   "max": 200,
+   "ids": [
+    72,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200
+   ],
+   "submodels": 5,
+   "type": "PSX",
+   "bytes": 3540,
+   "parsed": 3536
+  },
+  "PUSHBLCK.MOD": {
+   "nfaces": 24,
+   "distinct": 4,
+   "min": 473,
+   "max": 476,
+   "ids": [
+    473,
+    474,
+    475,
+    476
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "PUSHBLOK.MOD": {
+   "nfaces": 24,
+   "distinct": 4,
+   "min": 473,
+   "max": 476,
+   "ids": [
+    473,
+    474,
+    475,
+    476
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "RDFL.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 72,
+   "max": 202,
+   "ids": [
+    72,
+    201,
+    202
+   ],
+   "submodels": 20,
+   "type": "PSX",
+   "bytes": 7832,
+   "parsed": 7828
+  },
+  "REDFLY.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 38,
+   "max": 245,
+   "ids": [
+    38,
+    244,
+    245
+   ],
+   "submodels": 20,
+   "type": "PSX",
+   "bytes": 8200,
+   "parsed": 8196
+  },
+  "RFLY.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 38,
+   "max": 245,
+   "ids": [
+    38,
+    244,
+    245
+   ],
+   "submodels": 20,
+   "type": "PSX",
+   "bytes": 8200,
+   "parsed": 8196
+  },
+  "RJMP.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 39,
+   "max": 39,
+   "ids": [
+    39
+   ],
+   "submodels": 4,
+   "type": "PSX",
+   "bytes": 3328,
+   "parsed": 3324
+  },
+  "RKMO.MOD": {
+   "nfaces": 30,
+   "distinct": 7,
+   "min": 72,
+   "max": 208,
+   "ids": [
+    72,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 10644,
+   "parsed": 10640
+  },
+  "RKMOLEV.MOD": {
+   "nfaces": 4,
+   "distinct": 1,
+   "min": 208,
+   "max": 208,
+   "ids": [
+    208
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 784,
+   "parsed": 780
+  },
+  "RKMOROCK.MOD": {
+   "nfaces": 36,
+   "distinct": 1,
+   "min": 209,
+   "max": 209,
+   "ids": [
+    209
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2720,
+   "parsed": 2716
+  },
+  "RKMOTRGH.MOD": {
+   "nfaces": 36,
+   "distinct": 3,
+   "min": 204,
+   "max": 207,
+   "ids": [
+    204,
+    206,
+    207
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 1624,
+   "parsed": 1620
+  },
+  "RKMOTROF.MOD": {
+   "nfaces": 30,
+   "distinct": 4,
+   "min": 204,
+   "max": 207,
+   "ids": [
+    204,
+    205,
+    206,
+    207
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 2312,
+   "parsed": 2308
+  },
+  "ROBOT.MOD": {
+   "nfaces": 54,
+   "distinct": 7,
+   "min": 60,
+   "max": 66,
+   "ids": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+   ],
+   "submodels": 17,
+   "type": "PSX",
+   "bytes": 8604,
+   "parsed": 8600
+  },
+  "ROCK.MOD": {
+   "nfaces": 36,
+   "distinct": 1,
+   "min": 209,
+   "max": 209,
+   "ids": [
+    209
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2720,
+   "parsed": 2716
+  },
+  "ROCK01.MOD": {
+   "nfaces": 14,
+   "distinct": 1,
+   "min": 214,
+   "max": 214,
+   "ids": [
+    214
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1152,
+   "parsed": 1148
+  },
+  "ROCKPIVO.MOD": {
+   "nfaces": 16,
+   "distinct": 2,
+   "min": 196,
+   "max": 197,
+   "ids": [
+    196,
+    197
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 732,
+   "parsed": 728
+  },
+  "ROCKPIVT.MOD": {
+   "nfaces": 16,
+   "distinct": 2,
+   "min": 206,
+   "max": 207,
+   "ids": [
+    206,
+    207
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1264,
+   "parsed": 1260
+  },
+  "ROCKPLT.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1392,
+   "parsed": 1388
+  },
+  "ROCKY.MOD": {
+   "nfaces": 30,
+   "distinct": 7,
+   "min": 39,
+   "max": 203,
+   "ids": [
+    39,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 10644,
+   "parsed": 10640
+  },
+  "SBFLY.MOD": {
+   "nfaces": 11,
+   "distinct": 5,
+   "min": 71,
+   "max": 659,
+   "ids": [
+    71,
+    656,
+    657,
+    658,
+    659
+   ],
+   "submodels": 3,
+   "type": "PSX",
+   "bytes": 3220,
+   "parsed": 3216
+  },
+  "SBST.MOD": {
+   "nfaces": 146,
+   "distinct": 3,
+   "min": 72,
+   "max": 218,
+   "ids": [
+    72,
+    217,
+    218
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 6032,
+   "parsed": 6028
+  },
+  "SCALPLAT.MOD": {
+   "nfaces": 18,
+   "distinct": 5,
+   "min": 459,
+   "max": 463,
+   "ids": [
+    459,
+    460,
+    461,
+    462,
+    463
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1128,
+   "parsed": 1124
+  },
+  "SCRYSTAL.MOD": {
+   "nfaces": 8,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 348,
+   "parsed": 344
+  },
+  "SEEDSACK.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 255,
+   "max": 255,
+   "ids": [
+    255
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "SEEDSCKB.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 464,
+   "max": 464,
+   "ids": [
+    464
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "SEEDSCKR.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 465,
+   "max": 465,
+   "ids": [
+    465
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "SEEDSCKY.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 466,
+   "max": 466,
+   "ids": [
+    466
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "SHARKFIN.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1168,
+   "parsed": 1164
+  },
+  "SHEEP.MOD": {
+   "nfaces": 2,
+   "distinct": 1,
+   "min": 260,
+   "max": 260,
+   "ids": [
+    260
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8676,
+   "parsed": 8672
+  },
+  "SHEP.MOD": {
+   "nfaces": 83,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8676,
+   "parsed": 8672
+  },
+  "SHFNFIN.MOD": {
+   "nfaces": 3,
+   "distinct": 2,
+   "min": 258,
+   "max": 259,
+   "ids": [
+    258,
+    259
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 296,
+   "parsed": 292
+  },
+  "SHPG.MOD": {
+   "nfaces": 5,
+   "distinct": 3,
+   "min": 72,
+   "max": 194,
+   "ids": [
+    72,
+    193,
+    194
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 9552,
+   "parsed": 9548
+  },
+  "SIGNARRW.MOD": {
+   "nfaces": 14,
+   "distinct": 4,
+   "min": 468,
+   "max": 476,
+   "ids": [
+    468,
+    469,
+    475,
+    476
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1048,
+   "parsed": 1044
+  },
+  "SIGNBOLT.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 467,
+   "max": 477,
+   "ids": [
+    467,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SIGNEXIT.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 470,
+   "max": 477,
+   "ids": [
+    470,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SIGNNENT.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 471,
+   "max": 477,
+   "ids": [
+    471,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SIGNSKUL.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 472,
+   "max": 477,
+   "ids": [
+    472,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SIGNWARN.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 473,
+   "max": 477,
+   "ids": [
+    473,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SIGNWHRL.MOD": {
+   "nfaces": 15,
+   "distinct": 4,
+   "min": 474,
+   "max": 477,
+   "ids": [
+    474,
+    475,
+    476,
+    477
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1176,
+   "parsed": 1172
+  },
+  "SMALHED.MOD": {
+   "nfaces": 5,
+   "distinct": 3,
+   "min": 38,
+   "max": 237,
+   "ids": [
+    38,
+    236,
+    237
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 9552,
+   "parsed": 9548
+  },
+  "SMBL.MOD": {
+   "nfaces": 24,
+   "distinct": 24,
+   "min": 26,
+   "max": 49,
+   "ids": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1344,
+   "parsed": 1340
+  },
+  "SMKBST.MOD": {
+   "nfaces": 146,
+   "distinct": 3,
+   "min": 38,
+   "max": 262,
+   "ids": [
+    38,
+    261,
+    262
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 6032,
+   "parsed": 6028
+  },
+  "SMOKIE.MOD": {
+   "nfaces": 10,
+   "distinct": 4,
+   "min": 264,
+   "max": 267,
+   "ids": [
+    264,
+    265,
+    266,
+    267
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 8632,
+   "parsed": 8628
+  },
+  "SNAPPY.MOD": {
+   "nfaces": 24,
+   "distinct": 5,
+   "min": 38,
+   "max": 270,
+   "ids": [
+    38,
+    267,
+    268,
+    269,
+    270
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 7808,
+   "parsed": 7804
+  },
+  "SNBL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1148,
+   "parsed": 1144
+  },
+  "SNOWMAN.MOD": {
+   "nfaces": 27,
+   "distinct": 11,
+   "min": 655,
+   "max": 665,
+   "ids": [
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2320,
+   "parsed": 2316
+  },
+  "SNPY.MOD": {
+   "nfaces": 24,
+   "distinct": 5,
+   "min": 72,
+   "max": 226,
+   "ids": [
+    72,
+    223,
+    224,
+    225,
+    226
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 7808,
+   "parsed": 7804
+  },
+  "SPARKLE1.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 647,
+   "max": 647,
+   "ids": [
+    647
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "SPEARHED.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 324,
+   "parsed": 320
+  },
+  "SPEARPOL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 572,
+   "parsed": 568
+  },
+  "SPIKEBAL.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 5824,
+   "parsed": 5820
+  },
+  "SPIKECHN.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2508,
+   "parsed": 2504
+  },
+  "SPINBLOC.MOD": {
+   "nfaces": 10,
+   "distinct": 2,
+   "min": 506,
+   "max": 507,
+   "ids": [
+    506,
+    507
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 664,
+   "parsed": 660
+  },
+  "SPINPLAN.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 388,
+   "parsed": 384
+  },
+  "SPRING.MOD": {
+   "nfaces": 8,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1232,
+   "parsed": 1228
+  },
+  "SPYDI.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 72,
+   "max": 228,
+   "ids": [
+    72,
+    227,
+    228
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 7100,
+   "parsed": 7096
+  },
+  "SQREDOOR.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 618,
+   "max": 619,
+   "ids": [
+    618,
+    619
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "SQREDORL.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 610,
+   "max": 611,
+   "ids": [
+    610,
+    611
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "SQREDORR.MOD": {
+   "nfaces": 4,
+   "distinct": 2,
+   "min": 610,
+   "max": 611,
+   "ids": [
+    610,
+    611
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "SQUAREDO.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 620,
+   "parsed": 616
+  },
+  "STALGTTE.MOD": {
+   "nfaces": 12,
+   "distinct": 3,
+   "min": 0,
+   "max": 701,
+   "ids": [
+    0,
+    700,
+    701
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 508,
+   "parsed": 504
+  },
+  "STAR.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 796,
+   "parsed": 792
+  },
+  "STAROBJ.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 330,
+   "max": 330,
+   "ids": [
+    330
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "STMPSMOK.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 50,
+   "max": 50,
+   "ids": [
+    50
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "STOMPER.MOD": {
+   "nfaces": 9,
+   "distinct": 5,
+   "min": 72,
+   "max": 76,
+   "ids": [
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 8856,
+   "parsed": 8852
+  },
+  "SWIMCROC.MOD": {
+   "nfaces": 44,
+   "distinct": 13,
+   "min": 2,
+   "max": 14,
+   "ids": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "submodels": 11,
+   "type": "PSX",
+   "bytes": 9980,
+   "parsed": 9976
+  },
+  "SWIPE.MOD": {
+   "nfaces": 25,
+   "distinct": 9,
+   "min": 72,
+   "max": 236,
+   "ids": [
+    72,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9384,
+   "parsed": 9380
+  },
+  "SWTCBLBT.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 509,
+   "max": 509,
+   "ids": [
+    509
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2080,
+   "parsed": 2076
+  },
+  "SWTCGRBT.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 510,
+   "max": 510,
+   "ids": [
+    510
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2080,
+   "parsed": 2076
+  },
+  "SWTCRDBT.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 511,
+   "max": 511,
+   "ids": [
+    511
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2080,
+   "parsed": 2076
+  },
+  "SWTCSTNE.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 320,
+   "parsed": 316
+  },
+  "SWTCYLBT.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 512,
+   "max": 512,
+   "ids": [
+    512
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2080,
+   "parsed": 2076
+  },
+  "TELEPORT.MOD": {
+   "nfaces": 16,
+   "distinct": 6,
+   "min": 517,
+   "max": 522,
+   "ids": [
+    517,
+    518,
+    519,
+    520,
+    521,
+    522
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "TEMP.MOD": {
+   "nfaces": 64,
+   "distinct": 1,
+   "min": 615,
+   "max": 615,
+   "ids": [
+    615
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 4332,
+   "parsed": 4328
+  },
+  "THNDRCLD.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 233,
+   "max": 233,
+   "ids": [
+    233
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 2084,
+   "parsed": 2080
+  },
+  "TILTPLAT.MOD": {
+   "nfaces": 16,
+   "distinct": 16,
+   "min": 586,
+   "max": 601,
+   "ids": [
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1056,
+   "parsed": 1052
+  },
+  "TORNADO.MOD": {
+   "nfaces": 48,
+   "distinct": 24,
+   "min": 282,
+   "max": 305,
+   "ids": [
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2012,
+   "parsed": 2008
+  },
+  "TORNADOP.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "TOTMPOLE.MOD": {
+   "nfaces": 92,
+   "distinct": 21,
+   "min": 624,
+   "max": 644,
+   "ids": [
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 3780,
+   "parsed": 3776
+  },
+  "TRACK0.MOD": {
+   "nfaces": 5130,
+   "distinct": 100,
+   "min": 0,
+   "max": 154,
+   "ids": [
+    0,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    113,
+    114,
+    115,
+    116,
+    117,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154
+   ],
+   "submodels": 125,
+   "type": "PSX",
+   "bytes": 402736,
+   "parsed": 402732
+  },
+  "TRACK0C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK1.MOD": {
+   "nfaces": 1138,
+   "distinct": 92,
+   "min": 0,
+   "max": 132,
+   "ids": [
+    0,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132
+   ],
+   "submodels": 46,
+   "type": "PSX",
+   "bytes": 101980,
+   "parsed": 101976
+  },
+  "TRACK10.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK10C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK11.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK11C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK12.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK12C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK13.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK13C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK1C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK2.MOD": {
+   "nfaces": 2752,
+   "distinct": 117,
+   "min": 0,
+   "max": 171,
+   "ids": [
+    0,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    108,
+    109,
+    110,
+    111,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171
+   ],
+   "submodels": 53,
+   "type": "PSX",
+   "bytes": 176928,
+   "parsed": 176924
+  },
+  "TRACK2C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK3.MOD": {
+   "nfaces": 2191,
+   "distinct": 153,
+   "min": 92,
+   "max": 247,
+   "ids": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    182,
+    183,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247
+   ],
+   "submodels": 65,
+   "type": "PSX",
+   "bytes": 166508,
+   "parsed": 166504
+  },
+  "TRACK3C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK4.MOD": {
+   "nfaces": 3067,
+   "distinct": 191,
+   "min": 0,
+   "max": 229,
+   "ids": [
+    0,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    199,
+    200,
+    201,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+   ],
+   "submodels": 94,
+   "type": "PSX",
+   "bytes": 267564,
+   "parsed": 267560
+  },
+  "TRACK4C.MOD": {
+   "nfaces": 35,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 9,
+   "type": "PSX",
+   "bytes": 3364,
+   "parsed": 3360
+  },
+  "TRACK5.MOD": {
+   "nfaces": 3525,
+   "distinct": 98,
+   "min": 0,
+   "max": 147,
+   "ids": [
+    0,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    146,
+    147
+   ],
+   "submodels": 105,
+   "type": "PSX",
+   "bytes": 261956,
+   "parsed": 261952
+  },
+  "TRACK5C.MOD": {
+   "nfaces": 42,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 11,
+   "type": "PSX",
+   "bytes": 4288,
+   "parsed": 4284
+  },
+  "TRACK6.MOD": {
+   "nfaces": 640,
+   "distinct": 48,
+   "min": 0,
+   "max": 103,
+   "ids": [
+    0,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    83,
+    84,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103
+   ],
+   "submodels": 14,
+   "type": "PSX",
+   "bytes": 50152,
+   "parsed": 50148
+  },
+  "TRACK6C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK7.MOD": {
+   "nfaces": 371,
+   "distinct": 55,
+   "min": 38,
+   "max": 93,
+   "ids": [
+    38,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+   ],
+   "submodels": 12,
+   "type": "PSX",
+   "bytes": 30448,
+   "parsed": 30444
+  },
+  "TRACK7C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK8.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK8C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRACK9.MOD": {
+   "nfaces": 16,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 1520,
+   "parsed": 1516
+  },
+  "TRACK9C.MOD": {
+   "nfaces": 5,
+   "distinct": 1,
+   "min": 0,
+   "max": 0,
+   "ids": [
+    0
+   ],
+   "submodels": 2,
+   "type": "PSX",
+   "bytes": 520,
+   "parsed": 516
+  },
+  "TRAPDOOR.MOD": {
+   "nfaces": 16,
+   "distinct": 9,
+   "min": 628,
+   "max": 636,
+   "ids": [
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 700,
+   "parsed": 696
+  },
+  "TREE.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 341,
+   "max": 341,
+   "ids": [
+    341
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "TRSTPLRG.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 660,
+   "parsed": 656
+  },
+  "TWST.MOD": {
+   "nfaces": 48,
+   "distinct": 24,
+   "min": 238,
+   "max": 261,
+   "ids": [
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2012,
+   "parsed": 2008
+  },
+  "TWSTP.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 340,
+   "parsed": 336
+  },
+  "UPDWNBLO.MOD": {
+   "nfaces": 10,
+   "distinct": 2,
+   "min": 523,
+   "max": 524,
+   "ids": [
+    523,
+    524
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 664,
+   "parsed": 660
+  },
+  "VFSH.MOD": {
+   "nfaces": 34,
+   "distinct": 5,
+   "min": 0,
+   "max": 312,
+   "ids": [
+    0,
+    72,
+    310,
+    311,
+    312
+   ],
+   "submodels": 6,
+   "type": "PSX",
+   "bytes": 4776,
+   "parsed": 4772
+  },
+  "WEEBLE.MOD": {
+   "nfaces": 6,
+   "distinct": 3,
+   "min": 72,
+   "max": 270,
+   "ids": [
+    72,
+    269,
+    270
+   ],
+   "submodels": 15,
+   "type": "PSX",
+   "bytes": 8872,
+   "parsed": 8868
+  },
+  "WPJIGSAW.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 2212,
+   "parsed": 2208
+  },
+  "WPOINT.MOD": {
+   "nfaces": 0,
+   "distinct": 0,
+   "min": null,
+   "max": null,
+   "ids": [],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 988,
+   "parsed": 984
+  },
+  "XTRALIFE.MOD": {
+   "nfaces": 1,
+   "distinct": 1,
+   "min": 388,
+   "max": 388,
+   "ids": [
+    388
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 176,
+   "parsed": 172
+  },
+  "YUMYUM.MOD": {
+   "nfaces": 14,
+   "distinct": 5,
+   "min": 38,
+   "max": 297,
+   "ids": [
+    38,
+    294,
+    295,
+    296,
+    297
+   ],
+   "submodels": 17,
+   "type": "PSX",
+   "bytes": 8188,
+   "parsed": 8184
+  },
+  "ZCHAIN.MOD": {
+   "nfaces": 8,
+   "distinct": 1,
+   "min": 294,
+   "max": 294,
+   "ids": [
+    294
+   ],
+   "submodels": 8,
+   "type": "PSX",
+   "bytes": 1352,
+   "parsed": 1348
+  },
+  "ZOMBCHN.MOD": {
+   "nfaces": 9,
+   "distinct": 4,
+   "min": 39,
+   "max": 278,
+   "ids": [
+    39,
+    274,
+    277,
+    278
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9944,
+   "parsed": 9940
+  },
+  "ZOMBIE.MOD": {
+   "nfaces": 9,
+   "distinct": 4,
+   "min": 39,
+   "max": 278,
+   "ids": [
+    39,
+    274,
+    277,
+    278
+   ],
+   "submodels": 16,
+   "type": "PSX",
+   "bytes": 9944,
+   "parsed": 9940
+  },
+  "ZPOST.MOD": {
+   "nfaces": 6,
+   "distinct": 1,
+   "min": 237,
+   "max": 237,
+   "ids": [
+    237
+   ],
+   "submodels": 1,
+   "type": "PSX",
+   "bytes": 444,
+   "parsed": 440
+  }
+ }
+}
