@@ -39,6 +39,10 @@ add_library(libcroc STATIC
 		include/libcroc/strun.h
 		include/libcroc/strun.h
 		strun.c
+
+		include/libcroc/tpage.h
+		include/libcroc/tpagedef.h
+		tpage.c
 )
 
 target_include_directories(libcroc PUBLIC include)

@@ -13,6 +13,7 @@ add_executable(libcroc_tests
         map.cpp
         map_early.cpp
         strun.cpp
+        tpage.cpp
         util.cpp
         wad.cpp
         wadfs.cpp

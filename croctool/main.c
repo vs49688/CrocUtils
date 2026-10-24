@@ -37,6 +37,8 @@ int wad_extract(int argc, char **argv);
 int wad_extract_all(int argc, char **argv);
 int wad_dump_index(int argc, char **argv);
 int tex_convert(int argc, char **argv);
+int tex_tpage(int argc, char **argv);
+int tex_tpage_dump(int argc, char **argv);
 int version(int argc, char **argv);
 
 static void usage(FILE *f, const char *argv0)
@@ -55,6 +57,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "       %s wad extract-all <base-name> [output-dir]\n", argv0);
     fprintf(f, "       %s wad dump-index <index-name.idx> [output-file.json]\n", argv0);
     fprintf(f, "       %s tex convert <input-file.pix> [base-name]\n", argv0);
+    fprintf(f, "       %s tex tpage <input-file.bin> [output-dir]\n", argv0);
+    fprintf(f, "       %s tex tpage-info <input-file.bin> [output-file.json|-]\n", argv0);
 }
 
 static void usage_maptool(FILE *f, const char *argv0)
@@ -210,6 +214,10 @@ int main(int argc, char **argv)
     } else if(!strcmp("tex", argv[1])) {
         if(!strcmp("convert", argv[2]))
             ret = tex_convert(argc - 2, argv + 2);
+        else if(!strcmp("tpage", argv[2]))
+            ret = tex_tpage(argc - 2, argv + 2);
+        else if(!strcmp("tpage-info", argv[2]))
+            ret = tex_tpage_dump(argc - 2, argv + 2);
         else
             ret = 2;
     } else {
