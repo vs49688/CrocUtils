@@ -36,35 +36,27 @@ static cJSON *add_float_array(cJSON *object, const char *name, float *v, int n)
 
 static cJSON *add_x1616_vec3(cJSON *object, const char *name, croc_x1616_t x, croc_x1616_t y, croc_x1616_t z)
 {
-    float v[3] = {
-        croc_x1616_to_float(x),
-        croc_x1616_to_float(y),
-        croc_x1616_to_float(z)
-    };
+    float v[3] = {croc_x1616_to_float(x), croc_x1616_to_float(y), croc_x1616_to_float(z)};
 
     return add_float_array(object, name, v, 3);
 }
 
 static cJSON *add_x0412_vec3(cJSON *object, const char *name, croc_x0412_t x, croc_x0412_t y, croc_x0412_t z)
 {
-    float v[3] = {
-        croc_x0412_to_float(x),
-        croc_x0412_to_float(y),
-        croc_x0412_to_float(z)
-    };
+    float v[3] = {croc_x0412_to_float(x), croc_x0412_to_float(y), croc_x0412_to_float(z)};
 
     return add_float_array(object, name, v, 3);
 }
 
 static cJSON *add_uint8_vec3(cJSON *object, const char *name, uint8_t r, uint8_t g, uint8_t b)
 {
-    float v[3] = { r, g, b };
+    float v[3] = {r, g, b};
     return add_float_array(object, name, v, 3);
 }
 
 static cJSON *add_uint16_vec3(cJSON *object, const char *name, uint16_t x, uint16_t y, uint16_t z)
 {
-    float v[3] = { x, y, z };
+    float v[3] = {x, y, z};
     return add_float_array(object, name, v, 3);
 }
 
@@ -146,7 +138,6 @@ static cJSON *add_strat_to_array(cJSON *array, const CrocMapStrat *s)
     if(cJSON_AddStringToObject(j, "name", s->name) == NULL)
         return NULL;
 
-
     if((jw = cJSON_AddArrayToObject(j, "waypoints")) == NULL)
         return NULL;
 
@@ -160,9 +151,9 @@ static cJSON *add_strat_to_array(cJSON *array, const CrocMapStrat *s)
 
 static cJSON *add_door_flags(cJSON *door, const char *name, CrocMapDoorFlags flags)
 {
-    cJSON *j = NULL;
+    cJSON      *j                            = NULL;
     const char *strings[CROC_MAP_DOOR_COUNT] = {0};
-    int count = 0;
+    int         count                        = 0;
 
     if(flags & CROC_MAP_DOOR_NORMAL)
         strings[count++] = CrocMapDoorFlagStrings[CROC_MAP_DOOR_NORMAL];
@@ -267,7 +258,6 @@ static cJSON *add_direct_light_to_array(cJSON *array, const CrocMapDirectLight *
 
     return jl;
 }
-
 
 static cJSON *add_meta_to_object(cJSON *jmap, const char *name, const CrocMap *map)
 {
@@ -418,8 +408,7 @@ cJSON *croc_map_write_json(const CrocMap *map)
             goto fail;
     }
 
-    if(add_uint8_vec3(jmap, "ambient_colour", map->ambient_colour.r,
-       map->ambient_colour.g, map->ambient_colour.b) == NULL)
+    if(add_uint8_vec3(jmap, "ambient_colour", map->ambient_colour.r, map->ambient_colour.g, map->ambient_colour.b) == NULL)
         goto fail;
 
     return jmap;

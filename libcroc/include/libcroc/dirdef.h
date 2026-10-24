@@ -20,9 +20,9 @@
 
 #include <stdint.h>
 
-#define CROC_DIRENTRY_SIZE        24
-#define CROC_DIRENTRY_NAME_SIZE   12
-#define CROC_DIRENTRY_SECTOR_SIZE 2048
+#define CROC_DIRENTRY_SIZE          24
+#define CROC_DIRENTRY_NAME_SIZE     12
+#define CROC_DIRENTRY_SECTOR_SIZE   2048
 #define CROC_DIRENTRY_MAX_FILE_SIZE 16777215
 
 /*
@@ -44,7 +44,7 @@ typedef struct CrocDirEntry {
      * The DE database field is called "restart", so that's
      * what this is.
      */
-    uint8_t  restart;
+    uint8_t restart;
     /* The offset in the data file. */
     uint32_t offset;
     /*

@@ -80,12 +80,12 @@ static void process_face_tri(CrocModelFace *f)
 
 static int read_face(FILE *f, CrocModelFace *face, CrocModelType type)
 {
-    uint8_t buf[CROC_MODEL_FACE_SIZE] = { 0 };
-    size_t size = CROC_MODEL_FACE_SIZE;
-    uint8_t *start = buf;
+    uint8_t  buf[CROC_MODEL_FACE_SIZE] = {0};
+    size_t   size                      = CROC_MODEL_FACE_SIZE;
+    uint8_t *start                     = buf;
 
     if(type == CROC_MODEL_TYPE_PSX) {
-        size  -= CROC_MODEL_FACE_NAME_LENGTH;
+        size -= CROC_MODEL_FACE_NAME_LENGTH;
         start += CROC_MODEL_FACE_NAME_LENGTH;
     }
 
@@ -114,17 +114,17 @@ static int read_face(FILE *f, CrocModelFace *face, CrocModelType type)
     face->indices[2] = vsc_read_leu16(buf + 76);
     face->indices[3] = vsc_read_leu16(buf + 78);
 
-    face->flags      = vsc_read_uint8(buf + 83);
+    face->flags = vsc_read_uint8(buf + 83);
 
     if(face->flags & CROC_MODEL_FACE_TEXTURED) {
         face->material_id = vsc_read_leu16(buf + 80);
 
         if(type == CROC_MODEL_TYPE_PSX)
-            snprintf(face->material, CROC_MODEL_FACE_NAME_LENGTH - 1,"PSXMAT%03u", face->material_id);
+            snprintf(face->material, CROC_MODEL_FACE_NAME_LENGTH - 1, "PSXMAT%03u", face->material_id);
 
-        face->r           = 0;
-        face->g           = 0;
-        face->b           = 0;
+        face->r = 0;
+        face->g = 0;
+        face->b = 0;
     } else {
         face->material_id = 0;
         face->r           = vsc_read_uint8(buf + 80);
@@ -221,10 +221,10 @@ static int croc_mod_read_submodel(FILE *f, CrocModel *m, uint16_t flags, CrocMod
 
 int croc_mod_read_many(FILE *f, CrocModel **models, size_t *num, CrocModelType type)
 {
-    uint16_t _num, flags;
-    int err;
+    uint16_t   _num, flags;
+    int        err;
     CrocModel *_models;
-    vsc_off_t off;
+    vsc_off_t  off;
 
     _num  = vsc_fread_leu16(f);
     flags = vsc_fread_leu16(f);
@@ -268,7 +268,7 @@ try_again:
     }
 
     *models = _models;
-    *num = _num;
+    *num    = _num;
     return 0;
 
 fail:
@@ -316,7 +316,7 @@ CrocModel *croc_mod_init(CrocModel *m)
     return m;
 }
 
-int croc_mod_validate(const CrocModel *m, void(*proc)(void *, const char*, ...), void *user)
+int croc_mod_validate(const CrocModel *m, void (*proc)(void *, const char *, ...), void *user)
 {
     int bad = 0;
 
@@ -326,8 +326,8 @@ int croc_mod_validate(const CrocModel *m, void(*proc)(void *, const char*, ...),
     }
 
     for(uint32_t i = 0; i < m->num_faces; ++i) {
-        CrocModelFace *f = m->faces + i;
-        int nidx = (f->flags & CROC_MODEL_FACE_QUAD) ? 4 : 3;
+        CrocModelFace *f    = m->faces + i;
+        int            nidx = (f->flags & CROC_MODEL_FACE_QUAD) ? 4 : 3;
 
         for(int v = 0; v < nidx; ++v) {
             if(f->indices[v] < m->num_vertices)
@@ -338,8 +338,7 @@ int croc_mod_validate(const CrocModel *m, void(*proc)(void *, const char*, ...),
             if(proc == NULL)
                 continue;
 
-            proc(user, "face %u, vertex %d out of range (%u >= %u)\n",
-                 i, v, f->indices[v], m->num_vertices);
+            proc(user, "face %u, vertex %d out of range (%u >= %u)\n", i, v, f->indices[v], m->num_vertices);
         }
     }
 
@@ -363,17 +362,11 @@ int croc_mod_write_obj(FILE *f, const CrocModel *m, int usemtl)
     const char *lastmat = "";
 
     for(uint32_t i = 0; i < m->num_vertices; ++i) {
-        fprintf(f, "v  %f %f %f\n",
-            croc_x0412_to_float(m->vertices[i].x),
-            croc_x0412_to_float(m->vertices[i].y),
-            croc_x0412_to_float(m->vertices[i].z)
-        );
+        fprintf(f, "v  %f %f %f\n", croc_x0412_to_float(m->vertices[i].x), croc_x0412_to_float(m->vertices[i].y),
+                croc_x0412_to_float(m->vertices[i].z));
 
-        fprintf(f, "vn %f %f %f\n",
-            croc_x0412_to_float(m->normals[i].x),
-            croc_x0412_to_float(m->normals[i].y),
-            croc_x0412_to_float(m->normals[i].z)
-        );
+        fprintf(f, "vn %f %f %f\n", croc_x0412_to_float(m->normals[i].x), croc_x0412_to_float(m->normals[i].y),
+                croc_x0412_to_float(m->normals[i].z));
     }
 
     /*
@@ -381,11 +374,10 @@ int croc_mod_write_obj(FILE *f, const CrocModel *m, int usemtl)
      * It's nice that OBJ allows this, otherwise I'd have to
      * duplicate vertices.
      */
-    fprintf(f,
-        "vt 0 0\n" /* CROC_MODEL_UV_U0_V0 */
-        "vt 0 1\n" /* CROC_MODEL_UV_U0_V1 */
-        "vt 1 0\n" /* CROC_MODEL_UV_U1_V0 */
-        "vt 1 1\n" /* CROC_MODEL_UV_U1_V1 */
+    fprintf(f, "vt 0 0\n" /* CROC_MODEL_UV_U0_V0 */
+               "vt 0 1\n" /* CROC_MODEL_UV_U0_V1 */
+               "vt 1 0\n" /* CROC_MODEL_UV_U1_V0 */
+               "vt 1 1\n" /* CROC_MODEL_UV_U1_V1 */
     );
 
     for(uint32_t i = 0; i < m->num_faces; ++i) {
@@ -407,18 +399,14 @@ int croc_mod_write_obj(FILE *f, const CrocModel *m, int usemtl)
             lastmat = face->material;
         }
 
-        fprintf(f, "f  %u/%d/%u %u/%d/%u %u/%d/%u\n",
-            face->_idx_tri[0] + 1, (int)face->_uvs_tri[0] + 1, face->_idx_tri[0] + 1,
-            face->_idx_tri[1] + 1, (int)face->_uvs_tri[1] + 1, face->_idx_tri[1] + 1,
-            face->_idx_tri[2] + 1, (int)face->_uvs_tri[2] + 1, face->_idx_tri[2] + 1
-        );
+        fprintf(f, "f  %u/%d/%u %u/%d/%u %u/%d/%u\n", face->_idx_tri[0] + 1, (int)face->_uvs_tri[0] + 1,
+                face->_idx_tri[0] + 1, face->_idx_tri[1] + 1, (int)face->_uvs_tri[1] + 1, face->_idx_tri[1] + 1,
+                face->_idx_tri[2] + 1, (int)face->_uvs_tri[2] + 1, face->_idx_tri[2] + 1);
 
         if(face->flags & CROC_MODEL_FACE_QUAD) {
-            fprintf(f, "f  %u/%d/%u %u/%d/%u %u/%d/%u\n",
-                face->_idx_tri[3] + 1, (int)face->_uvs_tri[3] + 1, face->_idx_tri[3] + 1,
-                face->_idx_tri[4] + 1, (int)face->_uvs_tri[4] + 1, face->_idx_tri[4] + 1,
-                face->_idx_tri[5] + 1, (int)face->_uvs_tri[5] + 1, face->_idx_tri[5] + 1
-            );
+            fprintf(f, "f  %u/%d/%u %u/%d/%u %u/%d/%u\n", face->_idx_tri[3] + 1, (int)face->_uvs_tri[3] + 1,
+                    face->_idx_tri[3] + 1, face->_idx_tri[4] + 1, (int)face->_uvs_tri[4] + 1, face->_idx_tri[4] + 1,
+                    face->_idx_tri[5] + 1, (int)face->_uvs_tri[5] + 1, face->_idx_tri[5] + 1);
         }
     }
 

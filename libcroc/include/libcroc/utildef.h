@@ -18,6 +18,6 @@
 #ifndef _LIBCROC_UTILDEF_H
 #define _LIBCROC_UTILDEF_H
 
-#define CROC_MAX(a,b) ((a) > (b) ? (a) : (b))
+#define CROC_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #endif /* _LIBCROC_UTILDEF_H */

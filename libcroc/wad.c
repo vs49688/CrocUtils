@@ -23,6 +23,7 @@
 #include <libcroc/wad.h>
 #include <libcroc/util.h>
 
+// clang-format off
 const char *const CrocWadPaths[] = {
     [CROC_WAD_NONE]              = "",
     [CROC_WAD_ANIMS]             = "anims",
@@ -60,69 +61,68 @@ const char *const CrocWadPaths[] = {
     [CROC_WAD_PALETTES]          = "palettes",
     [CROC_WAD_STRATS]            = "strats",
 };
+// clang-format on
 
 /* Is the file a Saturn MPLOAD%02u.WAD? */
 int croc_wad_is_mpload(const char *path, unsigned int *level)
 {
-	unsigned int _level;
-	int pos;
-	char c;
-	const char *filename = croc_util_get_filename(path);
+    unsigned int _level;
+    int          pos;
+    char         c;
+    const char  *filename = croc_util_get_filename(path);
 
-	if(sscanf(filename, "%*1[mM]%*1[pP]%*1[lL]%*1[oO]%*1[aA]%*1[dD]%2u.%*1[wW]%*1[aA]%c%n", &_level, &c, &pos) != 2)
-		return 0;
+    if(sscanf(filename, "%*1[mM]%*1[pP]%*1[lL]%*1[oO]%*1[aA]%*1[dD]%2u.%*1[wW]%*1[aA]%c%n", &_level, &c, &pos) != 2)
+        return 0;
 
-	/* sscanf doesn't like that last "%1[dD] for some reason. */
-	if(c != 'd' && c != 'D')
-		return 0;
+    /* sscanf doesn't like that last "%1[dD] for some reason. */
+    if(c != 'd' && c != 'D')
+        return 0;
 
-	if(filename[pos] != '\0')
-		return 0;
+    if(filename[pos] != '\0')
+        return 0;
 
-	if(level != NULL)
-		*level = _level;
+    if(level != NULL)
+        *level = _level;
 
-	return 1;
+    return 1;
 }
 
 /* Is the file a PSX MAP%02u.WAD? */
 int croc_wad_is_mapxx(const char *path, unsigned int *level)
 {
-	unsigned int _level;
-	int pos;
-	char c;
-	const char *filename = croc_util_get_filename(path);
+    unsigned int _level;
+    int          pos;
+    char         c;
+    const char  *filename = croc_util_get_filename(path);
 
-	if(sscanf(filename, "%*1[mM]%*1[aA]%*1[pP]%2u.%*1[wW]%*1[aA]%c%n", &_level, &c, &pos) != 2)
-		return 0;
+    if(sscanf(filename, "%*1[mM]%*1[aA]%*1[pP]%2u.%*1[wW]%*1[aA]%c%n", &_level, &c, &pos) != 2)
+        return 0;
 
-	/* sscanf doesn't like that last "%1[dD] for some reason. */
-	if(c != 'd' && c != 'D')
-		return 0;
+    /* sscanf doesn't like that last "%1[dD] for some reason. */
+    if(c != 'd' && c != 'D')
+        return 0;
 
-	if(filename[pos] != '\0')
-		return 0;
+    if(filename[pos] != '\0')
+        return 0;
 
-	if(level != NULL)
-		*level = _level;
+    if(level != NULL)
+        *level = _level;
 
-	return 1;
+    return 1;
 }
 
-typedef struct IdxParseState
-{
-    size_t entry_index;
-    size_t item_index;
+typedef struct IdxParseState {
+    size_t        entry_index;
+    size_t        item_index;
     CrocWadEntry *entries;
 } IdxParseState;
-
 
 static int croc_wad_parse_item(const char *s, const char *e, void *user)
 {
     IdxParseState *idx = user;
-    CrocWadEntry *ent = idx->entries + idx->entry_index;
-    char *end = (char*)s;
-    int r;
+    CrocWadEntry  *ent = idx->entries + idx->entry_index;
+    char          *end = (char *)s;
+    int            r;
 
     switch(idx->item_index) {
         case 0: /* Filename */
@@ -134,21 +134,21 @@ static int croc_wad_parse_item(const char *s, const char *e, void *user)
             break;
 
         case 1: /* File offset. */
-            errno = 0;
+            errno       = 0;
             ent->offset = (uint32_t)strtoul(s, &end, 10);
             if(errno || end != e)
                 goto fail;
             break;
 
         case 2: /* Compressed size. */
-            errno = 0;
+            errno                = 0;
             ent->compressed_size = (uint32_t)strtoul(s, &end, 10);
             if(errno || end != e)
                 goto fail;
             break;
 
         case 3: /* Uncompressed size. */
-            errno = 0;
+            errno                  = 0;
             ent->uncompressed_size = (uint32_t)strtoul(s, &end, 10);
             if(errno || end != e)
                 goto fail;
@@ -159,9 +159,15 @@ static int croc_wad_parse_item(const char *s, const char *e, void *user)
                 goto fail;
 
             switch(*s) {
-                case 'b': ent->rle_type = CROC_WAD_RLE_BYTE; break;
-                case 'w': ent->rle_type = CROC_WAD_RLE_WORD; break;
-                case 'u': ent->rle_type = CROC_WAD_RLE_NONE; break;
+                case 'b':
+                    ent->rle_type = CROC_WAD_RLE_BYTE;
+                    break;
+                case 'w':
+                    ent->rle_type = CROC_WAD_RLE_WORD;
+                    break;
+                case 'u':
+                    ent->rle_type = CROC_WAD_RLE_NONE;
+                    break;
                 default:
                     goto fail;
             }
@@ -180,7 +186,7 @@ fail:
 
 static int croc_wad_parse_line(const char *s, const char *e, void *user)
 {
-    int r;
+    int            r;
     IdxParseState *idx = user;
 
     /* Handle trailing CRs */
@@ -200,12 +206,12 @@ static int croc_wad_parse_line(const char *s, const char *e, void *user)
 
 int croc_wad_read_index(FILE *f, CrocWadEntry **_entries, size_t *num)
 {
-    void *data = NULL;
-    size_t size = 0, num_ = 0;
-    const char *start;
+    void         *data = NULL;
+    size_t        size = 0, num_ = 0;
+    const char   *start;
     CrocWadEntry *entries = NULL;
     IdxParseState idx;
-    int r;
+    int           r;
 
     /* We need to do two passes, so just load the whole thing. */
     if((r = vsc_freadall(&data, &size, f)) < 0)
@@ -231,7 +237,7 @@ int croc_wad_read_index(FILE *f, CrocWadEntry **_entries, size_t *num)
 
     vsc_free(data);
     *_entries = entries;
-    *num = idx.entry_index;
+    *num      = idx.entry_index;
     return 0;
 
 fail:
@@ -259,7 +265,7 @@ void croc_wad_free_index(CrocWadEntry *entries, size_t num)
 
 cJSON *croc_wad_index_write_json(const CrocWadEntry *entries, size_t count)
 {
-    cJSON *jarr, *jent;
+    cJSON      *jarr, *jent;
     const char *rle;
 
     if((jarr = cJSON_CreateArray()) == NULL)
@@ -287,10 +293,17 @@ cJSON *croc_wad_index_write_json(const CrocWadEntry *entries, size_t count)
             goto fail;
 
         switch(e->rle_type) {
-            case CROC_WAD_RLE_BYTE: rle = "byte"; break;
-            case CROC_WAD_RLE_WORD: rle = "word"; break;
-            case CROC_WAD_RLE_NONE: rle = "none"; break;
-            default: assert(0);
+            case CROC_WAD_RLE_BYTE:
+                rle = "byte";
+                break;
+            case CROC_WAD_RLE_WORD:
+                rle = "word";
+                break;
+            case CROC_WAD_RLE_NONE:
+                rle = "none";
+                break;
+            default:
+                assert(0);
         }
         if(cJSON_AddStringToObject(jent, "rle_type", rle) == NULL)
             goto fail;
@@ -303,11 +316,10 @@ fail:
     return NULL;
 }
 
-
 int croc_wad_load_entry(FILE *wad, const CrocWadEntry *entry, void **buf)
 {
-    void *cbuf = NULL, *ubuf = NULL;
-    int r;
+    void  *cbuf = NULL, *ubuf = NULL;
+    int    r;
     size_t bufsize;
 
     if(wad == NULL || entry == NULL || buf == NULL)
@@ -341,7 +353,7 @@ int croc_wad_load_entry(FILE *wad, const CrocWadEntry *entry, void **buf)
         vsc_free(ubuf);
         ubuf = cbuf;
         cbuf = NULL;
-        r = 0;
+        r    = 0;
     } else if(entry->rle_type == CROC_WAD_RLE_BYTE) {
         r = croc_wad_decompressb(ubuf, cbuf, entry->compressed_size, bufsize);
     } else if(entry->rle_type == CROC_WAD_RLE_WORD) {
@@ -371,7 +383,7 @@ fail:
 
 /* FIXME: This should be in vsclib */
 #if defined(_MSC_VER)
-#   define strcasecmp stricmp
+#define strcasecmp stricmp
 #endif
 
 static int index_sort(const void *a, const void *b)
@@ -435,7 +447,7 @@ fail:
 int croc_wadfs_load(CrocWadFs *fs, const char *name, void **data, const CrocWadEntry **const _entry)
 {
     CrocWadEntry *entry;
-    int r;
+    int           r;
 
     if(name == NULL || data == NULL)
         return VSC_ERROR(EINVAL);

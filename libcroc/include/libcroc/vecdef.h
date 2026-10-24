@@ -23,8 +23,7 @@
 
 #define CROC_VECTOR_SIZE 8
 
-typedef struct CrocVector
-{
+typedef struct CrocVector {
     croc_x0412_t x;
     croc_x0412_t y;
     croc_x0412_t z;

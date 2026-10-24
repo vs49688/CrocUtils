@@ -22,13 +22,12 @@
 CrocColour *croc_colour_read(void *p, CrocColour *c)
 {
     uint8_t *d = p;
-    c->r   = vsc_read_uint8(d + 0);
-    c->g   = vsc_read_uint8(d + 1);
-    c->b   = vsc_read_uint8(d + 2);
-    c->pad = vsc_read_uint8(d + 3);
+    c->r       = vsc_read_uint8(d + 0);
+    c->g       = vsc_read_uint8(d + 1);
+    c->b       = vsc_read_uint8(d + 2);
+    c->pad     = vsc_read_uint8(d + 3);
     return c;
 }
-
 
 void croc_colour_write(void *p, const CrocColour *c)
 {
@@ -38,7 +37,6 @@ void croc_colour_write(void *p, const CrocColour *c)
     vsc_write_uint8(d + 2, c->b);
     vsc_write_uint8(d + 3, c->pad);
 }
-
 
 CrocColour *croc_colour_fread(FILE *f, CrocColour *c)
 {
@@ -70,8 +68,8 @@ CrocColour croc_colour_unpack_rgb565(uint16_t pixel)
 
     /* Going for readability, the compiler should be able to combine the shifts. */
     c.r   = (uint8_t)((pixel & 0xf800u) >> 11u) << 3u;
-    c.g   = (uint8_t)((pixel & 0x07e0u) >>  5u) << 2u;
-    c.b   = (uint8_t)((pixel & 0x001fu) >>  0u) << 3u;
+    c.g   = (uint8_t)((pixel & 0x07e0u) >> 5u) << 2u;
+    c.b   = (uint8_t)((pixel & 0x001fu) >> 0u) << 3u;
     c.pad = 0xFFu;
 
     return c;
@@ -81,8 +79,8 @@ CrocColour croc_colour_unpack_xrgb1555(uint16_t pixel)
 {
     CrocColour c;
     c.r   = (uint8_t)((pixel & 0x7c00u) >> 10u) << 3u;
-    c.g   = (uint8_t)((pixel & 0x03e0u) >>  5u) << 3u;
-    c.b   = (uint8_t)((pixel & 0x001fu) >>  0u) << 3u;
+    c.g   = (uint8_t)((pixel & 0x03e0u) >> 5u) << 3u;
+    c.b   = (uint8_t)((pixel & 0x001fu) >> 0u) << 3u;
     c.pad = 0xFFu;
     return c;
 }
@@ -90,9 +88,9 @@ CrocColour croc_colour_unpack_xrgb1555(uint16_t pixel)
 CrocColour croc_colour_unpack_rgb888(const uint8_t *pixel)
 {
     CrocColour c;
-    c.r = *(pixel + 0);
-    c.g = *(pixel + 1);
-    c.b = *(pixel + 2);
+    c.r   = *(pixel + 0);
+    c.g   = *(pixel + 1);
+    c.b   = *(pixel + 2);
     c.pad = 0xFFu;
     return c;
 }
@@ -101,17 +99,15 @@ CrocColour croc_colour_unpack_xrgb8888(uint32_t pixel)
 {
     CrocColour c;
     c.r   = (uint8_t)((pixel & 0x00FF0000) >> 16u);
-    c.g   = (uint8_t)((pixel & 0x0000FF00) >>  8u);
-    c.b   = (uint8_t)((pixel & 0x000000FF) >>  0u);
+    c.g   = (uint8_t)((pixel & 0x0000FF00) >> 8u);
+    c.b   = (uint8_t)((pixel & 0x000000FF) >> 0u);
     c.pad = 0xFFu;
     return c;
 }
 
 uint16_t croc_colour_pack_rgb565(CrocColour c)
 {
-    return ((c.r >> 3u) << 11u) |
-           ((c.g >> 2u) <<  5u) |
-           ((c.b >> 3u) <<  0u);
+    return ((c.r >> 3u) << 11u) | ((c.g >> 2u) << 5u) | ((c.b >> 3u) << 0u);
 }
 
 uint32_t croc_colour_pack_rgba8888(CrocColour c)

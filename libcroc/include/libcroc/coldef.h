@@ -22,8 +22,7 @@
 
 #define CROC_COLOUR_SIZE 4
 
-typedef struct CrocColour
-{
+typedef struct CrocColour {
     uint8_t r;
     uint8_t g;
     uint8_t b;

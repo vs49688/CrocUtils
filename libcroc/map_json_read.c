@@ -21,7 +21,7 @@
 #include <libcroc/fixed.h>
 #include <libcroc/map.h>
 
-static cJSON *get_type(const cJSON *j, const char *name, cJSON_bool(*proc)(const cJSON *))
+static cJSON *get_type(const cJSON *j, const char *name, cJSON_bool (*proc)(const cJSON *))
 {
     cJSON *tmp;
 
@@ -166,7 +166,6 @@ static int read_effect(const cJSON *j, const char *name, CrocMapEffect *effect)
     return 0;
 }
 
-
 static int read_format(const cJSON *j, const char *name, CrocMapFormat *format)
 {
     cJSON *tmp;
@@ -275,7 +274,8 @@ static int read_x0412_vec3(const cJSON *object, const char *name, croc_x0412_t *
 
     *x = croc_float_to_x0412(v[0]);
     *y = croc_float_to_x0412(v[1]);
-    *z = croc_float_to_x0412(v[2]);;
+    *z = croc_float_to_x0412(v[2]);
+
     return 0;
 }
 
@@ -287,7 +287,8 @@ static int read_x1616_vec3(const cJSON *object, const char *name, croc_x1616_t *
 
     *x = croc_float_to_x1616(v[0]);
     *y = croc_float_to_x1616(v[1]);
-    *z = croc_float_to_x1616(v[2]);;
+    *z = croc_float_to_x1616(v[2]);
+
     return 0;
 }
 
@@ -317,8 +318,8 @@ static int read_params_array(const cJSON *object, const char *name, uint32_t *v)
 
 static CrocMapTrack *read_tracks(const cJSON *j, const char *name, uint16_t *count)
 {
-    cJSON *tmp, *val;
-    size_t size, i;
+    cJSON        *tmp, *val;
+    size_t        size, i;
     CrocMapTrack *tracks;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
@@ -360,8 +361,8 @@ fail:
 
 static CrocMapWaypoint *read_waypoints(const cJSON *j, const char *name, uint16_t *count)
 {
-    cJSON *tmp, *val;
-    size_t size, i;
+    cJSON           *tmp, *val;
+    size_t           size, i;
     CrocMapWaypoint *waypoints;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
@@ -396,8 +397,8 @@ fail:
 
 static CrocMapStrat *read_strats(const cJSON *j, const char *name, uint16_t *count)
 {
-    cJSON *tmp, *val;
-    size_t size, i;
+    cJSON        *tmp, *val;
+    size_t        size, i;
     CrocMapStrat *strats;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
@@ -443,7 +444,6 @@ fail:
     for(i = 0; i < size; ++i) {
         if(strats[i].waypoint != NULL)
             vsc_free(strats[i].waypoint);
-
     }
     vsc_free(strats);
     return NULL;
@@ -479,8 +479,8 @@ static int read_door_flags(const cJSON *j, const char *name, CrocMapDoorFlags *f
 
 static CrocMapDoor *read_doors(const cJSON *j, const char *name, uint16_t *count)
 {
-    cJSON *tmp, *val;
-    size_t size, i;
+    cJSON       *tmp, *val;
+    size_t       size, i;
     CrocMapDoor *doors;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
@@ -523,11 +523,10 @@ fail:
     return NULL;
 }
 
-
 static CrocMapPointLight *read_point_lights(const cJSON *j, const char *name, uint16_t *count)
 {
-    cJSON *tmp, *val;
-    size_t size, i;
+    cJSON             *tmp, *val;
+    size_t             size, i;
     CrocMapPointLight *lights;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
@@ -572,7 +571,7 @@ fail:
 static int read_direct_lights(const cJSON *j, const char *name, CrocMapDirectLight *lights, int count)
 {
     cJSON *tmp, *val;
-    int i;
+    int    i;
 
     if((tmp = get_type(j, name, cJSON_IsArray)) == NULL)
         return -1;

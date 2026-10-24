@@ -23,6 +23,7 @@
 #include <libcroc/map.h>
 #include <libcroc/util.h>
 
+// clang-format off
 const char * const CrocMapFmtStrings[] = {
     [CROC_MAP_FMT_NORMAL]            = "normal",
     [CROC_MAP_FMT_V12]               = "v12",
@@ -59,7 +60,7 @@ const char * const CrocMapStyleStrings[] = {
     [CROC_MAP_STYLE_ICECAVE]  = "icecave",
 };
 
-const char * const CrocMapEffectStrings[] = {
+const char *const CrocMapEffectStrings[] = {
     [CROC_MAP_EFFECT_NONE]                = "none",
     [CROC_MAP_EFFECT_SNOW]                = "snow",
     [CROC_MAP_EFFECT_FOG]                 = "fog",
@@ -155,6 +156,7 @@ static const CrocMap default_map = {
         .b = 64,
     }
 };
+// clang-format on
 
 void croc_map_init(CrocMap *map)
 {

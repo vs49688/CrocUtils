@@ -22,10 +22,10 @@
 CrocVector *croc_vector_read(void *p, CrocVector *v)
 {
     uint8_t *d = p;
-    v->x.v   = vsc_read_le16(d + 0);
-    v->y.v   = vsc_read_le16(d + 2);
-    v->z.v   = vsc_read_le16(d + 4);
-    v->pad.v = vsc_read_le16(d + 6);
+    v->x.v     = vsc_read_le16(d + 0);
+    v->y.v     = vsc_read_le16(d + 2);
+    v->z.v     = vsc_read_le16(d + 4);
+    v->pad.v   = vsc_read_le16(d + 6);
     return v;
 }
 

@@ -20,9 +20,9 @@
 
 #include <stdint.h>
 
-#define CROC_STRUN_ENTRY_SIZE       36
-#define CROC_STRUN_NAME_SIZE        24
-#define CROC_STRUN_FILENAME_SIZE     8
+#define CROC_STRUN_ENTRY_SIZE    36
+#define CROC_STRUN_NAME_SIZE     24
+#define CROC_STRUN_FILENAME_SIZE 8
 
 /*
  * An entry of "STRUN.BIN".

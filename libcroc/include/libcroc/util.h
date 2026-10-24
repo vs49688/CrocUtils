@@ -34,7 +34,6 @@ const char *croc_util_get_filename(const char *path);
  */
 int croc_extract_level_info(const char *path, uint16_t *level, uint16_t *sublevel);
 
-
 #ifdef __cplusplus
 }
 #endif

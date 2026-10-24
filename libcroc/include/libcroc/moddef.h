@@ -35,18 +35,18 @@ typedef enum CrocModelType {
     /*
      * Normal PC models. These have face material names.
      */
-    CROC_MODEL_TYPE_NORMAL     =  0,
+    CROC_MODEL_TYPE_NORMAL = 0,
     /*
      * Model is a PlayStation 1 variant. These are identical
      * except without face materials. The material_id field will
      * be meaningful for these models.
      */
-    CROC_MODEL_TYPE_PSX        =  1,
+    CROC_MODEL_TYPE_PSX = 1,
     /*
      * The tk%02u_trk.mod files. These are in PSX format even
      * in the PC version.
      */
-    CROC_MODEL_TYPE_CAMERA     =  CROC_MODEL_TYPE_PSX,
+    CROC_MODEL_TYPE_CAMERA = CROC_MODEL_TYPE_PSX,
 } CrocModelType;
 
 typedef enum CrocModelFlags {
@@ -61,9 +61,9 @@ typedef enum CrocModelFaceFlags {
      */
     CROC_MODEL_FACE_TEXTURED = (1 << 0),
     /* Face is a quad and needs to be triangulated. */
-    CROC_MODEL_FACE_QUAD     = (1 << 3),
+    CROC_MODEL_FACE_QUAD = (1 << 3),
     /* Face UVs need to be flipped. */
-    CROC_MODEL_FACE_UV_FLIP  = (1 << 4)
+    CROC_MODEL_FACE_UV_FLIP = (1 << 4)
 } CrocModelFaceFlags;
 
 typedef enum CrocModelUV {
@@ -73,25 +73,24 @@ typedef enum CrocModelUV {
     CROC_MODEL_UV_U1_V1 = 3,
 } CrocModelUV;
 
-typedef struct CrocModelFace
-{
+typedef struct CrocModelFace {
     /* Material name. Doesn't appear in camera collision models. */
-    char        material[CROC_MODEL_FACE_NAME_LENGTH];
+    char material[CROC_MODEL_FACE_NAME_LENGTH];
     /* Face normal, that's nice of them. */
-    CrocVector  normal;
+    CrocVector normal;
     /*
      * Face vertex indices. If CROC_MODEL_FACE_QUAD is set, then
      * all four elements are used. If not, then only three.
      */
-    uint16_t    indices[4];
+    uint16_t indices[4];
 
     /*
      * Not sure about this. This is unique for each
      * material, so it seems to be an ID.
      */
-    uint16_t    material_id;
-    uint8_t     r, g, b;
-    uint8_t     flags;
+    uint16_t material_id;
+    uint8_t  r, g, b;
+    uint8_t  flags;
 
     /* Triangulated indices and UVs in CCW winding-order. For convenience. */
     uint16_t    _idx_tri[6];
@@ -101,10 +100,9 @@ typedef struct CrocModelFace
     CrocModelUV _uvs[4];
 } CrocModelFace;
 
-typedef struct CrocModel
-{
+typedef struct CrocModel {
     /* I *think* this is the collision radius. */
-    croc_x2012_t    radius;
+    croc_x2012_t radius;
     /*
      * Bounding Box:
      * Indices:
@@ -117,12 +115,12 @@ typedef struct CrocModel
      *
      * 0 = centre.
      */
-    CrocVector      bounding_box[CROC_MODEL_BBOX_DIMS];
-    uint32_t        num_vertices;
-    CrocVector      *vertices;
-    CrocVector      *normals;
-    uint32_t        num_faces;
-    CrocModelFace   *faces;
+    CrocVector     bounding_box[CROC_MODEL_BBOX_DIMS];
+    uint32_t       num_vertices;
+    CrocVector    *vertices;
+    CrocVector    *normals;
+    uint32_t       num_faces;
+    CrocModelFace *faces;
 } CrocModel;
 
 #endif /* _LIBCROC_MODDEF_H */

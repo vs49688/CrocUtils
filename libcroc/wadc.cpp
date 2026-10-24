@@ -28,13 +28,13 @@
 template <typename T>
 T read_le(const void *p) noexcept;
 
-template<>
+template <>
 int8_t read_le<int8_t>(const void *p) noexcept
 {
     return vsc_read_int8(p);
 }
 
-template<>
+template <>
 int16_t read_le<int16_t>(const void *p) noexcept
 {
     return vsc_read_le16(p);
@@ -43,7 +43,7 @@ int16_t read_le<int16_t>(const void *p) noexcept
 template <typename T, size_t base_len>
 static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size, size_t uncompressed_size) noexcept
 {
-    const int8_t *in_end  = in  + compressed_size;
+    const int8_t *in_end  = in + compressed_size;
     const T      *out_end = out + (uncompressed_size / sizeof(T));
 
     if(uncompressed_size % sizeof(T)) {
@@ -59,7 +59,7 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
          */
         int8_t c = *in++;
         if(c < 0) {
-            //fprintf(stderr, "C <  0: run of %d bytes\n", -c);
+            // fprintf(stderr, "C <  0: run of %d bytes\n", -c);
             if(out + -c > out_end) {
                 errno = ERANGE;
                 return -1;
@@ -68,9 +68,9 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
             memcpy(out, in, -c * sizeof(T));
 
             out += -c;
-            in  += -c * sizeof(T);
+            in += -c * sizeof(T);
         } else {
-            //fprintf(stderr, "C >= 0: %d + %zu of %d\n", c, c + base_len, *in);
+            // fprintf(stderr, "C >= 0: %d + %zu of %d\n", c, c + base_len, *in);
             if(out + c + base_len > out_end) {
                 errno = ERANGE;
                 return -1;
@@ -78,11 +78,11 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
 
             for(int i = 0; i < c + base_len; ++i) {
                 /* NB: endianness is a thing -.= */
-                //out[i] = *reinterpret_cast<const T*>(in);
+                // out[i] = *reinterpret_cast<const T*>(in);
                 out[i] = read_le<T>(in);
             }
 
-            in  += sizeof(T);
+            in += sizeof(T);
             out += c + base_len;
         }
     }
@@ -92,20 +92,12 @@ static int croc_wad_decompress(T *out, const int8_t *in, size_t compressed_size,
 
 extern "C" int croc_wad_decompressb(void *outbuf, const void *inbuf, size_t compressed_size, size_t uncompressed_size)
 {
-    return croc_wad_decompress<int8_t, 3>(
-        reinterpret_cast<int8_t*>(outbuf),
-        reinterpret_cast<const int8_t*>(inbuf),
-        compressed_size,
-        uncompressed_size
-    );
+    return croc_wad_decompress<int8_t, 3>(reinterpret_cast<int8_t *>(outbuf), reinterpret_cast<const int8_t *>(inbuf),
+                                          compressed_size, uncompressed_size);
 }
 
 extern "C" int croc_wad_decompressw(void *outbuf, const void *inbuf, size_t compressed_size, size_t uncompressed_size)
 {
-    return croc_wad_decompress<int16_t, 2>(
-        reinterpret_cast<int16_t*>(outbuf),
-        reinterpret_cast<const int8_t*>(inbuf),
-        compressed_size,
-        uncompressed_size
-    );
+    return croc_wad_decompress<int16_t, 2>(reinterpret_cast<int16_t *>(outbuf), reinterpret_cast<const int8_t *>(inbuf),
+                                           compressed_size, uncompressed_size);
 }

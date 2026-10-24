@@ -23,21 +23,21 @@
 #include "coldef.h"
 
 /* Number of directional light structures in the file. */
-#define CROC_MAP_MAX_DIRECT_LIGHTS    3
-#define CROC_MAP_MAX_PARAMS           8
-#define CROC_MAP_STRING_LEN         255
-#define CROC_MAP_MAX_LEVEL          999
-#define CROC_MAP_MAX_SUBLEVEL        99
+#define CROC_MAP_MAX_DIRECT_LIGHTS 3
+#define CROC_MAP_MAX_PARAMS        8
+#define CROC_MAP_STRING_LEN        255
+#define CROC_MAP_MAX_LEVEL         999
+#define CROC_MAP_MAX_SUBLEVEL      99
 
 /* On-disk sizes of some of the structures. */
-#define CROC_MAP_INFO_SIZE          38
-#define CROC_MAP_TRACK_SIZE         14
-#define CROC_MAP_TRACK_SIZE_PREV21  10
-#define CROC_MAP_WAYPOINT_SIZE      16
-#define CROC_MAP_POINT_LIGHT_SIZE   24
-#define CROC_MAP_DIRECT_LIGHT_SIZE  12
-#define CROC_MAP_BASE_STRAT_SIZE    50
-#define CROC_MAP_DOOR_SIZE          14
+#define CROC_MAP_INFO_SIZE         38
+#define CROC_MAP_TRACK_SIZE        14
+#define CROC_MAP_TRACK_SIZE_PREV21 10
+#define CROC_MAP_WAYPOINT_SIZE     16
+#define CROC_MAP_POINT_LIGHT_SIZE  24
+#define CROC_MAP_DIRECT_LIGHT_SIZE 12
+#define CROC_MAP_BASE_STRAT_SIZE   50
+#define CROC_MAP_DOOR_SIZE         14
 
 typedef enum CrocMapFormat {
     /*
@@ -47,7 +47,7 @@ typedef enum CrocMapFormat {
      * - There is no difference between version 12 and 20.
      * - Version 21 has two reserved fields in the track definition.
      */
-    CROC_MAP_FMT_NORMAL             = 0,
+    CROC_MAP_FMT_NORMAL = 0,
     /*
      * v12 map format. Same as CROC_MAP_FMT_NORMAL except:
      * - The only valid version is 12.
@@ -55,7 +55,7 @@ typedef enum CrocMapFormat {
      *
      * These are almost impossible to tell apart from CROC_MAP_FMT_NORMAL.
      */
-    CROC_MAP_FMT_V12                = 1,
+    CROC_MAP_FMT_V12 = 1,
     /*
      * Old v12 map format, found in the 0.12 beta version of the game.
      * - No leading size field, may or may not have trailing checksum.
@@ -63,10 +63,10 @@ typedef enum CrocMapFormat {
      * - padding changed to a uint8
      * - Uses the v12 strat format
      */
-    CROC_MAP_FMT_V12_OLD            = 2,
+    CROC_MAP_FMT_V12_OLD = 2,
     /* Same as CROC_MAP_FMT_V12_OLD, except without the ambient colour. */
-    CROC_MAP_FMT_V12_OLD_NOAMBIENT  = 3,
-    CROC_MAP_FMT_INVALID            = 4,
+    CROC_MAP_FMT_V12_OLD_NOAMBIENT = 3,
+    CROC_MAP_FMT_INVALID           = 4,
 } CrocMapFormat;
 
 /*
@@ -81,16 +81,16 @@ typedef enum CrocMapFormat {
  * - I have no idea what style 16 is.
  */
 typedef enum CrocMapStyle {
-    CROC_MAP_STYLE_ICE      =  0,
-    CROC_MAP_STYLE_WATER    =  1,
-    CROC_MAP_STYLE_CASTLE   =  2,
-    CROC_MAP_STYLE_DESERT   =  3,
-    CROC_MAP_STYLE_CAVE     =  4,
-    CROC_MAP_STYLE_WOOD     =  5,
-    CROC_MAP_STYLE_DUNGEON  =  6,
-    CROC_MAP_STYLE_BOSS1    =  7,
-    CROC_MAP_STYLE_BOSS2    =  8,
-    CROC_MAP_STYLE_BOSS3    =  9,
+    CROC_MAP_STYLE_ICE      = 0,
+    CROC_MAP_STYLE_WATER    = 1,
+    CROC_MAP_STYLE_CASTLE   = 2,
+    CROC_MAP_STYLE_DESERT   = 3,
+    CROC_MAP_STYLE_CAVE     = 4,
+    CROC_MAP_STYLE_WOOD     = 5,
+    CROC_MAP_STYLE_DUNGEON  = 6,
+    CROC_MAP_STYLE_BOSS1    = 7,
+    CROC_MAP_STYLE_BOSS2    = 8,
+    CROC_MAP_STYLE_BOSS3    = 9,
     CROC_MAP_STYLE_BOSS4    = 10,
     CROC_MAP_STYLE_BOSS5    = 11,
     CROC_MAP_STYLE_BOSS6    = 12,
@@ -110,10 +110,10 @@ typedef enum CrocMapStyle {
 } CrocMapStyle;
 
 typedef enum CrocMapEffect {
-    CROC_MAP_EFFECT_NONE                = 0,
-    CROC_MAP_EFFECT_SNOW                = 1,
+    CROC_MAP_EFFECT_NONE = 0,
+    CROC_MAP_EFFECT_SNOW = 1,
     /* 2 */
-    CROC_MAP_EFFECT_FOG                 = 3,
+    CROC_MAP_EFFECT_FOG = 3,
     /* 4 */
     /* 5 */
     /* 6 */
@@ -124,8 +124,8 @@ typedef enum CrocMapEffect {
     CROC_MAP_EFFECT_DARK                = 11,
     CROC_MAP_EFFECT_SNOW_SMALL          = 12,
     /* 13 */
-    CROC_MAP_EFFECT_SNOW_ISLAND         = 14,
-    CROC_MAP_EFFECT_TORCH_GIANT         = 15,
+    CROC_MAP_EFFECT_SNOW_ISLAND = 14,
+    CROC_MAP_EFFECT_TORCH_GIANT = 15,
     CROC_MAP_EFFECT_MAX
 } CrocMapEffect;
 
@@ -139,18 +139,17 @@ typedef enum CrocMapEffect {
  *   the PC release. It's not used in any of the maps either, so I'm leaving
  *   it out.
  */
-typedef enum CrocMapAmbience
-{
-    CROC_MAP_AMBI_NONE =  0, /* None        */
-    CROC_MAP_AMBI_BIRD =  1, /* Bird        */
-    CROC_MAP_AMBI_DRIP =  2, /* Drip        */
-    CROC_MAP_AMBI_NGHT =  3, /* Night       */
-    CROC_MAP_AMBI_WATR =  4, /* Water       */
-    CROC_MAP_AMBI_CRWD =  5, /* Crowd       */
-    CROC_MAP_AMBI_LAVA =  6, /* Lava        */
-    CROC_MAP_AMBI_TUNL =  7, /* Tunnel      */
-    CROC_MAP_AMBI_ICE1 =  8, /* Ice 1       */
-    CROC_MAP_AMBI_TOMB =  9, /* Tomb        */
+typedef enum CrocMapAmbience {
+    CROC_MAP_AMBI_NONE = 0,  /* None        */
+    CROC_MAP_AMBI_BIRD = 1,  /* Bird        */
+    CROC_MAP_AMBI_DRIP = 2,  /* Drip        */
+    CROC_MAP_AMBI_NGHT = 3,  /* Night       */
+    CROC_MAP_AMBI_WATR = 4,  /* Water       */
+    CROC_MAP_AMBI_CRWD = 5,  /* Crowd       */
+    CROC_MAP_AMBI_LAVA = 6,  /* Lava        */
+    CROC_MAP_AMBI_TUNL = 7,  /* Tunnel      */
+    CROC_MAP_AMBI_ICE1 = 8,  /* Ice 1       */
+    CROC_MAP_AMBI_TOMB = 9,  /* Tomb        */
     CROC_MAP_AMBI_DES1 = 10, /* Desert 1    */
     CROC_MAP_AMBI_DCAV = 11, /* Desert Cave */
     CROC_MAP_AMBI_SLDE = 12, /* Ice Slide   */
@@ -167,69 +166,64 @@ typedef enum CrocMapAmbience
     CROC_MAP_AMBI_MAX
 } CrocMapAmbience;
 
-typedef enum CrocMapDoorFlags
-{
+typedef enum CrocMapDoorFlags {
     /* A normal door, through to the next level. */
-    CROC_MAP_DOOR_NORMAL    = (1 << 0),
+    CROC_MAP_DOOR_NORMAL = (1 << 0),
     /* A floor-door, where Croc comes up from. */
-    CROC_MAP_DOOR_FLOOR	    = (1 << 1),
+    CROC_MAP_DOOR_FLOOR = (1 << 1),
     /* A ceiling door, when Croc falls from a magical place. */
-    CROC_MAP_DOOR_CEILING   = (1 << 2),
+    CROC_MAP_DOOR_CEILING = (1 << 2),
     /*
      * The starting "door", where Croc spawns.
      * Skipped when searching for the next door.
      */
-    CROC_MAP_DOOR_START     = (1 << 3),
+    CROC_MAP_DOOR_START = (1 << 3),
     /*
      * A "final" door, returns Croc to the island.
      * Only used in some hidden places in maps, presumably
      * for debug purposes.
      */
-    CROC_MAP_DOOR_FINAL     = (1 << 4),
-    CROC_MAP_DOOR_COUNT     = 5
+    CROC_MAP_DOOR_FINAL = (1 << 4),
+    CROC_MAP_DOOR_COUNT = 5
 } CrocMapDoorFlags;
 
 /*
  * Not sure why these are called tracks. "Tiles"
  * would have been better. From "TR%02d_TRK.MOD"
  */
-typedef struct CrocMapTrack
-{
+typedef struct CrocMapTrack {
     uint16_t     x;
     uint16_t     y;
     uint16_t     z;
     croc_x0412_t yr;
     /* Submesh index. */
-    uint16_t     index;
+    uint16_t index;
     /* These seem to do nothing. */
-    uint16_t     reserved0;
-    uint16_t     reserved1;
+    uint16_t reserved0;
+    uint16_t reserved1;
 } CrocMapTrack;
 
-typedef struct CrocMapWaypoint
-{
+typedef struct CrocMapWaypoint {
     croc_x1616_t x;
     croc_x1616_t y;
     croc_x1616_t z;
     uint32_t     var;
 } CrocMapWaypoint;
 
-typedef struct CrocMapStrat
-{
-    uint32_t        params[CROC_MAP_MAX_PARAMS];
-    croc_x1616_t    x;
-    croc_x1616_t    y;
-    croc_x1616_t    z;
-    croc_x0412_t    xr;
-    croc_x0412_t    yr;
-    croc_x0412_t    zr;
-    char            name[CROC_MAP_STRING_LEN + 1];
-    uint16_t        num_waypoints;
+typedef struct CrocMapStrat {
+    uint32_t         params[CROC_MAP_MAX_PARAMS];
+    croc_x1616_t     x;
+    croc_x1616_t     y;
+    croc_x1616_t     z;
+    croc_x0412_t     xr;
+    croc_x0412_t     yr;
+    croc_x0412_t     zr;
+    char             name[CROC_MAP_STRING_LEN + 1];
+    uint16_t         num_waypoints;
     CrocMapWaypoint *waypoint;
 } CrocMapStrat;
 
-typedef struct CrocMapDoor
-{
+typedef struct CrocMapDoor {
     uint16_t         x;
     uint16_t         y;
     uint16_t         z;
@@ -240,11 +234,10 @@ typedef struct CrocMapDoor
      * Door ID, links doors together across maps.
      * - See the top/bottom doors in MP014_00 and MP014_00
      */
-    uint16_t         id;
+    uint16_t id;
 } CrocMapDoor;
 
-typedef struct CrocMapPointLight
-{
+typedef struct CrocMapPointLight {
     croc_x1616_t x;
     croc_x1616_t y;
     croc_x1616_t z;
@@ -253,62 +246,61 @@ typedef struct CrocMapPointLight
     croc_x1616_t fade_to;
 } CrocMapPointLight;
 
-typedef struct CrocMapDirectLight
-{
+typedef struct CrocMapDirectLight {
     CrocVector vector;
     CrocColour colour;
 } CrocMapDirectLight;
 
 typedef struct CrocMap {
     /* Format of the map. One of the CROC_MAPFMT* constants. */
-    CrocMapFormat       _format;
+    CrocMapFormat _format;
     /* Version number. Known are 12, 20, 21. */
-    uint16_t            _version;
-    uint16_t            _level;
-    uint16_t            _sublevel;
-    uint32_t            _checksum;
+    uint16_t _version;
+    uint16_t _level;
+    uint16_t _sublevel;
+    uint32_t _checksum;
 
-    char                path[CROC_MAP_STRING_LEN + 1];
-    char                name[CROC_MAP_STRING_LEN + 1];
+    char path[CROC_MAP_STRING_LEN + 1];
+    char name[CROC_MAP_STRING_LEN + 1];
 
-    uint16_t            width;
-    uint16_t            height;
-    uint16_t            depth;
-    CrocMapStyle        style;
+    uint16_t     width;
+    uint16_t     height;
+    uint16_t     depth;
+    CrocMapStyle style;
     /*
      * I _think_ these are flags of some sort.
      * Further investigation is required.
      */
-    uint32_t            flags;
+    uint32_t flags;
     /* CD track. In the PC version, an index into the remap table. */
-    uint32_t            cd_track;
+    uint32_t cd_track;
     /* Skydome number. */
-    uint32_t            background;
-    CrocMapEffect       effect;
+    uint32_t      background;
+    CrocMapEffect effect;
     /* Croc's wait animation, one of the CROCWA%d.ANI files. */
-    uint32_t            wait;
-    CrocMapAmbience     ambience;
+    uint32_t        wait;
+    CrocMapAmbience ambience;
 
-    uint16_t            num_tracks;
-    croc_x0412_t        start_rotation;
+    uint16_t     num_tracks;
+    croc_x0412_t start_rotation;
 
-    CrocMapTrack		*track;
+    CrocMapTrack *track;
 
-    uint16_t           num_strats;
-    CrocMapStrat       *strat;
+    uint16_t      num_strats;
+    CrocMapStrat *strat;
 
-    uint16_t           num_doors;
-    CrocMapDoor        *door;
+    uint16_t     num_doors;
+    CrocMapDoor *door;
 
     /* Point lights, only in > simple lighting mode. */
     uint16_t           num_point_lights;
-    CrocMapPointLight  *point_light;
+    CrocMapPointLight *point_light;
 
     /* 3 fixed directional lights. */
     CrocMapDirectLight direct_light[CROC_MAP_MAX_DIRECT_LIGHTS];
 
     /* Global ambient colour. */
-    CrocColour         ambient_colour;
+    CrocColour ambient_colour;
 } CrocMap;
 
 #endif /* _LIBCROC_MAPDEF_H */

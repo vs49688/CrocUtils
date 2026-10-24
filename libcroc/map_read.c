@@ -57,39 +57,38 @@ static int read_mapstring(FILE *f, char *buf, uint8_t *len)
 static CrocMapTrack *read_tracks(FILE *f, uint16_t version, uint16_t num_tracks)
 {
     CrocMapTrack *tracks = NULL;
-    size_t size = version >= 21 ? CROC_MAP_TRACK_SIZE : CROC_MAP_TRACK_SIZE_PREV21;
+    size_t        size   = version >= 21 ? CROC_MAP_TRACK_SIZE : CROC_MAP_TRACK_SIZE_PREV21;
 
     if((tracks = vsc_calloc(num_tracks, sizeof(CrocMapTrack))) == NULL)
         return NULL;
 
     for(int i = 0; i < num_tracks; ++i) {
         CrocMapTrack *t = tracks + i;
-        uint8_t tmp[CROC_MAP_TRACK_SIZE];
+        uint8_t       tmp[CROC_MAP_TRACK_SIZE];
         if(fread(&tmp, size, 1, f) != 1) {
             vsc_free(tracks);
             errno = EIO;
             return NULL;
         }
 
-        t->x               = vsc_read_leu16(tmp +  0);
-        t->y               = vsc_read_leu16(tmp +  2);
-        t->z               = vsc_read_leu16(tmp +  4);
-        t->yr.v            = vsc_read_le16 (tmp +  6);
-        t->index           = vsc_read_leu16(tmp +  8);
+        t->x     = vsc_read_leu16(tmp + 0);
+        t->y     = vsc_read_leu16(tmp + 2);
+        t->z     = vsc_read_leu16(tmp + 4);
+        t->yr.v  = vsc_read_le16(tmp + 6);
+        t->index = vsc_read_leu16(tmp + 8);
 
         if(version >= 21) {
-            t->reserved0   = vsc_read_leu16(tmp + 10);
-            t->reserved1   = vsc_read_leu16(tmp + 12);
+            t->reserved0 = vsc_read_leu16(tmp + 10);
+            t->reserved1 = vsc_read_leu16(tmp + 12);
         } else {
-            t->reserved0   = 0;
-            t->reserved1   = 0;
+            t->reserved0 = 0;
+            t->reserved1 = 0;
         }
     }
 
     errno = 0;
     return tracks;
 }
-
 
 static void croc_mapstrat_free(CrocMapStrat *s, size_t count)
 {
@@ -170,13 +169,12 @@ static int read_strat(FILE *f, CrocMapStrat *s)
 static CrocMapStrat *read_strats(FILE *f, uint16_t format, uint16_t num_strats)
 {
     CrocMapStrat *strats = NULL;
-    int err = 0;
+    int           err    = 0;
 
     if((strats = vsc_calloc(num_strats, sizeof(CrocMapStrat))) == NULL)
         return NULL;
 
-    for(int i = 0; i < num_strats; ++i)
-    {
+    for(int i = 0; i < num_strats; ++i) {
         CrocMapStrat *s = strats + i;
         if(format == CROC_MAP_FMT_NORMAL)
             err = read_strat(f, s);
@@ -206,17 +204,17 @@ static CrocMapStrat *read_strats(FILE *f, uint16_t format, uint16_t num_strats)
 
         for(int w = 0; w < s->num_waypoints; ++w) {
             CrocMapWaypoint *wp = s->waypoint + w;
-            uint8_t buf[CROC_MAP_WAYPOINT_SIZE];
+            uint8_t          buf[CROC_MAP_WAYPOINT_SIZE];
 
             if(fread(buf, sizeof(buf), 1, f) != 1) {
                 err = EIO;
                 goto fail;
             }
 
-            wp->x.v	= vsc_read_le32(buf +  0);
-            wp->y.v	= vsc_read_le32(buf +  4);
-            wp->z.v	= vsc_read_le32(buf +  8);
-            wp->var	= vsc_read_leu32(buf + 12);
+            wp->x.v = vsc_read_le32(buf + 0);
+            wp->y.v = vsc_read_le32(buf + 4);
+            wp->z.v = vsc_read_le32(buf + 8);
+            wp->var = vsc_read_leu32(buf + 12);
         }
     }
 
@@ -232,7 +230,7 @@ fail:
 static CrocMapDoor *read_doors(FILE *f, uint16_t num_doors)
 {
     CrocMapDoor *doors = NULL;
-    uint8_t buf[CROC_MAP_DOOR_SIZE];
+    uint8_t      buf[CROC_MAP_DOOR_SIZE];
 
     if((doors = vsc_calloc(num_doors, sizeof(CrocMapDoor))) == NULL)
         return NULL;
@@ -246,13 +244,13 @@ static CrocMapDoor *read_doors(FILE *f, uint16_t num_doors)
             return NULL;
         }
 
-        d->x		= vsc_read_leu16(buf +  0);
-        d->y		= vsc_read_leu16(buf +  2);
-        d->z		= vsc_read_leu16(buf +  4);
-        d->level	= vsc_read_leu16(buf +  6);
-        d->sublevel	= vsc_read_leu16(buf +  8);
-        d->flags	= vsc_read_leu16(buf + 10);
-        d->id		= vsc_read_leu16(buf + 12);
+        d->x        = vsc_read_leu16(buf + 0);
+        d->y        = vsc_read_leu16(buf + 2);
+        d->z        = vsc_read_leu16(buf + 4);
+        d->level    = vsc_read_leu16(buf + 6);
+        d->sublevel = vsc_read_leu16(buf + 8);
+        d->flags    = vsc_read_leu16(buf + 10);
+        d->id       = vsc_read_leu16(buf + 12);
     }
 
     errno = 0;
@@ -262,7 +260,7 @@ static CrocMapDoor *read_doors(FILE *f, uint16_t num_doors)
 static CrocMapPointLight *read_point(FILE *f, uint16_t num)
 {
     CrocMapPointLight *point = NULL;
-    uint8_t buf[CROC_MAP_POINT_LIGHT_SIZE];
+    uint8_t            buf[CROC_MAP_POINT_LIGHT_SIZE];
 
     if((point = vsc_calloc(num, sizeof(CrocMapPointLight))) == NULL)
         return NULL;
@@ -330,9 +328,9 @@ void croc_map_free(CrocMap *map)
 int croc_map_read(FILE *f, CrocMap *map)
 {
     uint16_t tmp;
-    int err = 0;
-    long stratstart;
-    uint8_t buf[CROC_MAP_INFO_SIZE];
+    int      err = 0;
+    long     stratstart;
+    uint8_t  buf[CROC_MAP_INFO_SIZE];
 
     croc_map_free(map);
 
@@ -340,14 +338,11 @@ int croc_map_read(FILE *f, CrocMap *map)
 
     tmp = vsc_fread_leu16(f);
 
-    if(tmp == 12)
-    {
+    if(tmp == 12) {
         map->_format  = CROC_MAP_FMT_V12_OLD;
         map->_version = 12;
         vsc_fread_uint8(f); /* pad */
-    }
-    else
-    {
+    } else {
         /* Skip the rest of the size. */
         vsc_fread_leu16(f);
 
@@ -379,18 +374,18 @@ int croc_map_read(FILE *f, CrocMap *map)
     }
 
     /* num_waypoints = vsc_read_leu16(buf +  0); */
-    map->width       = vsc_read_leu16(buf +  2);
-    map->height      = vsc_read_leu16(buf +  4);
-    map->depth       = vsc_read_leu16(buf +  6);
-    map->style       = vsc_read_leu16(buf +  8);
-    map->flags       = vsc_read_leu32(buf + 10);
-    map->cd_track    = vsc_read_leu32(buf + 14);
-    map->background  = vsc_read_leu32(buf + 18);
-    map->effect      = vsc_read_leu32(buf + 22);
-    map->wait        = vsc_read_leu32(buf + 26);
-    map->ambience    = vsc_read_leu32(buf + 30);
+    map->width      = vsc_read_leu16(buf + 2);
+    map->height     = vsc_read_leu16(buf + 4);
+    map->depth      = vsc_read_leu16(buf + 6);
+    map->style      = vsc_read_leu16(buf + 8);
+    map->flags      = vsc_read_leu32(buf + 10);
+    map->cd_track   = vsc_read_leu32(buf + 14);
+    map->background = vsc_read_leu32(buf + 18);
+    map->effect     = vsc_read_leu32(buf + 22);
+    map->wait       = vsc_read_leu32(buf + 26);
+    map->ambience   = vsc_read_leu32(buf + 30);
     /* pad           = vsc_read_leu16(buf + 34); */
-    map->num_tracks  = vsc_read_leu16(buf + 36);
+    map->num_tracks = vsc_read_leu16(buf + 36);
 
     if(map->style >= CROC_MAP_STYLE_MAX) {
         errno = EIO;

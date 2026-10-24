@@ -47,7 +47,7 @@ static int croc_dir_write_entry(const CrocDirEntry *d, FILE *f, int big)
 
 static int croc_dir_read_entry(CrocDirEntry *d, FILE *f, int big, int oldstyle)
 {
-    uint8_t buf[CROC_DIRENTRY_SIZE];
+    uint8_t  buf[CROC_DIRENTRY_SIZE];
     uint32_t sr;
 
     if(fread(buf, CROC_DIRENTRY_SIZE, 1, f) != 1)
@@ -56,13 +56,13 @@ static int croc_dir_read_entry(CrocDirEntry *d, FILE *f, int big, int oldstyle)
     memcpy(d->name, buf, CROC_DIRENTRY_NAME_SIZE);
     d->name[CROC_DIRENTRY_NAME_SIZE] = '\0';
     if(big) {
-        sr              = vsc_read_beu32(buf + 12);
-        d->offset       = vsc_read_beu32(buf + 16);
-        d->usage        = vsc_read_beu32(buf + 20);
+        sr        = vsc_read_beu32(buf + 12);
+        d->offset = vsc_read_beu32(buf + 16);
+        d->usage  = vsc_read_beu32(buf + 20);
     } else {
-        sr              = vsc_read_leu32(buf + 12);
-        d->offset       = vsc_read_leu32(buf + 16);
-        d->usage        = vsc_read_leu32(buf + 20);
+        sr        = vsc_read_leu32(buf + 12);
+        d->offset = vsc_read_leu32(buf + 16);
+        d->usage  = vsc_read_leu32(buf + 20);
     }
 
     d->size    = sr & 0x00FFFFFF;
@@ -80,10 +80,10 @@ static int croc_dir_read_entry(CrocDirEntry *d, FILE *f, int big, int oldstyle)
 
 int croc_dir_read(FILE *f, CrocDirEntry **entry, size_t *count, int *old)
 {
-    uint32_t _count, start = 0;
-    int ret = 0, big = 0, oldstyle = 0;
+    uint32_t      _count, start = 0;
+    int           ret = 0, big = 0, oldstyle = 0;
     CrocDirEntry *entries = NULL;
-    CrocDirEntry tmp[2];
+    CrocDirEntry  tmp[2];
 
     if(entry == NULL || f == NULL || count == NULL)
         return VSC_ERROR(EINVAL);
@@ -98,7 +98,7 @@ int croc_dir_read(FILE *f, CrocDirEntry **entry, size_t *count, int *old)
     /* See if we're big endian. */
     if(_count > 0x0000FFFFu) {
         _count = vsc_swap_uint32(_count);
-        big = 1;
+        big    = 1;
     }
 
     /* Read the first two to see if we're an old-style index. */
@@ -148,7 +148,7 @@ done:
 int croc_dir_write(FILE *f, const CrocDirEntry *entries, size_t count, int big)
 {
     size_t r;
-    int ret;
+    int    ret;
 
     if(f == NULL || (entries == NULL && count != 0))
         return VSC_ERROR(EINVAL);

@@ -44,8 +44,8 @@ static int croc_strun_read_entry(CrocStRunEntry *e, FILE *f)
 CrocStRunEntry *croc_strun_read(FILE *f, size_t *count)
 {
     CrocStRunEntry *entries = NULL;
-    uint32_t size;
-    int err;
+    uint32_t        size;
+    int             err;
 
     if(f == NULL) {
         errno = EINVAL;

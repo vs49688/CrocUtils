@@ -25,25 +25,26 @@
 
 const char *croc_util_get_filename(const char *path)
 {
-	const char *start = strrchr(path, '/');
-	if(start == NULL)
-		start = strrchr(path, '\\');
+    const char *start = strrchr(path, '/');
+    if(start == NULL)
+        start = strrchr(path, '\\');
 
-	if(start == NULL)
-		return path;
-	else
-		return start + 1;
+    if(start == NULL)
+        return path;
+    else
+        return start + 1;
 }
 
 int croc_extract_level_info(const char *path, uint16_t *level, uint16_t *sublevel)
 {
     unsigned long _level, _sublevel = 0;
-    const char *start = croc_util_get_filename(path);
-    char *endptr;
+    const char   *start = croc_util_get_filename(path);
+    char         *endptr;
 
     if(strlen(start) != 12)
         return -1;
 
+    // clang-format off
     if((start[ 0] != 'm' && start[ 0] != 'M') ||
        (start[ 1] != 'p' && start[ 1] != 'P') ||
        (start[ 5] != '_')                     ||
@@ -53,13 +54,14 @@ int croc_extract_level_info(const char *path, uint16_t *level, uint16_t *subleve
        (start[11] != 'p' && start[11] != 'P')) {
         return -1;
     }
+    // clang-format on
 
-    errno = 0;
+    errno  = 0;
     _level = strtoul(start + 2, &endptr, 10);
     if(errno != 0 || *endptr != '_')
         return -1;
 
-    errno = 0;
+    errno     = 0;
     _sublevel = strtoul(start + 6, &endptr, 10);
     if(errno != 0 || *endptr != '.')
         return -1;

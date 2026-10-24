@@ -55,11 +55,11 @@ static int write_tracks(FILE *f, const CrocMapTrack *tracks, uint16_t num)
     for(int i = 0; i < num; ++i) {
         const CrocMapTrack *t = tracks + i;
 
-        vsc_write_leu16(buf +  0, t->x);
-        vsc_write_leu16(buf +  2, t->y);
-        vsc_write_leu16(buf +  4, t->z);
-        vsc_write_le16 (buf +  6, t->yr.v);
-        vsc_write_leu16(buf +  8, t->index);
+        vsc_write_leu16(buf + 0, t->x);
+        vsc_write_leu16(buf + 2, t->y);
+        vsc_write_leu16(buf + 4, t->z);
+        vsc_write_le16(buf + 6, t->yr.v);
+        vsc_write_leu16(buf + 8, t->index);
         vsc_write_leu16(buf + 10, t->reserved0);
         vsc_write_leu16(buf + 12, t->reserved1);
 
@@ -106,9 +106,9 @@ static int write_strats(FILE *f, const CrocMapStrat *strats, uint16_t num)
         for(int w = 0; w < s->num_waypoints; ++w) {
             CrocMapWaypoint *wp = s->waypoint + w;
 
-            vsc_write_le32( buf +  0, wp->x.v);
-            vsc_write_le32( buf +  4, wp->y.v);
-            vsc_write_le32( buf +  8, wp->z.v);
+            vsc_write_le32(buf + 0, wp->x.v);
+            vsc_write_le32(buf + 4, wp->y.v);
+            vsc_write_le32(buf + 8, wp->z.v);
             vsc_write_leu32(buf + 12, wp->var);
 
             if(fwrite(buf, CROC_MAP_WAYPOINT_SIZE, 1, f) != 1) {
@@ -129,11 +129,11 @@ static int write_doors(FILE *f, const CrocMapDoor *doors, uint16_t num)
         const CrocMapDoor *d = doors + i;
 
         /* TODO: See if these aren't actually fixed-point. */
-        vsc_write_leu16(buf +  0, d->x);
-        vsc_write_leu16(buf +  2, d->y);
-        vsc_write_leu16(buf +  4, d->z);
-        vsc_write_leu16(buf +  6, d->level);
-        vsc_write_leu16(buf +  8, d->sublevel);
+        vsc_write_leu16(buf + 0, d->x);
+        vsc_write_leu16(buf + 2, d->y);
+        vsc_write_leu16(buf + 4, d->z);
+        vsc_write_leu16(buf + 6, d->level);
+        vsc_write_leu16(buf + 8, d->sublevel);
         vsc_write_leu16(buf + 10, d->flags);
         vsc_write_leu16(buf + 12, d->id);
 
@@ -153,9 +153,9 @@ static int write_point(FILE *f, const CrocMapPointLight *point, uint16_t num)
     for(int i = 0; i < num; ++i) {
         const CrocMapPointLight *l = point + i;
 
-        vsc_write_le32(buf +  0, l->x.v);
-        vsc_write_le32(buf +  4, l->y.v);
-        vsc_write_le32(buf +  8, l->z.v);
+        vsc_write_le32(buf + 0, l->x.v);
+        vsc_write_le32(buf + 4, l->y.v);
+        vsc_write_le32(buf + 8, l->z.v);
 
         croc_colour_write(buf + 12, &l->colour);
 
@@ -166,7 +166,6 @@ static int write_point(FILE *f, const CrocMapPointLight *point, uint16_t num)
             errno = EIO;
             return -1;
         }
-
     }
     return 0;
 }
@@ -193,7 +192,7 @@ static int write_direct(FILE *f, const CrocMap *map)
 int croc_map_write(FILE *f, const CrocMap *map)
 {
     unsigned int wpc;
-    long startoffset, endoffset;
+    long         startoffset, endoffset;
 
     /* Get the total waypoint count. */
     wpc = 0;
@@ -258,7 +257,6 @@ int croc_map_write(FILE *f, const CrocMap *map)
 
     if(vsc_fwrite_leu16(f, 0) != 1) /* pad */
         goto iofail;
-
 
     if(vsc_fwrite_leu16(f, map->num_tracks) != 1)
         goto iofail;
