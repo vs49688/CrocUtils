@@ -17,6 +17,18 @@
       hardeningDisable = [ "all" ];
     })) packages;
   in {
+    checks.x86_64-linux = let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in
+    {
+      format = pkgs.runCommandLocal "fmt-check" {
+        nativeBuildInputs = with pkgs; [ clang-tools ];
+      } ''
+        cd ${./.}
+        find libcroc croctool \( -name '*.h' -o -name '*.c' -o -name '*.cpp' -o -name '*.hpp'  \) -print0 | xargs -0 clang-format --dry-run --Werror > $out
+      '';
+    };
+
     packages.x86_64-linux = let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in rec {
