@@ -7,7 +7,7 @@ scripts that produced those measurements.
 | Directory | Dossier | Scripts |
 | --------- | ------- | ------- |
 | `map/`    | `map-v4-v9.md`      | `parse_map.py` — the map v4–v9 parser and coverage report |
-| `model/`  | `model-texno.md`    | `modparse.py`, `report.py`, `tpage.py` — the texture-slot parse and report, plus the page reader it uses |
+| `model/`  | `model-texno.md`, `saturn-model.md` | `modparse.py`, `report.py`, `tpage.py` — the texture-slot parse and report, plus the page reader it uses; `satmodel.py` — the big-endian Saturn layout and its differential against the PSX build |
 | `music/`  | `music.md`          | — (the decoder is not included; see the dossier) |
 | `saturn/` | `saturn-dossier.md`, `saturn-clouds.md` | `saturn.py`, `carve_datwad.py`, `extract_maps.py`, `mapparse.py`, `classify_bins.py`, `wadprobe.py`, `verify_all.py` |
 | `tpage/`  | `tpage-dossier.md`  | `tpage.py` — the texture-page reader, including the page/CLUT search |
