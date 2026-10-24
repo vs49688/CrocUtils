@@ -26,12 +26,12 @@
 
 int wad_dump_index(int argc, char **argv)
 {
-    FILE *fp = NULL;
-    cJSON *j = NULL;
-    char *s = NULL;
-    int ret = 1, r;
+    FILE         *fp      = NULL;
+    cJSON        *j       = NULL;
+    char         *s       = NULL;
+    int           ret     = 1, r;
     CrocWadEntry *entries = NULL;
-    size_t ecount = 0;
+    size_t        ecount  = 0;
 
     if(argc != 2 && argc != 3)
         return 2;

@@ -23,12 +23,12 @@
 
 int strun_dump(int argc, char **argv)
 {
-    FILE *fp = NULL;
-    cJSON *j = NULL;
-    char *s = NULL;
-    int ret = 1;
+    FILE           *fp      = NULL;
+    cJSON          *j       = NULL;
+    char           *s       = NULL;
+    int             ret     = 1;
     CrocStRunEntry *entries = NULL;
-    size_t dcount = 0;
+    size_t          dcount  = 0;
 
     if(argc != 2 && argc != 3)
         return 2;

@@ -28,10 +28,10 @@
 int wad_extract_all(int argc, char **argv)
 {
     const char *basename;
-    int ret = -1, r;
-    FILE *fp2 = NULL;
-    CrocWadFs *wadfs = NULL;
-    void *data = NULL;
+    int         ret   = -1, r;
+    FILE       *fp2   = NULL;
+    CrocWadFs  *wadfs = NULL;
+    void       *data  = NULL;
 
     if(argc != 2 && argc != 3)
         return 2;

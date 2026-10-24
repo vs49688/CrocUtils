@@ -23,11 +23,11 @@
 
 int map_decompile(int argc, char **argv)
 {
-    FILE *fp = NULL;
-    cJSON *j = NULL;
-    char *s = NULL;
+    FILE   *fp = NULL;
+    cJSON  *j  = NULL;
+    char   *s  = NULL;
     CrocMap map;
-    int ret = 1;
+    int     ret = 1;
 
     if(argc != 2 && argc != 3)
         return 2;

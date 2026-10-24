@@ -31,12 +31,12 @@ static char toupper_ascii(char c)
 
 static int write_file(const char *path, CrocDirEntry *entry, FILE *outfp, vsc_off_t pos)
 {
-    int        r;
+    int         r;
     void       *data;
-    size_t     size, namelen;
+    size_t      size, namelen;
     FILE       *fp;
     const char *basename;
-    char       namebuf[CROC_DIRENTRY_NAME_SIZE + 1] = {0};
+    char        namebuf[CROC_DIRENTRY_NAME_SIZE + 1] = {0};
 
     basename = croc_util_get_filename(path);
 
@@ -90,10 +90,10 @@ int crocfile_build(int argc, char **argv)
 {
     CrocDirEntry *directory;
     const char   *dir_name, *data_name;
-    size_t       file_count;
+    size_t        file_count;
     FILE         *fp = NULL;
-    vsc_off_t    pos;
-    int          ret = -1, r;
+    vsc_off_t     pos;
+    int           ret = -1, r;
 
     if(argc < 4)
         return 2;
@@ -111,7 +111,6 @@ int crocfile_build(int argc, char **argv)
         vsc_fperror(stderr, r, "Unable to open file '%s'", data_name);
         goto done;
     }
-
 
     pos = 0;
     for(size_t i = 0; i < file_count; ++i) {

@@ -24,10 +24,10 @@
 
 static int write_manifest(const char *path, const CrocDirEntry *entries, size_t count)
 {
-    FILE *f = NULL;
-    cJSON *j = NULL;
-    char *s = NULL;
-    int ret = -1, errno_;
+    FILE  *f   = NULL;
+    cJSON *j   = NULL;
+    char  *s   = NULL;
+    int    ret = -1, errno_;
 
     if((j = croc_dir_write_json(entries, count)) == NULL) {
         errno = ENOMEM;
@@ -68,16 +68,16 @@ done:
 
 int crocfile_extract(int argc, char **argv)
 {
-    int oldstyle, ret = 1, r;
-    size_t dcount, datasize = 0;
+    int           oldstyle, ret    = 1, r;
+    size_t        dcount, datasize = 0;
     CrocDirEntry *entries = NULL;
-    FILE *f = NULL;
-    void *data = NULL;
-    char *outpath = NULL, *filename;
+    FILE         *f       = NULL;
+    void         *data    = NULL;
+    char         *outpath = NULL, *filename;
 
-    const char *dirpath = argv[1];
+    const char *dirpath  = argv[1];
     const char *datapath = argv[2];
-    const char *out = ".";
+    const char *out      = ".";
 
     if(argc == 4)
         out = argv[3];
@@ -109,7 +109,6 @@ int crocfile_extract(int argc, char **argv)
     (void)fclose(f);
     f = NULL;
 
-
     if((outpath = vsc_asprintf("%s/manifest.json", out)) == NULL) {
         fprintf(stderr, "%s\n", strerror(ENOMEM));
         goto done;
@@ -120,12 +119,12 @@ int crocfile_extract(int argc, char **argv)
         goto done;
     }
 
-    filename = (char*)croc_util_get_filename(outpath);
+    filename = (char *)croc_util_get_filename(outpath);
 
     for(size_t i = 0; i < dcount; ++i) {
         CrocDirEntry *d = entries + i;
 
-        if(d->offset >= datasize|| (d->offset + d->size) > datasize) {
+        if(d->offset >= datasize || (d->offset + d->size) > datasize) {
             fprintf(stderr, "Extents for file %s out of range, skipping...\n", d->name);
             continue;
         }
@@ -137,7 +136,7 @@ int crocfile_extract(int argc, char **argv)
             goto done;
         }
 
-        if(d->size > 0 && fwrite((uint8_t*)data + d->offset, d->size, 1, f) != 1) {
+        if(d->size > 0 && fwrite((uint8_t *)data + d->offset, d->size, 1, f) != 1) {
             errno = EIO;
             fprintf(stderr, "Unable to write output file %s: %s\n", outpath, strerror(errno));
             goto done;

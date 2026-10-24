@@ -22,10 +22,10 @@
 
 int map_convert(int argc, char **argv)
 {
-    FILE *fp = NULL;
-    CrocMap map;
-    int ret = 1;
-    long rebase;
+    FILE       *fp = NULL;
+    CrocMap     map;
+    int         ret = 1;
+    long        rebase;
     const char *in, *out;
 
     if(argc == 3) {
@@ -48,7 +48,6 @@ int map_convert(int argc, char **argv)
     } else {
         return 2;
     }
-
 
     croc_map_init(&map);
 

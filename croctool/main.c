@@ -21,7 +21,7 @@
 
 /* FIXME: This should be in vsclib */
 #if defined(_MSC_VER)
-#   define strcasecmp stricmp
+#define strcasecmp stricmp
 #endif
 
 int map_decompile(int argc, char **argv);
@@ -146,7 +146,7 @@ static int main_modtool(int argc, char **argv)
 
 int main(int argc, char **argv)
 {
-    int ret = 0;
+    int         ret = 0;
     const char *argv0name;
 
     /* Allow invoking as maptool/cfextract/modtool */

@@ -13,6 +13,7 @@ int version(int argc, char **argv)
           "version 2 as published by the Free Software Foundation.\n"
           "\n"
           "Special thanks to Martin Korth (http://problemkaputt.de/) for his\n"
-          "assistance with reversing the PSX file formats.\n", stdout);
+          "assistance with reversing the PSX file formats.\n",
+          stdout);
     return 0;
 }

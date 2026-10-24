@@ -27,12 +27,12 @@
 
 int wad_extract(int argc, char **argv)
 {
-    const char *basename, *filename;
-    int ret = -1, r;
-    FILE *fp = NULL;
+    const char         *basename, *filename;
+    int                 ret   = -1, r;
+    FILE               *fp    = NULL;
     const CrocWadEntry *index = NULL;
-    CrocWadFs *wadfs = NULL;
-    void *data = NULL;
+    CrocWadFs          *wadfs = NULL;
+    void               *data  = NULL;
 
     if(argc != 3 && argc != 4)
         return 2;
