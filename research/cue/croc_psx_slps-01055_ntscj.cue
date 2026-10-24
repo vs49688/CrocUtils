@@ -1,0 +1,4 @@
+FILE "croc_psx_slps-01055_ntscj.bin" BINARY
+  TRACK 01 MODE2/2352
+    INDEX 01 00:00:00
+  REM LEAD-OUT 65:44:18

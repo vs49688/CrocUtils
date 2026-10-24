@@ -118,7 +118,8 @@ Dump a texture page's rectangle table to JSON.
 * Odd padding in PSX maps
   - Some PSX map dumps carry stray `0x0D 0x0A` pairs; they are an artefact of
     the dump, not part of the format.
-* Extract the ISOs with https://github.com/cebix/psximager/
+* The extracted trees under `research/` are built with `bchunk` and `7z`; see
+  `research.nix`.
 * All 0.12 beta maps convert fine and are either `v12_old` or `v12_old_noambient`.
 * The .MAP files on SLUS-00530, SLPS-01055 and SLES-00593 are identical
   (`normal` format).

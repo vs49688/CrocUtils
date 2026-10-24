@@ -1,0 +1,3 @@
+FILE "croc_psx_sles-00593_pal.bin" BINARY
+  TRACK 01 MODE2/2352
+    INDEX 01 00:00:00

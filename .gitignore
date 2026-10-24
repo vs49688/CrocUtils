@@ -5,6 +5,7 @@
 /MP???_??.MAP
 /resources/**/*.[mM][aA][pP]
 /resources/**/*.[wW][aA][dD]
+/research/work/
 **/result
 **/result-*
 **/.DS_Store

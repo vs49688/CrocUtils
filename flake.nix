@@ -29,6 +29,33 @@
       '';
     };
 
+    legacyPackages.x86_64-linux = let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in rec {
+      crocutils = pkgs.callPackage ./default.nix {
+        inherit version commitHash;
+      };
+
+      # The extracted disc trees the dossiers in ./research were measured
+      # from.  The images themselves are requireFile'd in research.nix.
+      # requireFile marks its result unfree (the disc images are not
+      # redistributable), so this one path opts in.
+      researchData = (import nixpkgs {
+        system = "x86_64-linux";
+        config.allowUnfree = true;
+      }).callPackage ./research.nix { croctool = crocutils; };
+
+      research = researchData.all;
+
+      research-slus = researchData.slus;
+      research-sles = researchData.sles;
+      research-slps = researchData.slps;
+      research-beta012 = researchData.beta012;
+      research-techdemo = researchData.techdemo;
+      research-saturnj = researchData.saturnj;
+      research-saturnp = researchData.saturnp;
+    };
+
     packages.x86_64-linux = let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in rec {
@@ -91,7 +118,24 @@
       default = crocutils;
     };
 
-    devShells.x86_64-linux   = mkShells self.packages.x86_64-linux;
+    devShells.x86_64-linux = (mkShells self.packages.x86_64-linux) // {
+      # Research: RESEARCH names the extracted trees as built by Nix from the
+      # pinned images (the derivation, not a ./result symlink), so entering the
+      # shell builds or substitutes them and the dossiers can be re-measured
+      # against exactly those bytes.  WORK is the writable output directory.
+      research = let
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      in pkgs.mkShell {
+        packages = [
+          (pkgs.python3.withPackages (ps: [ ps.pillow ps.numpy ]))
+          self.packages.x86_64-linux.crocutils
+        ];
+        RESEARCH = "${self.legacyPackages.x86_64-linux.research}";
+        shellHook = ''
+          export WORK="''${WORK:-$PWD/research/work}"
+        '';
+      };
+    };
     devShells.x86_64-darwin  = mkShells self.packages.x86_64-darwin;
     devShells.aarch64-darwin = mkShells self.packages.x86_64-darwin;
   };
