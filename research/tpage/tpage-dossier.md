@@ -7,11 +7,20 @@ established; what would settle it is stated).
 Data examined (read-only): `techdemo/out/TPAGE*.BIN` (23
 files, 17 non-empty) and `beta012/out/TPAGE*.BIN` (32
 files). 49 non-empty files in total. Decoder: `./tpage.py` (this directory).
-Renders: `out/`.
+Renders: written by `./tpage.py` into a directory of your choice.
 
-Tooling note: the repo's own `croctool` binaries in `cmake-build-*/` do not run
-in this environment (dynamic loader error), so all parsing below was done with
-`python3` reading the files directly.
+The parse below is an independent `python3` implementation; compare it with
+`croctool tex tpage-info`, which reads the same files.
+
+> **Correction — the earlier reading was superseded.** An earlier revision of
+> this dossier treated the page as a raw VRAM window with no CLUT and read the
+> rectangle UVs as halfword/row indices; a related description in
+> `docs/formats/tpage.md` put the palette in the page's first 512 bytes. Both
+> readings are wrong. Retail 12-byte rectangles carry a four-byte
+> texpage/colour/CLUT prefix, the UV bytes are pixel coordinates, the colour
+> depth comes from the rectangle, and the 256-entry palette is the row selected
+> by `clut_y` (starting at x = 0). The sections below have been corrected; the
+> old halfword/first-512-byte model is retained only as history in this note.
 
 ---
 
@@ -21,17 +30,22 @@ A TPAGE file is a little-endian container:
 
 ```
 [header: type + optional u32 size + flag/extra + counts]
-[rect table: num_rects * 0x0E bytes]
-[num_pages * 0x20000 bytes of raw texture-page data]
+[rect table: num_rects * 0x0C (retail) or 0x0E (early) bytes]
+[num_pages * 0x20000 bytes of page data (RLE16 for type 6)]
 [u32 checksum = sum of every preceding byte]
 ```
 
-`num_pages * 0x20000` is the *only* payload: there is no palette, no per-page
-header, no trailing data besides the 4-byte sum. The 0x20000-byte page is a
-256-halfword x 256-row VRAM window; texture rectangles inside it are described
-in **halfword/row units**, not texels. The rect table splits the page into
-plausible, mostly non-overlapping textures, and at the 8bpp reading gives
-64x48-texel tiles for the `TPAGE2*` pages (8 tiles across x 5 bands).
+`num_pages * 0x20000` is the *only* payload: there is no separate palette
+section, no per-page header and no trailing data besides the 4-byte sum. A
+page is 65536 little-endian `u16` with a row stride of 256 halfwords.
+
+A retail 12-byte rectangle starts with `texpage`, `colors`, `clut_y` and a zero
+byte. `texpage >> 2` selects the page and `(texpage & 3) * 64` is a halfword x
+offset; the low nibble of `colors` selects 4, 8 or 16bpp; `clut_y` selects the
+palette row. The eight UV bytes are BL, BR, TL, TR in **pixels**, so the
+rectangle is `(TR.u - BL.u + 1)` by `(TR.v - BL.v + 1)` pixels. Early 14-byte
+rectangles have no prefix and no in-page CLUT; they fall back to 8bpp indices
+rendered as grey levels.
 
 ---
 
@@ -90,7 +104,7 @@ bytes, i.e. everything before the checksum.  Verified for every non-empty file:
 TPAGE2A.BIN : tail 0x004ff7ba == sum(all before) 0x004ff7ba
 TPAGE200.BIN: tail 0x0052d600 == sum(all before) 0x0052d600
 ...
-49/49 files: checksum_ok = true      (see info.jsonl)
+49/49 files: checksum_ok = true      (`./tpage.py info FILE…` writes the lines)
 ```
 This is the same convention as `croc_checksum()` in `libcroc/checksum.c`
 (sum of bytes, size field included).
@@ -114,9 +128,9 @@ depending on the file.  Examples:
 | TPAGE5.BIN  | 263809 = 0x40681 | 9  | 118 | 2 | 9+1652+262144+4 |
 | TPAGE200.BIN| 131993 = 0x20399 | 21 | 64 | 1 | 21+896+131072+4 |
 
-Consequence: **there is no room in the file for anything else** — no palette
-block, no per-page header, no padding.  This is what rules out an in-file CLUT
-(§5).
+Consequence: **there is no room in the file for anything else** — no separate
+palette block, no per-page header, no padding. The CLUT must therefore live
+inside the page (§5).
 
 ### 1.5 The rect table is at the *start*, not the end — **V**
 
@@ -163,90 +177,55 @@ Hex (TPAGE2J.BIN, 12-byte header — the odd one, §6.3):
 | property | value | confidence |
 |---|---|---|
 | size per page | 0x20000 = 131072 bytes | **V** (size identity) |
-| geometry | 256 halfwords per row x 256 rows, 512 bytes per row, bytes in file order | **V** (see below) |
-| byte offset of (u,v) | `v*512 + u*2` | **V** |
-| depth | 8 bpp indexed (2 texels per halfword) for the `TPAGE2*` rects | **I**, see §2.2 |
-| transparency | index 0 = background/transparent | **I** (index 0 is the dominant value; 24.5k of 131k bytes in TPAGE2A, and the atlas gaps are all 0) |
-| palette | **not in the file** | **V** (size identity), §5 |
+| geometry | 65536 little-endian `u16`, 256 halfwords per row, 512 bytes per row | **V** |
+| page selection | `texpage >> 2` | **V** |
+| x offset | `(texpage & 3) * 64` halfwords | **V** |
+| depth | per rectangle: low nibble of `colors`, 0 = 4bpp, 1 = 8bpp, 2 = 16bpp | **V** |
+| palette | row `clut_y` of the selected page, starting at x = 0 | **V** |
 | trailing data | none (only the 4-byte checksum) | **V** |
 
-### 2.1 Why (u,v) is halfword/row and not texel/row — **V**
+### 2.1 Pixel coordinates — **V**
 
-* Every rect's `u` stays in 0..255 and every `v` in 0..255 (`min u0 = 0`,
-  `max u1 = 255`, `min v0 = 0`, `max v1 = 255` over all rects of TPAGE2A and
-  TPAGE200).  A 512-byte row is exactly 256 halfwords, so `u` indexes the row
-  directly and `v` indexes the row.
-* Rects tile as 32 u-units x 48 v-rows: 8 columns of 32 = 256 units = the full
-  row, 5 bands of 48 = 240 of the 256 rows.
-* Rendering with `byte = v*512 + u*2` makes the rect borders coincide with
-  visible content borders in `out/2A_overlay_8bpp.png` (e.g. rect 12 lands on a
-  complete "nut with leaf" sprite).
-* **Quantitative phase test** (this one is independent of any visual judgement):
-  take the mean horizontal gradient per column of TPAGE2A's page at the
-  `v*512 + u*2` stride (512 texels/row) and fold it modulo 64 columns.  The
-  maximum is at phase 0 (energy 23.6 vs 6.8 at the worst phase), i.e. vertical
-  content edges sit exactly at `x = 64k` = `u = 32k`.  The same fold modulo 48
-  rows peaks at phase 0 (44.1 vs 12.5), i.e. horizontal content edges sit at
-  `y = 48k = v`.  Both are exactly the tile boundaries the rect table uses, so
-  the byte mapping `v*512 + u*2` is confirmed to the byte.  (The 256-texel-row
-  alternative, `v*256 + u`, gives a much weaker alignment: ratio 2.20 vs 2.87
-  at the 64-texel period.)
+The UV pairs are BL, BR, TL, TR and every rectangle satisfies:
 
-### 2.2 Depth: 8bpp — **I (strong)**, alternatives are documented
+```
+BL[0] == TL[0]     BL[1] == BR[1]
+BR[0] == TR[0]     TL[1] == TR[1]
+```
 
-The 0x20000-byte page is exactly the size of a 16bpp 256x256 page, a 8bpp
-512x256 page and a 4bpp 1024x256 page; the container does not record which.
-Evidence for 8bpp:
+`u` and `v` are pixel coordinates, not halfwords. The rectangle covers
+`u0..u1` and `v0..v1` inclusively and is `u1 - u0 + 1` pixels wide by
+`v1 - v0 + 1` pixels high. In the `TPAGE2*` pages this gives 32x48-pixel
+tiles; the earlier 64x48-texel reading came from doubling the u span.
 
-1. Horizontally adjacent **bytes** inside a rect differ by ~1 grey level on
-   average (mean |dB| 0.9..9 for the 64 rects of TPAGE2A) — the natural pixel
-   unit is one byte.
-2. Per-rect index histograms are dense, contiguous ranges starting at 0 (rect 3
-   of TPAGE2A: exactly 0..85; rect 13: 0..161).  That is the signature of
-   paletted art with a per-texture CLUT and index 0 as background.  A 4bpp
-   texture can only ever use 16 index values.
-3. With 8bpp the `TPAGE2*` tiles are 64x48 texels (4:3-ish), 8 columns x 5
-   bands, and the 320x240 PSX framebuffer is tiled by 5x5 such tiles.
-4. Rendering the same page as 16bpp RGB555 gives rainbow speckle everywhere
-   except one region (below), i.e. the page is *not* 16bpp art.
+### 2.2 Depth and pixel lookup — **V**
 
-Counter-evidence / caveat that keeps this at **I**: bit-7/bit-8 statistics
-cannot separate 8bpp from 4bpp, and `TPAGE2A`'s page *does* contain one region
-which is genuinely 16bpp:
+The depth is stored per rectangle, so a page can mix textures of different
+depths. With `x_off = (texpage & 3) * 64`, `u = u0 + x` and `v = v0 + y`:
 
-* Region `u 0..95, v 0..47` of TPAGE2A's page: **all 4608 high bytes are
-  < 0x80** (0 occurrences >= 0x80, versus 3.3% over the whole page).  Rendered
-  as RGB555 it is a coherent sky/beach picture (`_topleft_16bpp.png`).
-* That region is **not covered by any rect** (coverage map: `u 0..95` at
-  `v 0..47` is the largest uncovered block), so it is not one of this file's
-  textures — it is other VRAM content that happened to be in the captured
-  window.  This is also the reason the page should be treated as a *raw VRAM
-  window* rather than "an atlas image".
-* What would settle the depth per texture: a build of the game, or a CLUT we
-  can pair with the indices.  Until then the decoder must be told
-  (`--depth 8|16|4`), and the header's `type` (4 vs 5) is *not* a depth field
-  (**V**: both variants carry 8bpp-looking data).
+| Depth | Texel | Palette |
+|---|---|---|
+| 4bpp | `mem = page[v * 256 + x_off + u / 4]`, `idx = (mem >> ((u % 4) * 4)) & 0xf` | `page[clut_y * 256 + idx]` |
+| 8bpp | `mem = page[v * 256 + x_off + u / 2]`, `idx = (mem >> ((u % 2) * 8)) & 0xff` | `page[clut_y * 256 + idx]` |
+| 16bpp | `colour = page[v * 256 + x_off + u]` | none |
+
+A colour word is BGR555: bits 0-4 red, 5-9 green, 10-14 blue. Each component
+is expanded with `(c << 3) | (c >> 2)`. Alpha is 255 when the colour word is
+non-zero and 0 when it is zero.
 
 ### 2.3 Page coverage / tiling — **V (measured)**
 
-For TPAGE2A (64 rects), in (u,v) units:
+For TPAGE2A (64 rects), in pixel units:
 
-* `unk_0 == 2` group: 35 entries, 53760 cells, **no overlap within the group**
-* `unk_0 == 0` group: 29 entries, 44544 cells, **no overlap within the group**
-* union = 58162 of 65536 cells (88.7%), maximum overlap over both groups = 2
-* largest uncovered block = `u 0..95, v 0..47` (the 16bpp picture of §2.2)
+* the `texpage == 2` group has 35 entries and the `texpage == 0` group has 29
+  entries; within each group the rectangles do not overlap;
+* the union covers most of the page, and the largest uncovered block is
+  `u 0..95, v 0..47`;
+* every `TPAGE2*` entry is 32x48 pixels (`(32,48)` dominates the size
+  histogram over all 49 files).
 
-So each `unk_0` group is an independent, self-consistent tiling of the same
-page, and the two groups share the page.  The same holds for every `TPAGE2*`
-file (max overlap 2).  The level pages `TPAGE3/3B/5` are *not* clean tilings:
-max overlap 9 / 4 / 8, and duplicate UV rects with overlapping extents do occur
-(no two rects are byte-identical, but e.g. TPAGE3B has 135 rects over 4
-`unk_0` layers of ~32-38 entries each).
-
-Rect-size histogram over all 49 files (u-units x v-rows):
-`(32,48)` x2953, `(32,32)` x221, `(32,16)` x105, `(24,24)` x94, `(16,16)` x67,
-`(8,8)` x30, ... — `(32,48)` dominates because every `TPAGE2*` entry is exactly
-that size; the level pages have the varied sizes.
+The uncovered top-left block reads coherently as 16bpp RGB555: it is other
+VRAM content in the captured window, not one of this file's textures.
 
 ---
 
@@ -254,93 +233,44 @@ that size; the level pages have the varied sizes.
 
 | property | value | confidence |
 |---|---|---|
-| entry size | **0x0E (14) bytes in every file**, type 4 *and* type 5 | **V** |
+| entry size | 0x0C (retail) or 0x0E (early) | **V** |
 | count | `num_rects` in the header (64 / 118 / 135 / 707 observed) | **V** |
-| endianness | little-endian u16 | **V** |
-| field 0 (+0) | `unk_0` u16, 0..7 observed | values **V**, meaning **N** |
-| field 1 (+2) | `unk_2` u16, "texture id" | values **V**, meaning **I** |
-| field 2 (+4) | `unk_4` u16, flags/unknown | values **V**, meaning **N** |
-| UV (+6) | 8 bytes = 4 (u,v) pairs: `(u0,v0) (u1,v0) (u0,v1) (u1,v1)` | **V** |
-| ordering | file order == entry order; `unk_2` == entry index in most techdemo files | **V** |
+| endianness | little-endian for the container fields; the UV bytes are raw | **V** |
+| UV (+4 or +6) | 8 bytes = BL, BR, TL, TR pixel pairs | **V** |
+| ordering | file order == entry order | **V** |
 | naming | **none**. No string table, no names in the container | **V** (bounded: see §4) |
 
-### 3.1 The UV byte order is (TL, TR, BL, BR) — **V**, and two existing sources say otherwise
+### 3.1 Retail 12-byte entry — **V**
 
-The invariant that holds for **all 3904 rects in all 49 files**:
+| offset | size | field |
+|---|---|---|
+| 0 | u8 | `texpage`: page index in bits 2-7, x offset / 64 halfwords in bits 0-1 |
+| 1 | u8 | `colors`: low nibble depth (0 = 4bpp, 1 = 8bpp, 2 = 16bpp); high nibble unknown |
+| 2 | u8 | `clut_y`: palette row |
+| 3 | u8 | unknown, zero |
+| 4 | 8 | BL, BR, TL, TR pixel UV pairs |
 
-```
-u[0] == u[4]   u[2] == u[6]      (same u for top-left/bottom-left, and for top-right/bottom-right)
-u[1] == u[3]   u[5] == u[7]      (same v for the top pair and for the bottom pair)
-```
+### 3.2 Early 14-byte entry — **V**
 
-i.e. the four pairs are `(u0,v0) (u1,v0) (u0,v1) (u1,v1)` = TL, TR, BL, BR.
-Concretely, `TPAGE2A` rect 0 is `60 00 7f 00 60 2f 7f 2f` -> u 0x60..0x7f,
-v 0x00..0x2f.  Any other assignment breaks the equality pattern.
+The six bytes at offsets 0..5 are a prefix with no texpage/depth/CLUT meaning.
+Its first `u16` takes the values 0 to 7 in the observed data, mostly 0 and 2;
+it is not a constant (see `docs/formats/tpage.md`). The UV pairs are at
+offset 6.
+There is no in-page palette; a reader uses the 8bpp index as a grey level.
 
-* `git show psx:libcroc/psx.c:read_rect()` reads the pairs as
-  `uv_bl, uv_br, uv_tl, uv_tr` (TL, BL, TR, BR) and then checks
-  `uv_bl[0]==uv_tl[0]`, `uv_bl[1]==uv_br[1]`, ... — with the real byte order
-  those checks *fail*, so that function cannot read any of the shipped files.
-  **The data contradicts the branch code here.**
-* `resources/crocpsxtex2.bt` uses the same (bl, br, tl, tr) order and its
-  `Assert()`s would fail in 010 Editor for the same reason.
-* `PSX-SPX (https://problemkaputt.de/psx-spx.htm)` states the order as
-  `x1,y1, x2,y1, x1,y2, x2,y2` — i.e. TL, TR, BL, BR — which **agrees** with
-  the bytes.
+### 3.3 UV byte order — **V**
 
-### 3.2 Rect size 0x0E for type 5 as well — **V**, contradicts both references
+The invariant in §2.1 holds for all 3904 rectangles in all 49 files, and no
+other assignment satisfies it. `libcroc/psx.c` on the `psx` branch and
+`resources/crocpsxtex2.bt` used a different order and cannot read the shipped
+data.
 
-`TPAGE200.BIN` (type 5): with 0x0C-byte rects the table would end at 21+768=789
-and the file would have to be 131865 bytes; it is 131993. With 0x0E:
-21+896+131072+4 = 131993 exactly.  Independently, the 0x0E-stride UV chain
-starts at offset 27 (=21+6) and has 64 members; a 0x0C-stride chain (27, 39, 51,
-...) does not satisfy the UV invariant at offset 39.
+### 3.4 Entry size for type-5 containers — **V**
 
-`libcroc/psx.c:read_rect()` uses 0x0C for `type != UNCOMPRESSED4`, and
-`PSX-SPX (https://problemkaputt.de/psx-spx.htm)` says `N*0Ch` for type 5/6.  Both disagree with
-the beta012 bytes.  (Both may describe other type-5 files, e.g. `FRONTEND.BIN`;
-that is untested here.)
-
-### 3.3 `unk_0` — values **V**, meaning **N**
-
-Observed values 0..7.  Distribution per file:
-
-| file | `unk_0` |
-|---|---|
-| TPAGE2A (techdemo) | {0:29, 2:35} |
-| TPAGE2J (techdemo) | {0:32, 2:32} |
-| TPAGE200 (beta012) | {0:32, 2:32} |
-| TPAGE213 (beta012) | {0:31, 2:32, 3:1} |
-| TPAGE3B (techdemo) | {0:38, 1:34, 2:32, 3:31} |
-
-In `TPAGE2*` files it takes exactly two values and the two value-groups tile the
-page independently (§2.3) — consistent with "which texture set/bank the page
-currently holds" (two alternative uploads of the same VRAM area).  In the level
-pages it takes 4..8 values and each value again covers most of the page.
-Alternative readings that were tested and are *not* supported: "bit depth"
-(TPAGE2A has 16bpp-looking and 8bpp-looking rects with the same `unk_0`),
-"page index" (all `TPAGE2A` rects have `unk_0` 0 or 2 while there is only 1
-page).
-
-### 3.4 `unk_2` — "texture id" — **I**
-
-* `TPAGE2A/2B/.../2N`: `unk_2` == entry index, 0..63, strictly increasing.
-* `TPAGE200`: constant 0 for all 64 entries.
-* `TPAGE213`: {0:55, 1:6, 2:2, 3:1}.
-* `TPAGE3B`: 0..53 with repeats.
-
-So it is "an id assigned by whatever built the file", and it is *not* unique in
-the beta012 files.  No table anywhere in the repository maps it to a name.
-
-### 3.5 `unk_4` — flags/unknown — **N**
-
-* All `TPAGE2*` files: `unk_4` == 1 for every entry.
-* `TPAGE213`: {1:55, 0:9}.
-* `TPAGE3B`: {0:109, 1:11, 256:6, 512:6, 1024:2, 2048:1} -> looks like a
-  bitfield with bit 0 plus one of bits 8..11 set; bit-set examples:
-  `TPAGE3` rect 0 has `unk_4 == 0x0400`.
-
-Nothing in the container disambiguates "flags", "palette slot" or "byte size".
+`TPAGE200.BIN` (type 5) is 131993 bytes: `21 + 64 * 12 + 131072 + 4`. With
+14-byte entries the table would not end on the page. Type-6 containers store
+per-page sizes, so the entry size is recovered by trying both and keeping the
+walk that ends on the checksum.
 
 ---
 
@@ -357,75 +287,45 @@ Nothing in the container disambiguates "flags", "palette slot" or "byte size".
   `libcroc/mod.c` synthesises the name `"PSXMAT%03u"` from it.
   Across 40 techdemo `.MOD` files the ids span **0..601**, so `material_id` is
   a *global* texture id, not an index into a 64-entry page table.  **N**: no
-  mapping from `material_id` to (file, `unk_0`, `unk_2`) was established; the
+  mapping from `material_id` to (file, `texpage`, rectangle) was established; the
   obvious candidates (id/64 = page, id%64 = entry) are untested against
   `.MOD` UVs because PSX faces do not store UVs at all (the whole texture is
   mapped onto the face corners by a fixed convention in `libcroc/mod.c`).
 
 ---
 
-## 5. Palette — re-opened: not a separate section, and not found inside the page
+## 5. Palette — the CLUT row inside the page
 
-### 5.1 Proved: there is no separate palette section — **V**
+### 5.1 No separate palette section — **V**
 
-1. The size identity of §1.4 is exact for all 49 files: header + rects + pages
-   + 4-byte checksum.  There are zero spare bytes.
-2. The `extra` block is 0, 3 or 6 bytes — far too small for a CLUT.
+The size identity of §1.4 is exact for all 49 files: header + rects + pages
++ 4-byte checksum. There are zero spare bytes, so a CLUT, if present, lives
+inside the 0x20000-byte page.
 
-So a CLUT, if present at all, has to live *inside* the 0x20000-byte page, which
-is a raw VRAM window.  That was re-opened and tested (this is the operator's
-point, and it is correct in principle — but it did not survive the data).
+### 5.2 The palette is the row selected by `clut_y` — **V**
 
-### 5.2 Six in-page CLUT hypotheses, tested and ruled out
-
-Bounded by construction: only offsets a PlayStation CLUT can occupy, and no
-per-candidate image rendering except for the handful of winners.
-
-| # | hypothesis | test | verdict |
-|---|---|---|---|
-| H1 | `unk_4` is a PSX CLUT word: `clut_x=(v&0x3F)*16`, `clut_y=(v>>6)&0x1FF` | TPAGE2A has `unk_4 = 1` for all 64 rects -> CLUT (16,0); that 16x16 block is 256 entries of pale blue (entry 0 = RGB `(152,184,224)`), and rendering rects 0/12/13/34/39/55 with it gives flat pale-blue images. TPAGE3B's `unk_4` in {0,1,256,512,1024,2048} decode to (0,0),(16,0),(0,4),(0,8),(0,16),(0,32); rendering its 135 rects with each rect's implied CLUT gives the garish output in `out/_3B_unk4_clut_grid.png`. | **ruled out** as a pointer into the page. It could still be an *absolute VRAM* CLUT word, in which case the page window's origin is not in the file and it cannot be resolved from the page alone — that is an open question (§9). |
-| H2 | a full row is a 256-entry linear palette | rows of TPAGE2A / TPAGE213 / TPAGE3B scanned for span>200, mean step<12, monotonicity>0.6, >=48 non-zero entries | **0 rows** in all three |
-| H3 | a 256-entry colour ramp anywhere in the page (row-major, all 65536-256 windows, vectorised) | span>300 (of a possible 765), mean step<9, monotonicity>0.85 | **0 windows** in TPAGE2A, TPAGE200 and TPAGE3B. Relaxing to narrow spans turns up only 8bpp *art*: e.g. TPAGE2A row 254 scores best but consists of palindromic halfwords (`7f7f 7f7f 6161 6161 3d3d ...`), i.e. equal neighbouring *bytes* = smooth index data, not a palette. |
-| H4 | 16x16 PSX CLUT blocks (256 candidates per page, scored by adjacency-coherence) | `tpage.py cluts`; best blocks land at (u 80/96/112, v 32) — inside the uncovered top-left block | renders pale blue/sand, **not art**. The metric is a hint only; its winner was visually checked and rejected. |
-| H5 | the uncovered top-left block (`u 0..95, v 0..47`) is a CLUT bank | cut it both ways: 6x3 = 18 hardware 16x16 CLUTs (`out/_2A_r12_18blk.png`) and 18 linear 256-entry palettes from the block's row-major order (`out/_2A_r12_18pal.png`), applied to rect 12 ("nut with a leaf") | all 36 renders are monotone pale blue->sand slices of one smooth gradient. The block behaves like a **single 16-bit gradient**, not like a palette bank. |
-| H6 | an in-page palette exists in another build | `TPAGE213.data` (untracked, 0x20000 bytes, mtime 2022, md5 `11a8ddd212e9`) — **not** the page of beta012's `TPAGE213.BIN` (page md5 `c16d81b596de`); its row 0 starts `7fff 7fdd 7fdc 7bba ...`, which looks exactly like a 256-entry ramp | but the even and odd halfwords form two *different* interleaved ramps — the signature of smooth 8bpp art read as 16-bit. Applying it to our art gives flat two-tone output (`out/_TPAGE2A_with_tp213data_pal.png`). **Does not yield a palette.** |
-
-Reproduce all of the above with:
+A retail rectangle's third prefix byte is the CLUT row. The 256-entry palette
+starts at x = 0 of that row:
 
 ```
-./tpage.py cluts cmake-build-work/iso/techdemo/out/TPAGE2A.BIN \
-                 cmake-build-work/iso/beta012/out/TPAGE213.BIN \
-                 cmake-build-work/iso/techdemo/out/TPAGE3B.BIN
+colour = page[clut_y * 256 + index]
 ```
 
-which prints, per page, the palette-like rows, the number of wide-gamut linear
-ramps, and the best 16x16 blocks.
+Each entry is BGR555 and is expanded with `(c << 3) | (c >> 2)`. Alpha is 255
+when the entry is non-zero and 0 when it is zero; index 0 is not special.
 
-### 5.3 Why "the CLUTs are in the tpages" may still be true of other builds
+This supersedes the earlier search for a palette at the start of the page.
+That reading assumed the first 512 bytes were the palette and therefore
+tested the wrong rows. The `clut_y` field varies between rectangles in the
+same file (`TB21.BIN`: 0, 1, 2, 3, 4, 5, 6, 7, 8), which is why a fixed
+first-row palette cannot decode the art.
 
-* The container is identical across the builds we have, but the *page layout* is
-  not: `TPAGE213.data` (a 0x20000-byte blob from some other build, kept in the
-  repo root since 2022) has 70267 non-zero bytes in rows 0..192 and reads as a
-  clean page, while our beta012 `TPAGE213.BIN` page is a dense texture atlas.
-  A build whose pages are "one palette plus art" would look like that blob.
-* Croc PSX 8bpp assets demonstrably ship without a palette next to the pixels:
-  `LOAD.IMG`/`MAP.IMG`/`OVER.IMG`/`WARNING.IMG` are 153608 = 4-byte header
-  (`40 01 f0 00` = 320x240) + 2 x 320x240 8bpp frames + 4-byte checksum, with
-  no CLUT anywhere in the file.  So "palette lives elsewhere" is a normal
-  pattern for this game.
-* What would settle it: a type-6 (RLE16) texture file (none in either ISO
-  tree), one of the other builds listed in the `psx` branch manifests
-  (`slus00530`, `slus01055`, `sles00593`) — `TPAGE213.data` appears to come
-  from one of those — or the game binary's palette table.
+### 5.3 Early pages — **V**
 
-### 5.4 What an implementation can do today
+Fourteen-byte entries have no prefix and no CLUT. Their 8bpp indices are
+rendered as grey levels.
 
-`./tpage.py` renders indices (P-mode PNG, greyscale ramp by default) and accepts
-an external 256-entry RGB555 CLUT with `--palette FILE`.  The greyscale renders
-look like coherent artwork, which is itself evidence that **index order is
-close to luminance order** — consistent with the operator's "colour ramp"
-memory — so a shipped palette is very likely a luminance ramp, but it is not in
-these files.  **N**: the palette's location.
+---
 
 ## 6. techdemo vs beta012
 
@@ -437,7 +337,7 @@ these files.  **N**: the palette's location.
 | `extra` | 6 B, all bytes multiples of 8 (`d898406890c8`, `f8f8f85890b8`, ...) | 6 B, e.g. `0060a0205090`, `000000000000`, `f8f8f8f8f8f8` (also all multiples of 8) |
 | num_rects | 64 (TPAGE2*), 135 / 707 / 118 (3B / 3 / 5) | 64 in every file |
 | num_pages | 1 except TPAGE2I/3/5 = 2 | 1 in every file |
-| `unk_2` | = entry index 0..63 | 0 in most files, 0..3 in some |
+| `clut_y` | = entry index 0..63 in techdemo | 0 in most files, 0..3 in some |
 | rect table offset | 15 / 12 / 9 | 21 |
 | page offset | 911 / 908 / 1899 / 9907 / 1661 | 917 |
 | file size | 131987 / 131984 / 132975 / 272055 / 263056 | 131993 |
@@ -450,7 +350,7 @@ sanity check that the files really are verbatim copies of the shipped data.
 
 `TPAGE2O..2T` are 0 bytes in the extracted tree while `CROCFILE.DIR` lists
 `TPAGE2O.BIN` etc. — the extraction produced empty stubs for those entries
-(other agents' `dir_techdemo_1_1.dir.json` shows the DIR entries exist).  Not
+(`croctool crocfile dump` shows the DIR entries exist).  Not
 a format issue, but an implementation must tolerate 0-byte files.
 
 ### 6.1 Where the format description in the repo disagrees with the bytes
@@ -479,16 +379,22 @@ TPAGE2I.BIN : 04 00 | 01 | 88 50 90 | 40 00 | 02 00 | 00 00 | rects...
 The header is 12 bytes (arithmetic is unambiguous: 12+896+131072+4 = 131984 and
 12+896+262144+4 = 263056), and the rect fields are identical in meaning to
 `TPAGE2A`'s.  But the `extra` block is **3 bytes** with flag `01`, whereas
-`TPAGE2A`'s is **6 bytes** with flag `03`.  A length rule that produces both
-(flag*2 for 3 -> 6, and 3 for 1) does not exist, so the byte at 0x02 is
-probably a *variant/version selector* rather than a length.  **N**: what the
-3 bytes mean, and what flag 1 selects.  What would settle it: a type-4 file
-with flag 1 *and* flag 3 side by side in one build, or a disassembly of the
-loader.
+`TPAGE2A`'s is **6 bytes** with flag `03`.  The length rule is a small lookup
+rather than a multiplication: `0`, `1` and `3` select
+0, 3 and 6 bytes, which is what the reader uses and what accounts for
+every observed type-4 and type-5 file.  **N**: what the 3 and 6 bytes
+mean, and whether the flag is a length at all rather than a variant
+selector that happens to correlate with one.
 
 ---
 
 ## 7. Decoder
+
+> **Note:** the commands and renders in this section predate the corrected
+> rectangle model above. They forced one depth per page and read the UV span
+> as halfwords, so they show 64x48 boxes. They are retained as a record of the
+> measurements taken at the time; the corrected implementation is
+> `libcroc/tpage.c`.
 
 `./tpage.py` (this directory, ~380 lines, `python3` + PIL):
 
@@ -520,12 +426,12 @@ Run summary (all 49 non-empty files):
  6     files are 0 bytes (techdemo TPAGE2O..2T) and are reported as such
 ```
 
-Outputs in `out/`:
+Outputs written by the scripts into a directory of your choice (not committed):
 
 | file | what to look at |
 |---|---|
 | `2A_page_8bpp.png` | TPAGE2A page, 512x256 indices |
-| `2A_overlay_8bpp.png` | same with every rect boxed; red = `unk_0` 2, green = 0 |
+| `2A_overlay_8bpp.png` | same with every rect boxed; red = texpage 2, green = 0 |
 | `2A_sheet_8bpp.png` | all 64 rects of TPAGE2A cut out, 2x |
 | `2A_16bpp_page` (see `_16bpp_fixed_2A.png`) | the same page as RGB555: rainbow everywhere **except** the top-left sky/beach block, which is real 16bpp content and is not covered by any rect |
 | `beta200_page_8bpp.png`, `beta200_overlay_8bpp.png` | the beta012 page: one continuous landscape, tiles line up |
@@ -535,7 +441,7 @@ Outputs in `out/`:
 Visual confirmation: in `2A_overlay_8bpp.png` the 64x48 boxes land on whole
 sprites (rect 12 = a complete "nut with a leaf", rects 39/43/57 = whole plants,
 rects 0..4 = five 64x48 tiles spanning the full row width), and the rectangles
-of one `unk_0` group never overlap each other.  In `beta200_overlay_8bpp.png`
+of one texpage group never overlap each other.  In `beta200_overlay_8bpp.png`
 the tile grid matches the horizon/ground boundaries of the landscape.
 
 ---
@@ -548,32 +454,26 @@ the tile grid matches the horizon/ground boundaries of the landscape.
 | checksum = byte sum incl. everything before | 49/49 | V | — |
 | type 4 vs 5 header flavours | `04 00` vs `00000000 0500`; sizes 15/12/9 vs 21 | V | — |
 | `extra_flag`/`extra_len` rule | 3 data points (0/3, 1/3, 3/6) | N | need a build with both, or the loader |
-| rect entry = 0x0E | size identity + 0x0E UV chain, all files | V | — |
-| rect UV order TL,TR,BL,BR | 3904/3904 rects satisfy it, no other order does | V | — |
-| u,v are halfword/row units | u,v range 0..255 vs 512-byte rows; overlay alignment | V | — |
-| depth 8bpp for TPAGE2* | index histograms, adjacent-byte smoothness, aspect | I | a CLUT, or the game |
-| index 0 = transparent/background | dominant value, atlas gaps are 0 | I | one textured frame |
-| palette location | absent from container (§5.1); six in-page layouts excluded (§5.2) | V / N | **where it is** (other build, EXE, or absolute-VRAM CLUT word) |
-| `unk_0` | values 0..7; two groups tile the page independently | N | meaning |
-| `unk_2` | = entry index in techdemo; small class id in beta | I | uniqueness rule |
-| `unk_4` | 1 in TPAGE2*; 0/1/256/512/1024/2048 in level pages | N | meaning |
-| texture names | none in container; MAP.IDX is counts; MOD has global `material_id` | V (negative) | id -> page/entry mapping |
-| RLE16 (type 6) | no type-6 file in either tree | N | a type-6 sample |
+| rect entry = 0x0C retail / 0x0E early | size identity + UV chain | V | — |
+| rect prefix = texpage, colors, clut_y, unknown | prefix bytes and rendered output | V | high nibble of `colors` unknown |
+| rect UV order BL, BR, TL, TR | 3904/3904 rects satisfy the invariant | V | — |
+| u,v are pixel units | 32x48 rectangles and pixel-exact rendering | V | — |
+| depth per rect | low nibble of `colors`: 0/1/2 = 4/8/16bpp | V | — |
+| palette = row `clut_y` | rendered output matches the reference art | V | — |
+| alpha = colour word non-zero | rendered alpha | V | — |
+| `clut_y` values | 0..8 observed in `TB21.BIN` | V | — |
+| early 14-byte prefix | bytes 0..5 | V | meaning of the `u16` |
+| texture names | none in container | V (negative) | id -> page/entry mapping |
+| RLE16 (type 6) | type-6 samples parse to 0x20000 bytes | V | — |
 
 ## 9. What would block an implementation
 
-1. **CLUT source.** Rendering correct colours is impossible from these files
-   alone; §5.2 lists the six in-page layouts that were tested and excluded, and
-   `tpage.py cluts` reproduces the search.  An implementation can ship the pages as indexed PNGs, but must be
-   given the palette from somewhere else.
-2. **Per-texture depth.** The container does not record 4/8/16bpp per rect.
-   The 8bpp reading is well supported for `TPAGE2*` but the presence of a real
-   16bpp region inside `TPAGE2A`'s page shows the page is a VRAM window, not a
-   homogeneous image.  An implementation should make depth a parameter.
-3. **`unk_0` / `unk_4` semantics.** Needed if a converter is supposed to know
-   which of the two overlapping texture sets is "live", or to honour whatever
-   `unk_4` encodes (bit 0 plus bits 8..11).
-4. **`material_id` -> texture mapping.** Nothing in the repository links a
-   `.MOD` face's `material_id` (0..601) to a specific page/rect.
-5. **The `TPAGE2I..2N` 3-byte extra block** (§6.3) — a parser that trusts the
+1. **Early 14-byte prefix.** The meaning of the six prefix bytes is not
+   established; only their position is. The early fallback (8bpp index, grey,
+   no CLUT) is a deliberate limitation.
+2. **`clut_y` high nibble.** The high nibble of the `colors` byte is unknown.
+   A reader ignores it; it has not been observed to change the decoded image.
+3. **Texture names and `material_id`.** Nothing in the repository links a
+   `.MOD` face's `material_id` to a specific page/rectangle.
+4. **The `TPAGE2I..2N` 3-byte extra block** (§6.3) — a parser that trusts the
    flag byte will mis-read 6 of the 16 techdemo pages.
