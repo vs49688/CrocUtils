@@ -55,7 +55,7 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "       %s crocfile build <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> <input-file1> [input-file2 [...]]\n", argv0);
     fprintf(f, "       %s strun dump <STRUN.BIN> [output-file.json]\n", argv0);
     fprintf(f, "       %s music dump <MUSIC.BIN> [output-file.json|-]\n", argv0);
-    fprintf(f, "       %s mod burst2obj <input-file.mod> [output-dir]\n", argv0);
+    fprintf(f, "       %s mod burst2obj [--type auto|pc|psx|saturn] <input-file.mod> [output-dir]\n", argv0);
     fprintf(f, "       %s wad extract <base-name> <file-name> [output-dir|-]\n", argv0);
     fprintf(f, "       %s wad extract-all <base-name> [output-dir]\n", argv0);
     fprintf(f, "       %s wad dump-index <index-name.idx> [output-file.json]\n", argv0);
@@ -81,7 +81,7 @@ static void usage_cfextract(FILE *f, const char *argv0)
 
 static void usage_modtool(FILE *f, const char *argv0)
 {
-    fprintf(f, "Usage: %s burst2obj <input-file.mod> [output-dir]\n", argv0);
+    fprintf(f, "Usage: %s burst2obj [--type auto|pc|psx|saturn] <input-file.mod> [output-dir]\n", argv0);
 }
 
 static int main_maptool(int argc, char **argv)

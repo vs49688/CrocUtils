@@ -38,28 +38,55 @@ static void logproc(void *user, const char *fmt, ...)
     va_end(ap);
 }
 
+static int parse_model_type(const char *s, CrocModelType *type)
+{
+    if(!strcmp(s, "auto"))
+        *type = CROC_MODEL_TYPE_AUTODETECT;
+    else if(!strcmp(s, "pc"))
+        *type = CROC_MODEL_TYPE_NORMAL;
+    else if(!strcmp(s, "psx"))
+        *type = CROC_MODEL_TYPE_PSX;
+    else if(!strcmp(s, "saturn"))
+        *type = CROC_MODEL_TYPE_SATURN;
+    else
+        return -1;
+
+    return 0;
+}
+
 int mod_burst2obj(int argc, char **argv)
 {
-    FILE       *fp  = NULL;
-    int         ret = 1;
-    size_t      num = 0, bad = 0;
-    const char *outdir = ".";
-    const char *filename, *ext;
-    char       *outname = NULL;
-    CrocModel  *models  = NULL;
+    FILE         *fp   = NULL;
+    int           ret  = 1;
+    int           argi = 1;
+    size_t        num = 0, bad = 0;
+    const char   *outdir = ".";
+    const char   *filename, *ext;
+    char         *outname = NULL;
+    CrocModel    *models  = NULL;
+    CrocModelType type    = CROC_MODEL_TYPE_AUTODETECT;
 
-    if(argc != 2 && argc != 3)
+    if(argi < argc && !strcmp(argv[argi], "--type")) {
+        if(argi + 1 >= argc || parse_model_type(argv[argi + 1], &type) < 0) {
+            fprintf(stderr, "Unknown model type '%s'; expected auto, pc, psx or saturn\n",
+                    argi + 1 < argc ? argv[argi + 1] : "");
+            return 2;
+        }
+        argi += 2;
+    }
+
+    if(argc - argi < 1 || argc - argi > 2)
         return 2;
 
-    if(argc == 3)
-        outdir = argv[2];
+    if(argc - argi == 2)
+        outdir = argv[argi + 1];
 
-    if(!(fp = fopen(argv[1], "rb"))) {
-        fprintf(stderr, "Unable to open input file '%s': %s\n", argv[1], strerror(errno));
+    if(!(fp = fopen(argv[argi], "rb"))) {
+        fprintf(stderr, "Unable to open input file '%s': %s\n", argv[argi], strerror(errno));
         goto done;
     }
 
-    if(croc_mod_read_many(fp, &models, &num, CROC_MODEL_TYPE_AUTODETECT) < 0) {
+    if(croc_mod_read_many(fp, &models, &num, type) < 0) {
         fprintf(stderr, "Unable to read model: %s\n", strerror(errno));
         goto done;
     }
@@ -67,7 +94,7 @@ int mod_burst2obj(int argc, char **argv)
     fclose(fp);
     fp = NULL;
 
-    filename = croc_util_get_filename(argv[1]);
+    filename = croc_util_get_filename(argv[argi]);
     if((ext = strrchr(filename, '.')) == NULL)
         ext = filename + strlen(filename);
 
