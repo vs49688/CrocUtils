@@ -20,7 +20,7 @@ Usage: croctool version|-v|--version
        croctool crocfile extract <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> [output-dir]
        croctool crocfile build <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> <input-file1> [input-file2 [...]]
        croctool strun dump <STRUN.BIN> [output-file.json]
-       croctool mod burst2obj <input-file.mod> [output-dir]
+       croctool mod burst2obj [--type auto|pc|psx|saturn] <input-file.mod> [output-dir]
        croctool wad extract <base-name> <file-name> [output-dir|-]
        croctool wad extract-all <base-name> [output-dir]
        croctool wad dump-index <index-name.idx> [output-file.json]
@@ -71,7 +71,8 @@ Dump a STRUN.BIN to JSON for human reading.
 
 "Burst" a MOD file into separate Wavefront Alias OBJ meshes.
 
-Material handling isn't supported yet.
+The layout is detected from the file, including the big-endian Saturn variant;
+`--type` overrides the guess. Material handling isn't supported yet.
 
 #### wad extract
 
