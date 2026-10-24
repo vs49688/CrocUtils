@@ -29,6 +29,7 @@ add_executable(croctool
 		./wad_extract_all.c
 
 		./tex_convert.c
+		./tex_scrn.c
 		./tex_tpage.c
 )
 

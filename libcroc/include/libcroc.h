@@ -30,5 +30,6 @@
 #include "libcroc/tpage.h"
 #include "libcroc/music.h"
 #include "libcroc/mod.h"
+#include "libcroc/scrn.h"
 
 #endif /* _LIBCROC_H */

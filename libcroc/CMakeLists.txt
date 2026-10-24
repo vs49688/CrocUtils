@@ -14,6 +14,7 @@ add_library(libcroc STATIC
 		vec.c
 		col.c
 		mod.c
+		scrn.c
 
 		wadc.cpp
 
@@ -35,6 +36,8 @@ add_library(libcroc STATIC
 		include/libcroc/coldef.h
 		include/libcroc/mod.h
 		include/libcroc/moddef.h
+		include/libcroc/scrn.h
+		include/libcroc/scrndef.h
 
 		include/libcroc/strun.h
 		include/libcroc/strun.h
