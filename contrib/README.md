@@ -38,9 +38,9 @@ What it checks:
 * retail and early texture pages convert, the RLE16 pages parse, and the
   `MUSIC.BIN`/`MAGMUS.BIN` tables decode.
 
-Expected non-failures: `SWIMCROC.MOD` in the retail object dump is a Saturn-order
-model, which the PSX reader rejects, and the texture count is 8,260 PNGs for
-8,261 inputs because one retail `.pix` is an IFF ILBM.
+Expected non-failures: the texture count is 8,260 PNGs for 8,261 inputs because
+one retail `.pix` is an IFF ILBM. Every model converts, including the
+Saturn-order `SWIMCROC.MOD` in the retail object dump.
 
 ## `research/`
 

@@ -118,6 +118,7 @@ if [ -d "$GDATA" ]; then
         if "$C" mod burst2obj "$f" "$obj" >/dev/null 2>&1; then modok=$((modok+1)); else modfail=$((modfail+1)); echo "  FAIL $(basename "$f")"; fi
     done
     echo "  ok=$modok failed=$modfail"
+    [ "$modfail" -ne 0 ] && FAILED=1
 else
     echo "== wad, texture and model checks skipped (no retail data at $GDATA) =="
 fi
