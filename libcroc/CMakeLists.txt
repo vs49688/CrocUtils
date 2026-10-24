@@ -43,6 +43,10 @@ add_library(libcroc STATIC
 		include/libcroc/tpage.h
 		include/libcroc/tpagedef.h
 		tpage.c
+
+		include/libcroc/music.h
+		include/libcroc/musicdef.h
+		music.c
 )
 
 target_include_directories(libcroc PUBLIC include)

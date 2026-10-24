@@ -28,6 +28,7 @@
 #include "libcroc/dir.h"
 #include "libcroc/strun.h"
 #include "libcroc/tpage.h"
+#include "libcroc/music.h"
 #include "libcroc/mod.h"
 
 #endif /* _LIBCROC_H */

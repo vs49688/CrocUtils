@@ -20,6 +20,7 @@ add_executable(croctool
 		./crocfile_build.c
 
 		./strun_dump.c
+		./music_dump.c
 
 		./mod_burst2obj.c
 

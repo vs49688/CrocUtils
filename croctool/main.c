@@ -32,6 +32,7 @@ int crocfile_dump(int argc, char **argv);
 int crocfile_extract(int argc, char **argv);
 int crocfile_build(int argc, char **argv);
 int strun_dump(int argc, char **argv);
+int music_dump(int argc, char **argv);
 int mod_burst2obj(int argc, char **argv);
 int wad_extract(int argc, char **argv);
 int wad_extract_all(int argc, char **argv);
@@ -52,6 +53,7 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "       %s crocfile extract <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> [output-dir]\n", argv0);
     fprintf(f, "       %s crocfile build <CROCFILE.DIR> <CROCFILE.DAT|CROCFILE.1> <input-file1> [input-file2 [...]]\n", argv0);
     fprintf(f, "       %s strun dump <STRUN.BIN> [output-file.json]\n", argv0);
+    fprintf(f, "       %s music dump <MUSIC.BIN> [output-file.json|-]\n", argv0);
     fprintf(f, "       %s mod burst2obj <input-file.mod> [output-dir]\n", argv0);
     fprintf(f, "       %s wad extract <base-name> <file-name> [output-dir|-]\n", argv0);
     fprintf(f, "       %s wad extract-all <base-name> [output-dir]\n", argv0);
@@ -195,6 +197,11 @@ int main(int argc, char **argv)
     } else if(!strcmp("strun", argv[1])) {
         if(!strcmp("dump", argv[2]))
             ret = strun_dump(argc - 2, argv + 2);
+        else
+            ret = 2;
+    } else if(!strcmp("music", argv[1])) {
+        if(!strcmp("dump", argv[2]))
+            ret = music_dump(argc - 2, argv + 2);
         else
             ret = 2;
     } else if(!strcmp("mod", argv[1])) {
