@@ -22,8 +22,10 @@
 #include "fixeddef.h"
 #include "vecdef.h"
 
-#define CROC_MODEL_BBOX_DIMS        9
-#define CROC_MODEL_FACE_SIZE        84
+#define CROC_MODEL_BBOX_DIMS 9
+#define CROC_MODEL_FACE_SIZE 84
+/* Saturn face: normal, four indices, texture slot, colour byte, flags. */
+#define CROC_MODEL_SATURN_FACE_SIZE 28
 #define CROC_MODEL_FACE_NAME_LENGTH 64
 #define CROC_MODEL_COLL_INFO_SIZE   44
 
@@ -47,6 +49,12 @@ typedef enum CrocModelType {
      * in the PC version.
      */
     CROC_MODEL_TYPE_CAMERA = CROC_MODEL_TYPE_PSX,
+    /*
+     * Saturn models. Big-endian, 4.16 fixed point rather than 4.12, a
+     * centre and radius instead of the nine-corner bounding box, 12-byte
+     * vertices and normals rather than 8, and 28-byte faces.
+     */
+    CROC_MODEL_TYPE_SATURN = 2,
 } CrocModelType;
 
 typedef enum CrocModelFlags {

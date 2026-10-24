@@ -12,6 +12,7 @@ add_executable(libcroc_tests
         directory.cpp
         map.cpp
         map_early.cpp
+        mod.cpp
         scrn.cpp
         music.cpp
         strun.cpp

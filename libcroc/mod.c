@@ -25,6 +25,7 @@
 #include <libcroc/mod.h>
 #include <libcroc/vec.h>
 #include <libcroc/fixed.h>
+#include <libcroc/checksum.h>
 
 static void process_face_quad(CrocModelFace *f)
 {
@@ -140,6 +141,263 @@ static int read_face(FILE *f, CrocModelFace *face, CrocModelType type)
     return 0;
 }
 
+/*
+ * Saturn models.
+ *
+ * Big-endian throughout, and every coordinate and normal is 4.16 where the
+ * PSX and PC variants use 4.12, so four fractional bits are dropped on the
+ * way in.  A submodel carries a radius and a centre rather than the nine
+ * corners the other variants store, and its vertices and normals have no
+ * padding, so both are 12 bytes instead of 8.
+ */
+
+static uint16_t get_be16(const uint8_t *p)
+{
+    return (uint16_t)((p[0] << 8) | p[1]);
+}
+
+static uint32_t get_be32u(const uint8_t *p)
+{
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+}
+
+/* 4.16 -> 4.12, truncating like the other conversions here. */
+static int32_t saturn_x0412(int32_t v)
+{
+    return v / 16;
+}
+
+static croc_x0412_t saturn_vector_component(const uint8_t *p)
+{
+    croc_x0412_t v;
+    v.v = (int16_t)saturn_x0412((int32_t)get_be32u(p));
+    return v;
+}
+
+static int read_be(FILE *f, uint8_t *buf, size_t size)
+{
+    if(fread(buf, size, 1, f) != 1) {
+        errno = EIO;
+        return -1;
+    }
+    return 0;
+}
+
+static int read_face_saturn(FILE *f, CrocModelFace *face)
+{
+    uint8_t buf[CROC_MODEL_SATURN_FACE_SIZE];
+
+    if(read_be(f, buf, sizeof(buf)) < 0)
+        return -1;
+
+    face->normal.x     = saturn_vector_component(buf + 0);
+    face->normal.y     = saturn_vector_component(buf + 4);
+    face->normal.z     = saturn_vector_component(buf + 8);
+    face->normal.pad.v = 0;
+
+    for(int i = 0; i < 4; ++i)
+        face->indices[i] = get_be16(buf + 16 + 2 * i);
+
+    face->r     = 0;
+    face->g     = 0;
+    face->b     = 0;
+    face->flags = buf[27];
+
+    /*
+     * Every Saturn face seen so far is textured. What the three bytes after
+     * the slot mean on an untextured one is unattested, so they are left
+     * alone rather than read as the PSX variant's colour.
+     */
+    if(face->flags & CROC_MODEL_FACE_TEXTURED) {
+        face->material_id = get_be16(buf + 24);
+        snprintf(face->material, CROC_MODEL_FACE_NAME_LENGTH - 1, "SATMAT%03u", face->material_id);
+    } else {
+        face->material_id = 0;
+    }
+
+    if(face->flags & CROC_MODEL_FACE_QUAD)
+        process_face_quad(face);
+    else
+        process_face_tri(face);
+
+    return 0;
+}
+
+static int read_submodel_saturn(FILE *f, CrocModel *m, uint16_t flags)
+{
+    uint8_t buf[16];
+
+    /* Radius, then the centre; the centre occupies the slot the other
+     * variants use for the centre of their nine-corner box. */
+    if(read_be(f, buf, sizeof(buf)) < 0)
+        return -1;
+
+    m->radius.v          = saturn_x0412((int32_t)get_be32u(buf + 0));
+    m->bounding_box[0].x = saturn_vector_component(buf + 4);
+    m->bounding_box[0].y = saturn_vector_component(buf + 8);
+    m->bounding_box[0].z = saturn_vector_component(buf + 12);
+
+    if(read_be(f, buf, 4) < 0)
+        return -1;
+
+    m->num_vertices = get_be32u(buf);
+    if(m->num_vertices > UINT16_MAX) {
+        errno = ERANGE;
+        return -1;
+    }
+
+    if(!(m->vertices = vsc_calloc(m->num_vertices, sizeof(CrocVector))))
+        return -1;
+
+    if(!(m->normals = vsc_calloc(m->num_vertices, sizeof(CrocVector))))
+        return -1;
+
+    for(uint32_t i = 0; i < m->num_vertices; ++i) {
+        if(read_be(f, buf, 12) < 0)
+            return -1;
+        m->vertices[i].x     = saturn_vector_component(buf + 0);
+        m->vertices[i].y     = saturn_vector_component(buf + 4);
+        m->vertices[i].z     = saturn_vector_component(buf + 8);
+        m->vertices[i].pad.v = 0;
+    }
+
+    for(uint32_t i = 0; i < m->num_vertices; ++i) {
+        if(read_be(f, buf, 12) < 0)
+            return -1;
+        m->normals[i].x     = saturn_vector_component(buf + 0);
+        m->normals[i].y     = saturn_vector_component(buf + 4);
+        m->normals[i].z     = saturn_vector_component(buf + 8);
+        m->normals[i].pad.v = 0;
+    }
+
+    if(read_be(f, buf, 4) < 0)
+        return -1;
+
+    m->num_faces = get_be32u(buf);
+    if(m->num_faces > UINT16_MAX) {
+        errno = ERANGE;
+        return -1;
+    }
+
+    if(!(m->faces = vsc_calloc(m->num_faces, sizeof(CrocModelFace))))
+        return -1;
+
+    for(uint32_t i = 0; i < m->num_faces; ++i) {
+        if(read_face_saturn(f, m->faces + i) < 0)
+            return -1;
+    }
+
+    /*
+     * The 44-byte collision block the PSX variant carries is not established
+     * for Saturn; no sample has the flag set.
+     */
+    if(flags & CROC_MODEL_COLLISION) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    return 0;
+}
+
+/*
+ * The model ends with a byte-sum checksum of everything before it.  A parse
+ * that does not land exactly on it, or whose sum does not match, chose the
+ * wrong layout: this is what makes autodetection sound.
+ */
+static int model_verify_checksum(FILE *f, int big_endian)
+{
+    uint8_t   buf[4096];
+    uint32_t  ck = 0, stored;
+    vsc_off_t pos, size, left;
+
+    if((pos = vsc_ftello(f)) < 0) {
+        errno = EIO;
+        return -1;
+    }
+
+    if(vsc_fseeko(f, 0, SEEK_END) < 0 || (size = vsc_ftello(f)) < 0) {
+        errno = EIO;
+        return -1;
+    }
+
+    if(size != pos + 4) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    if(vsc_fseeko(f, 0, SEEK_SET) < 0) {
+        errno = EIO;
+        return -1;
+    }
+
+    for(left = size - 4; left > 0;) {
+        size_t n = left > (vsc_off_t)sizeof(buf) ? sizeof(buf) : (size_t)left;
+
+        if(fread(buf, n, 1, f) != 1) {
+            errno = EIO;
+            return -1;
+        }
+
+        croc_checksum_append(&ck, buf, n);
+        left -= (vsc_off_t)n;
+    }
+
+    if(read_be(f, buf, 4) < 0)
+        return -1;
+
+    stored = big_endian ? get_be32u(buf) : vsc_read_leu32(buf);
+    if(ck != stored) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    return 0;
+}
+
+static int croc_mod_read_many_saturn(FILE *f, CrocModel **models, size_t *num)
+{
+    uint8_t    buf[4];
+    uint16_t   _num, flags;
+    int        err;
+    CrocModel *_models;
+
+    if(read_be(f, buf, sizeof(buf)) < 0)
+        return -1;
+
+    _num  = get_be16(buf + 0);
+    flags = get_be16(buf + 2);
+
+    if(_num > 300) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    if((_models = vsc_calloc(_num, sizeof(CrocModel))) == NULL)
+        return -1;
+
+    for(int i = 0; i < _num; ++i)
+        croc_mod_init(_models + i);
+
+    for(int i = 0; i < _num; ++i) {
+        if(read_submodel_saturn(f, _models + i, flags) < 0) {
+            goto fail;
+        }
+    }
+
+    if(model_verify_checksum(f, 1) < 0)
+        goto fail;
+
+    *models = _models;
+    *num    = _num;
+    return 0;
+
+fail:
+    err = errno;
+    croc_mod_free_many(_models, _num);
+    errno = err;
+    return -1;
+}
+
 static int croc_mod_read_submodel(FILE *f, CrocModel *m, uint16_t flags, CrocModelType type)
 {
     m->radius.v = vsc_fread_leu32(f);
@@ -219,12 +477,13 @@ static int croc_mod_read_submodel(FILE *f, CrocModel *m, uint16_t flags, CrocMod
     return 0;
 }
 
-int croc_mod_read_many(FILE *f, CrocModel **models, size_t *num, CrocModelType type)
+static int croc_mod_read_many_le(FILE *f, CrocModel **models, size_t *num, CrocModelType type)
 {
     uint16_t   _num, flags;
     int        err;
     CrocModel *_models;
     vsc_off_t  off;
+    int        tried_psx = 0;
 
     _num  = vsc_fread_leu16(f);
     flags = vsc_fread_leu16(f);
@@ -254,9 +513,10 @@ int croc_mod_read_many(FILE *f, CrocModel **models, size_t *num, CrocModelType t
 try_again:
     for(int i = 0; i < _num; ++i) {
         if(croc_mod_read_submodel(f, _models + i, flags, type) < 0) {
-            if(type != CROC_MODEL_TYPE_AUTODETECT)
+            if(type != CROC_MODEL_TYPE_AUTODETECT || tried_psx)
                 goto fail;
 
+            tried_psx = 1;
             if(vsc_fseeko(f, off, SEEK_SET) < 0)
                 goto fail;
 
@@ -267,6 +527,24 @@ try_again:
         }
     }
 
+    /*
+     * A PC model read as PSX (or the reverse) can consume every submodel and
+     * still land in the wrong place, so the checksum decides between them.
+     */
+    if(model_verify_checksum(f, 0) < 0) {
+        if(type != CROC_MODEL_TYPE_AUTODETECT || tried_psx)
+            goto fail;
+
+        tried_psx = 1;
+        if(vsc_fseeko(f, off, SEEK_SET) < 0)
+            goto fail;
+
+        type = CROC_MODEL_TYPE_PSX;
+        for(int j = 0; j < _num; ++j)
+            croc_mod_free(_models + j);
+        goto try_again;
+    }
+
     *models = _models;
     *num    = _num;
     return 0;
@@ -274,6 +552,44 @@ try_again:
 fail:
     err = errno;
     croc_mod_free_many(_models, _num);
+    errno = err;
+    return -1;
+}
+
+int croc_mod_read_many(FILE *f, CrocModel **models, size_t *num, CrocModelType type)
+{
+    int       err;
+    vsc_off_t start;
+
+    if(type == CROC_MODEL_TYPE_SATURN)
+        return croc_mod_read_many_saturn(f, models, num);
+
+    if(type != CROC_MODEL_TYPE_AUTODETECT)
+        return croc_mod_read_many_le(f, models, num, type);
+
+    if((start = vsc_ftello(f)) < 0) {
+        errno = EIO;
+        return -1;
+    }
+
+    if(croc_mod_read_many_le(f, models, num, type) == 0)
+        return 0;
+
+    /*
+     * A Saturn model read as little-endian fails the submodel count check or
+     * runs off the end, so it gets a second attempt from the start.  The
+     * little-endian error is the one reported if both fail.
+     */
+    err = errno;
+
+    if(vsc_fseeko(f, start, SEEK_SET) < 0) {
+        errno = EIO;
+        return -1;
+    }
+
+    if(croc_mod_read_many_saturn(f, models, num) == 0)
+        return 0;
+
     errno = err;
     return -1;
 }
