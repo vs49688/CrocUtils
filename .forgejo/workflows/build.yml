@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   check:
-    runs-on: native
+    runs-on: nixos
     steps:
       - name: Clone Repository
         uses: actions/checkout@v4
