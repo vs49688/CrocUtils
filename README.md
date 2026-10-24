@@ -28,6 +28,7 @@ Usage: croctool version|-v|--version
        croctool tex convert <input-file.pix> [base-name]
        croctool tex tpage <input-file.bin> [output-dir]
        croctool tex tpage-info <input-file.bin> [output-file.json|-]
+       croctool tex scrn <input-file.bin> [output-dir]
 ```
 
 #### map decompile
@@ -112,6 +113,12 @@ written as greyscale indices.
 #### tex tpage-info
 
 Dump a texture page's rectangle table to JSON.
+
+#### tex scrn
+
+Convert a Saturn `SCRN` bitmap to PNG: the plane as `<name>.png` and a sheet
+of its character cells as `<name>_cells.png`. The output directory must exist
+beforehand.
 
 ## Notes
 
